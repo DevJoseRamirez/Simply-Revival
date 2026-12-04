@@ -1,0 +1,289 @@
+{% comment %}
+  CWC_sales_notification.liquid
+  =====================================================
+  Floating "recent purchase" popup. Bottom-center on desktop
+  and mobile. Takes no space in the page.
+
+  BUYER LIST (first one found wins)
+    1. Metaobject entry from the settings (type + handle),
+       field `data` (JSON list).
+       Default: sales_notifications / sales-notifications-s9jcluem
+    2. product.metafields.custom.recent_buyers (JSON list)
+    3. snippets/CWC_sales_notification_buyers.liquid (built-in)
+  Entry: {"name": "Julia", "city": "Kansas City", "state": "MO"}
+  City is optional.
+
+  Pops repeat with no limit. X closes only the current card.
+  The "time ago" on each pop is random, between the
+  shortest/longest settings.
+
+  Built for templates/page.cwc_direct_checkout.json only.
+  Queue spec: _sections-queue/sales-notification/
+{% endcomment %}
+
+{%- liquid
+  assign current_product = section.settings.product
+  if current_product == blank
+    assign current_product = product
+  endif
+
+  assign product_label = section.settings.product_label
+  if product_label == blank and current_product != blank
+    assign product_label = current_product.title
+  endif
+
+  assign buyers_json = ''
+
+  assign mo_type = section.settings.metaobject_type | strip
+  assign mo_handle = section.settings.metaobject_handle | strip
+  if mo_type != blank and mo_handle != blank
+    assign mo_buyers = metaobjects[mo_type][mo_handle].data.value
+    if mo_buyers != blank
+      assign buyers_json = mo_buyers | json
+    endif
+  endif
+
+  if buyers_json == blank and current_product != blank
+    assign metafield_buyers = current_product.metafields.custom.recent_buyers.value
+    if metafield_buyers != blank
+      assign buyers_json = metafield_buyers | json
+    endif
+  endif
+  if buyers_json == blank
+    capture buyers_json
+      render 'CWC_sales_notification_buyers'
+    endcapture
+  endif
+-%}
+
+{% style %}
+  #cwc_sales-notification-{{ section.id }} {
+    --section-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+    --text-color: {{ section.settings.text_color | default: '#111111' }};
+    --highlight-color: {{ section.settings.bold_color | default: '#125657' }};
+    --border-color: {{ section.settings.border_color | default: '#d0f0f2' }};
+  }
+{% endstyle %}
+
+{{ 'CWC_sales_notification.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="cwc_sales-notification-{{ section.id }}"
+  class="cwc_sales-notification"
+  data-section-id="{{ section.id }}"
+  data-first-delay="{{ section.settings.first_delay | default: 4 }}"
+  data-interval="{{ section.settings.interval | default: 10 }}"
+  data-interval-max="{{ section.settings.interval_max | default: 15 }}"
+  data-display="{{ section.settings.display_time | default: 6 }}"
+  data-min-sec="{{ section.settings.min_seconds | default: 45 }}"
+  data-max-min="{{ section.settings.max_minutes | default: 20 }}"
+>
+  <div class="cwc_sales-notification__card" role="status" aria-live="polite" hidden>
+    {%- if section.settings.show_image and current_product.featured_image != blank -%}
+      <div class="cwc_sales-notification__image">
+        {{
+          current_product.featured_image
+          | image_url: width: 120
+          | image_tag: width: 44, height: 60, loading: 'lazy', alt: ''
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="cwc_sales-notification__content">
+      <p class="cwc_sales-notification__line">
+        <strong class="cwc_sales-notification__name"></strong>
+        <span class="cwc_sales-notification__place"></span>
+        {{ section.settings.purchased_text | default: 'purchased' | escape }}
+      </p>
+
+      <div class="cwc_sales-notification__row">
+        {%- if product_label != blank -%}
+          {%- comment -%}
+            Not a link. Clicking scrolls up to #CWC_add-to-cart
+            (the Add to Cart button on this page). See the JS.
+          {%- endcomment -%}
+          <button type="button" class="cwc_sales-notification__product">
+            {{- product_label | escape -}}
+          </button>
+        {%- endif -%}
+
+        <span class="cwc_sales-notification__when">
+          <svg
+            class="cwc_sales-notification__check"
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="10" fill="currentColor"/>
+            <path d="M5.8 10.3l2.7 2.7 5.7-5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="cwc_sales-notification__ago"></span>
+        </span>
+      </div>
+    </div>
+
+    <button type="button" class="cwc_sales-notification__close" aria-label="Close">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+  </div>
+
+  <script type="application/json" class="cwc_sales-notification__data">
+    {{ buyers_json }}
+  </script>
+</section>
+
+<script src="{{ 'CWC_sales_notification.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "CWC Sales Notification",
+  "tag": "div",
+  "class": "cwc-sales-notification-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Gives the image, name and link. If the metaobject below is empty, the product's custom.recent_buyers metafield (JSON list) is used, then the built-in list."
+    },
+    {
+      "type": "text",
+      "id": "metaobject_type",
+      "label": "Buyer List: Metaobject Type",
+      "default": "sales_notifications",
+      "info": "The metaobject definition's type. Its 'data' field (JSON list) is used first."
+    },
+    {
+      "type": "text",
+      "id": "metaobject_handle",
+      "label": "Buyer List: Metaobject Handle",
+      "default": "sales-notifications-s9jcluem"
+    },
+    {
+      "type": "text",
+      "id": "product_label",
+      "label": "Product Label",
+      "info": "Leave blank to use the product title."
+    },
+    {
+      "type": "text",
+      "id": "purchased_text",
+      "label": "Purchased Text",
+      "default": "purchased"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show Product Image",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Timing"
+    },
+    {
+      "type": "range",
+      "id": "first_delay",
+      "label": "First Pop Delay",
+      "min": 2,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Time Between Pops: Shortest",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "unit": "s",
+      "default": 10,
+      "info": "Each gap is a random time between the shortest and longest."
+    },
+    {
+      "type": "range",
+      "id": "interval_max",
+      "label": "Time Between Pops: Longest",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "unit": "s",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "display_time",
+      "label": "Time Each Pop Stays",
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "min_seconds",
+      "label": "Shortest \"Time Ago\"",
+      "min": 15,
+      "max": 59,
+      "step": 1,
+      "unit": "s",
+      "default": 45
+    },
+    {
+      "type": "range",
+      "id": "max_minutes",
+      "label": "Longest \"Time Ago\"",
+      "min": 5,
+      "max": 59,
+      "step": 1,
+      "unit": "min",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "bold_color",
+      "label": "Accent Color",
+      "info": "Product pill and check icon.",
+      "default": "#125657"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#d0f0f2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CWC Sales Notification",
+      "category": "CWC Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,2540 @@
+{% style %}
+  #CWC_featured_product-{{ section.id }} {
+    --section-bg: {{ section.settings.background_color }};
+    --padding-top: {{ section.settings.padding_top }}px;
+    --padding-bottom: {{ section.settings.padding_bottom }}px;
+    --padding-top-mobile: {{ section.settings.padding_top | times: 0.5 }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom | times: 0.5 }}px;
+  }
+{% endstyle %}
+
+{{ 'CWC_featured_product.css' | asset_url | stylesheet_tag }}
+{{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  Product Context Logic:
+  1. If section settings has a product selected, use that (allows override)
+  2. Else if template context has product (e.g., product page), use that
+  3. Else no product available
+{% endcomment %}
+{% liquid
+  if section.settings.product != blank
+    assign current_product = section.settings.product
+  elsif product != blank
+    assign current_product = product
+  else
+    assign current_product = null
+  endif
+%}
+
+{% if current_product %}
+  <div id="cwc-featured-product--anchor"></div>
+  <section
+    id="CWC_featured_product-{{ section.id }}"
+    class="cwc-featured-product"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ current_product.id }}"
+    data-variants="{{ current_product.variants | json | escape }}"
+    data-selling-plans="{{ current_product.selling_plan_groups | json | escape }}"
+    data-savings-display="{{ section.settings.savings_display_type }}"
+  >
+    <div class="cwc-featured-product__wrapper">
+      <div class="cwc-featured-product__grid">
+        <!-- Left Column -->
+        <div class="cwc-featured-product__left">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'product_image' %}
+                <div class="cwc-featured-product__image" {{ block.shopify_attributes }}>
+                  {% render 'CWC_product_image', product: current_product, section_id: section.id, block: block %}
+                </div>
+
+              {% when 'image_carousel' %}
+                <div class="cwc-featured-product__image_carousel" {{ block.shopify_attributes }}>
+                  {% render 'CWC_product_image_carousel',
+                    product: current_product,
+                    section_id: section.id,
+                    block: block
+                  %}
+                </div>
+
+            
+              {% when 'faq' %}
+                <div class="cwc-featured-product__faq desktop__only" {{ block.shopify_attributes }}>
+                  {% render 'CWC_faq_blocks', product: current_product, section_id: section.id, block: block %}
+                </div>
+
+              {% when 'value_props' %}
+                <div class="cwc-featured-product__value_props desktop__only" {{ block.shopify_attributes }}>
+                  {% render 'CWC_block__value_props', product: current_product, section_id: section.id, block: block %}
+                </div>
+
+              {% when 'video_testimonials' %}
+                {% if block.settings.column == 'left' %}
+                  <div class="cwc-featured-product__video-testimonials" {{ block.shopify_attributes }}>
+                    {% render 'CWC_video_testimonials_block', block: block, section_id: section.id %}
+                  </div>
+                {% endif %}
+            {% endcase %}
+          {% endfor %}
+        </div>
+
+        <!-- Right Column -->
+        <div class="cwc-featured-product__right">
+          {% comment %}
+            Default Variant Selection:
+            Use 2nd variant (index 1) as default if available,
+            otherwise fall back to selected_or_first_available_variant
+          {% endcomment %}
+          {%- liquid
+            if current_product.variants.size > 1 and current_product.variants[1].available
+              assign default_variant = current_product.variants[1]
+            else
+              assign default_variant = current_product.selected_or_first_available_variant
+            endif
+          -%}
+
+          <form
+            action="/cart/add"
+            method="post"
+            enctype="multipart/form-data"
+            class="cwc-featured-product__form"
+            id="product-form-{{ section.id }}"
+          >
+            <input
+              type="hidden"
+              name="id"
+              value="{{ default_variant.id }}"
+              class="variant-id-input"
+            >
+            <input
+              type="hidden"
+              value=""
+              name="selling_plan"
+              class="selling-plan-input"
+            >
+
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'rating' %}
+                  <div class="cwc-featured-product__rating" {{ block.shopify_attributes }}>
+                    {% render 'CWC_prod_rating', product: current_product, section_id: section.id, block: block %}
+                  </div>
+
+                {% when 'vendor' %}
+                  <div class="cwc-featured-product__vendor" {{ block.shopify_attributes }}>
+                    {% if block.settings.vendor != blank %}
+                      {{ block.settings.vendor }}
+                    {% else %}
+                      {{ current_product.vendor }}
+                    {% endif %}
+                  </div>
+
+                {% when 'title' %}
+                  {% style %}
+                    #block-{{ block.id }} {
+                      --text-color: {{ block.settings.text_color | default: '#282828' }};
+                      --highlight-color: {{ block.settings.highlight_color | default: '#1E6C7A' }};
+                    }
+                  {% endstyle %}
+                  <div id="block-{{ block.id }}" class="cwc-featured-product__title" {{ block.shopify_attributes }}>
+                    {% if block.settings.title != blank %}
+                      {{ block.settings.title }}
+                    {% else %}
+                      {{ current_product.title }}
+                    {% endif %}
+                  </div>
+                  {% style %}
+                    .cwc-featured-product__title > * {
+                      background: linear-gradient(
+                        90deg,
+                        var(--text-color, #282828) 0%,
+                        var(--highlight-color, #45b5b7) 45%,
+                        var(--text-color, #282828)
+                      );
+                      background: linear-gradient(90deg, #2d2d2d 0%, #45b5b7 52.4%, #2d2d2d 100%);
+                      -webkit-background-clip: text;
+                      -webkit-text-fill-color: transparent;
+                      background-clip: text;
+                      margin: 0;
+                      -webkit-background-clip: text;
+                      -webkit-text-fill-color: transparent;
+                      background-clip: text;
+                      font-weight: inherit;
+                      font-weight: bold;
+                      width: max-content;
+                    }
+                  {% endstyle %}
+
+                {% when 'desc' %}
+                  <div class="cwc-featured-product__desc" {{ block.shopify_attributes }}>
+                    {% if block.settings.desc != blank %}
+                      {{ block.settings.desc }}
+                    {% else %}
+                      {{ current_product.description }}
+                    {% endif %}
+                  </div>
+
+                {% when 'text' %}
+                  <div class="cwc-featured-product__text" {{ block.shopify_attributes }}>
+                    {{ block.settings.content }}
+                  </div>
+
+                {% when 'benefits' %}
+                  <div class="cwc-featured-product__benefits" {{ block.shopify_attributes }}>
+                    {% render 'CWC_benefits', product: current_product, section_id: section.id, block: block %}
+                  </div>
+
+                {% when 'price_display' %}
+                  <div class="cwc-featured-product__price" {{ block.shopify_attributes }}>
+                    {% render 'CWC_price_display',
+                      product: current_product,
+                      section_id: section.id,
+                      block: block,
+                      default_variant: default_variant
+                    %}
+                  </div>
+
+                {% comment %}
+                  Rendered from either column loop; the two guards are mutually
+                  exclusive so the block never renders twice.
+                {% endcomment %}
+                {% when 'video_testimonials' %}
+                  {% unless block.settings.column == 'left' %}
+                    <div class="cwc-featured-product__video-testimonials" {{ block.shopify_attributes }}>
+                      {% render 'CWC_video_testimonials_block', block: block, section_id: section.id %}
+                    </div>
+                  {% endunless %}
+
+                {% when 'warning_notice' %}
+                  <div class="cwc-featured-product__warning-notice" {{ block.shopify_attributes }}>
+                    {% render 'CWC_warning_notice', block: block %}
+                  </div>
+
+                {% when 'low_stock' %}
+                  <div class="cwc-featured-product__low-stock" {{ block.shopify_attributes }}>
+                    {% render 'CWC_low_stock', block: block, product: current_product %}
+                  </div>
+
+                {% when 'batch_schedule' %}
+                  <div class="cwc-featured-product__batch-schedule" {{ block.shopify_attributes }}>
+                    {% render 'CWC_batch_schedule', block: block %}
+                  </div>
+
+                {% when 'trusted_by' %}
+                  <div class="cwc-featured-product__trusted-by" {{ block.shopify_attributes }}>
+                    {% render 'CWC_trusted_by', block: block %}
+                  </div>
+
+                {% when 'product_options' %}
+                  {% if current_product.variants.size > 1 %}
+                    <div
+                      id="CWC_featured-product__options-{{ block.id }}"
+                      class="cwc-featured-product__options"
+                      {{ block.shopify_attributes }}
+                    >
+                      {% render 'CWC_product_options',
+                        product: current_product,
+                        section_id: section.id,
+                        block: block,
+                        default_variant: default_variant
+                      %}
+                    </div>
+                  {% endif %}
+
+                {% comment %}
+                  =====================================================
+                  PRODUCT OPTIONS · GIFT-UNLOCK TIERS
+                  =====================================================
+                  Additive alternative to the `product_options` block
+                  above — never both in the same template. Renders the
+                  tier buy box plus the "GIFTS UNLOCKED" reveal strip.
+
+                  The buttons keep the classes and data attributes that
+                  CWC_featured_product__core.js binds to, so variant
+                  switching and per-tier cart add-ons need no JS changes.
+
+                  SUBSCRIPTION-ONLY LAYOUT
+                  ------------------------
+                  This layout has no subscription toggle and no one-time
+                  purchase path — everything is a subscription. But core.js
+                  gates the selling plan on that toggle's checkbox:
+                  isSubscriptionActive() reads #auto-refill-{section.id},
+                  and if the element is missing it returns false, which
+                  drops `selling_plan` from the cart payload AND makes
+                  ui.js repaint one-time prices over the subscription
+                  ones. So the checkbox is rendered here, hidden and
+                  permanently checked. Everything downstream then behaves
+                  exactly as it does today with the toggle switched on.
+
+                  Don't also add a `subscription_toggle` block alongside
+                  this one — two elements would share the same id and the
+                  visible toggle would be the one core.js ignores.
+                {% endcomment %}
+                {% when 'product_options_tiers' %}
+                  <input
+                    type="checkbox"
+                    id="auto-refill-{{ section.id }}"
+                    checked
+                    hidden
+                    aria-hidden="true"
+                    tabindex="-1"
+                    style="display: none;"
+                  >
+                  {% if current_product.variants.size > 1 %}
+                    <div
+                      id="CWC_featured-product__gift-tiers-{{ block.id }}"
+                      class="cwc-featured-product__gift_tiers"
+                      {{ block.shopify_attributes }}
+                    >
+                      {% render 'CWC_product_options_tiers',
+                        product: current_product,
+                        section_id: section.id,
+                        block: block,
+                        default_variant: default_variant
+                      %}
+                    </div>
+                  {% endif %}
+
+                {% when 'subscription_toggle' %}
+                  {% if current_product.selling_plan_groups.size > 0 %}
+                    <div class="cwc-featured-product__subscription" {{ block.shopify_attributes }}>
+                      {% render 'CWC_product_selling_plans',
+                        product: current_product,
+                        section_id: section.id,
+                        block: block
+                      %}
+                    </div>
+                  {% endif %}
+
+                {% when 'delivery_estimate' %}
+                  <div class="cwc-featured-product__delivery" {{ block.shopify_attributes }}>
+                    {% render 'CWC_delivery_estimate', product: current_product, section_id: section.id, block: block %}
+                  </div>
+
+                {% when 'add_to_cart' %}
+                  <div class="cwc-featured-product__add_to_cart" {{ block.shopify_attributes }}>
+                    {% render 'CWC_add_to_cart', product: current_product, section_id: section.id, block: block %}
+                  </div>
+
+                {% comment %}
+                  Tier-styled Add to Cart. Additive sibling of the block
+                  above — same JS bindings, different presentation. Use one
+                  or the other in a template, never both: they would emit
+                  duplicate #add-to-cart-{section.id} ids.
+                {% endcomment %}
+                {% when 'add_to_cart_tiers' %}
+                  <div id="CWC_add-to-cart" class="cwc-featured-product__add_to_cart" {{ block.shopify_attributes }}>
+                    {% render 'CWC_add_to_cart_tiers_dc',
+                      product: current_product,
+                      section_id: section.id,
+                      block: block
+                    %}
+                  </div>
+
+                {% when 'guarantee_text' %}
+                  <div class="cwc-featured-product__guarantee_text" {{ block.shopify_attributes }}>
+                    {% render 'CWC_guarantee_text', product: current_product, section_id: section.id, block: block %}
+                  </div>
+
+                {% when 'faq' %}
+                  <div class="cwc-featured-product__faq mobile__only" {{ block.shopify_attributes }}>
+                    {% render 'CWC_faq_blocks', product: current_product, section_id: section.id, block: block %}
+                  </div>
+
+                {% when 'value_props' %}
+                  <div class="cwc-featured-product__value_props mobile__only" {{ block.shopify_attributes }}>
+                    {% render 'CWC_block__value_props',
+                      product: current_product,
+                      section_id: section.id,
+                      block: block
+                    %}
+                  </div>
+              {% endcase %}
+            {% endfor %}
+          </form>
+
+          {{ 'CWC_featured_product__core.js' | asset_url | script_tag }}
+          {{ 'CWC_featured_product__ui.js' | asset_url | script_tag }}
+        </div>
+      </div>
+    </div>
+  </section>
+{% else %}
+  {% comment %} No product available - show placeholder in editor {% endcomment %}
+  {% if request.design_mode %}
+    <section id="CWC_featured_product-{{ section.id }}" class="cwc-featured-product">
+      <div class="cwc-featured-product__wrapper">
+        <div style="padding: 2rem; text-align: center; background: #f5f5f5; border: 2px dashed #ccc; border-radius: 8px;">
+          <p style="margin: 0; color: #666;">
+            <strong>CWC Featured Product</strong><br>
+            Select a product in section settings, or use this section on a product page template.
+          </p>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "CWC Featured Product DC",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Optional: Leave blank to use product from page context (e.g., on product pages)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#fff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "savings_display_type",
+      "label": "Savings Display Type",
+      "options": [
+        {
+          "value": "dollar",
+          "label": "Show Dollar Amount"
+        },
+        {
+          "value": "percentage",
+          "label": "Show Percentage"
+        }
+      ],
+      "default": "dollar",
+      "info": "Choose whether to display savings as dollar amount or percentage"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "product_image",
+      "name": "Product Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Image Badge Text",
+          "default": "BestSeller"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge text Color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg_color",
+          "label": "Badge Background Color",
+          "default": "#60a1a2"
+        },
+        {
+          "type": "text",
+          "id": "badge_sold_text",
+          "label": "Sold Badge Text",
+          "default": "50+ Sold Today"
+        },
+        {
+          "type": "color",
+          "id": "badge_sold_text_color",
+          "label": "Sold Badge text Color",
+          "default": "#000"
+        },
+        {
+          "type": "color",
+          "id": "badge_sold_bg_color",
+          "label": "Sold Badge Background Color",
+          "default": "#fff"
+        }
+      ]
+    },
+    {
+      "type": "image_carousel",
+      "name": "Image Carousel",
+      "settings": [
+        {
+          "type": "range",
+          "id": "img_limit",
+          "label": "Image Limit",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Image Badge Text",
+          "default": "BestSeller"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge text Color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg_color",
+          "label": "Badge Background Color",
+          "default": "#60a1a2"
+        },
+        {
+          "type": "text",
+          "id": "badge_sold_text",
+          "label": "Sold Badge Text",
+          "default": "50+ Sold Today"
+        },
+        {
+          "type": "color",
+          "id": "badge_sold_text_color",
+          "label": "Sold Badge text Color",
+          "default": "#000"
+        },
+        {
+          "type": "color",
+          "id": "badge_sold_bg_color",
+          "label": "Sold Badge Background Color",
+          "default": "#fff"
+        },
+        {
+          "type": "checkbox",
+          "id": "mobile_thumbs",
+          "label": "Show thumbnails on mobile",
+          "default": true,
+          "info": "Display thumbnail navigation on mobile/tablet devices"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_zoom",
+          "label": "Enable Image Zoom",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Question",
+          "default": "Description"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Answer"
+        }
+      ]
+    },
+    {
+      "type": "value_props",
+      "name": "Value Props Grid",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Card 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "Title 1",
+          "default": "Free 365 Day Guarantee"
+        },
+        {
+          "type": "text",
+          "id": "desc_1",
+          "label": "Description 1",
+          "default": "365-day money-back guarantee / Return your most recent order"
+        },
+        {
+          "type": "text",
+          "id": "price_1",
+          "label": "Original Price 1",
+          "default": "$20.00"
+        },
+        {
+          "type": "header",
+          "content": "Card 2"
+        },
+
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "text",
+          "id": "title_2",
+          "label": "Title 2",
+          "default": "Shipping Protection"
+        },
+        {
+          "type": "text",
+          "id": "desc_2",
+          "label": "Description 2",
+          "default": "Lost or damaged? We replace it."
+        },
+        {
+          "type": "text",
+          "id": "price_2",
+          "label": "Original Price 2",
+          "default": "$9.99"
+        },
+        {
+          "type": "header",
+          "content": "Card 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "text",
+          "id": "title_3",
+          "label": "Title 3",
+          "default": "Up To 2 Bottles Free"
+        },
+        {
+          "type": "text",
+          "id": "desc_3",
+          "label": "Description 3",
+          "default": "Bundle & Save"
+        },
+        {
+          "type": "text",
+          "id": "price_3",
+          "label": "Original Price 3",
+          "default": "$29.99"
+        },
+        {
+          "type": "header",
+          "content": "Card 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_4",
+          "label": "Icon 4"
+        },
+        {
+          "type": "text",
+          "id": "title_4",
+          "label": "Title 4",
+          "default": "$20 Gift Card"
+        },
+        {
+          "type": "text",
+          "id": "desc_4",
+          "label": "Description 4",
+          "default": " Get $20 back!"
+        },
+        {
+          "type": "text",
+          "id": "price_4",
+          "label": "Original Price 4",
+          "default": "$14.99"
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Card Border Color",
+          "default": "#60A1A2 "
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color",
+          "label": "Card Background Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#111111"
+        },
+        {
+          "type": "color",
+          "id": "desc_color",
+          "label": "Description Color",
+          "default": "#555555"
+        },
+        {
+          "type": "color",
+          "id": "free_color",
+          "label": "FREE Text Color",
+          "default": "#60A1A2"
+        },
+        {
+          "type": "color",
+          "id": "checkmark_bg_color",
+          "label": "Checkmark Background",
+          "default": "#60A1A2"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Star Rating",
+      "settings": [
+        {
+          "type": "color",
+          "id": "star_color",
+          "label": "Star Color",
+          "default": "#FFCC00"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Rating Text",
+          "default": "<p>Rated 4.9 Excellent | 323 Reviews</p>"
+        }
+      ]
+    },
+    {
+      "type": "vendor",
+      "name": "Vendor",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "vendor",
+          "label": "Vendor",
+          "default": "<p>Simply Revival®</p>"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#282828"
+        },
+        {
+          "type": "color",
+          "id": "highlight_color",
+          "label": "Highlight Color",
+          "default": "#45b5b7"
+        }
+      ]
+    },
+    {
+      "type": "desc",
+      "name": "Desc",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "desc",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "name": "Benefits",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "Text 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "Text 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "text",
+          "id": "text3",
+          "label": "Text 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon4",
+          "label": "Icon 4"
+        },
+        {
+          "type": "text",
+          "id": "text4",
+          "label": "Text 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon5",
+          "label": "Icon 5"
+        },
+        {
+          "type": "text",
+          "id": "text5",
+          "label": "Text 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon6",
+          "label": "Icon 6"
+        },
+        {
+          "type": "text",
+          "id": "text6",
+          "label": "Text 6"
+        }
+      ]
+    },
+    {
+      "type": "price_display",
+      "name": "Price Display",
+      "settings": [
+        {
+          "type": "text",
+          "id": "save_label",
+          "label": "Save Label Text",
+          "default": "Save"
+        }
+      ]
+    },
+    {
+      "type": "low_stock",
+      "name": "Low Stock Notice",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Visibility"
+        },
+        {
+          "type": "number",
+          "id": "inventory_threshold",
+          "label": "Inventory threshold",
+          "default": 1000,
+          "info": "The badge only shows when the product's total tracked inventory is above 0 and at or below this number. If inventory tracking is off for the product, the badge never shows — including in this editor preview."
+        },
+        {
+          "type": "text",
+          "id": "text_primary",
+          "label": "Primary Text",
+          "default": "Low Stock"
+        },
+        {
+          "type": "color",
+          "id": "text_primary_color",
+          "label": "Primary Text Color",
+          "default": "#9F3F3F "
+        },
+        {
+          "type": "text",
+          "id": "text_secondary",
+          "label": "Secondary Text",
+          "default": "Selling Fast"
+        },
+        {
+          "type": "color",
+          "id": "text_secondary_color",
+          "label": "Secondary Text Color",
+          "default": "#9F3F3F "
+        },
+        {
+          "type": "color",
+          "id": "line_color",
+          "label": "Line Color",
+          "default": "#9F3F3F "
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding Top",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding Bottom",
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "product_options",
+      "name": "Product Options",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Option 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_1",
+          "label": "Badge Text"
+        },
+        {
+          "type": "text",
+          "id": "servings_text_1",
+          "label": "Servings Text"
+        },
+        {
+          "type": "header",
+          "content": "Option 1 - Bonus Items"
+        },
+        {
+          "type": "image_picker",
+          "id": "bonus_image_1_opt1",
+          "label": "Bonus Item 1 - Icon"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_1_opt1",
+          "label": "Bonus Item 1 - Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "bonus_image_2_opt1",
+          "label": "Bonus Item 2 - Icon"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_2_opt1",
+          "label": "Bonus Item 2 - Text"
+        },
+        {
+          "type": "header",
+          "content": "Option 1 - Cart Add-Ons"
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_1_opt1",
+          "label": "Add-on Product 1",
+          "info": "Adds this product to cart (first available variant, qty 1) when Option 1 is selected. Leave blank for no add-on."
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_2_opt1",
+          "label": "Add-on Product 2"
+        },
+        {
+          "type": "header",
+          "content": "Option 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_2",
+          "label": "Badge Text",
+          "default": "Most Popular"
+        },
+        {
+          "type": "text",
+          "id": "servings_text_2",
+          "label": "Servings Text"
+        },
+        {
+          "type": "header",
+          "content": "Option 2 - Bonus Items"
+        },
+        {
+          "type": "image_picker",
+          "id": "bonus_image_1_opt2",
+          "label": "Bonus Item 1 - Icon"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_1_opt2",
+          "label": "Bonus Item 1 - Text",
+          "info": "+ FREE 365 Day Guarantee"
+        },
+        {
+          "type": "image_picker",
+          "id": "bonus_image_2_opt2",
+          "label": "Bonus Item 2 - Icon"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_2_opt2",
+          "label": "Bonus Item 2 - Text"
+        },
+        {
+          "type": "header",
+          "content": "Option 2 - Cart Add-Ons"
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_1_opt2",
+          "label": "Add-on Product 1",
+          "info": "Adds this product to cart (first available variant, qty 1) when Option 2 is selected. Leave blank for no add-on."
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_2_opt2",
+          "label": "Add-on Product 2"
+        },
+        {
+          "type": "header",
+          "content": "Option 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_3",
+          "label": "Badge Text",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "servings_text_3",
+          "label": "Servings Text"
+        },
+        {
+          "type": "header",
+          "content": "Option 3 - Bonus Items"
+        },
+        {
+          "type": "image_picker",
+          "id": "bonus_image_1_opt3",
+          "label": "Bonus Item 1 - Icon"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_1_opt3",
+          "label": "Bonus Item 1 - Text",
+          "info": "+ FREE 365 Day Guarantee"
+        },
+        {
+          "type": "image_picker",
+          "id": "bonus_image_2_opt3",
+          "label": "Bonus Item 2 - Icon"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_2_opt3",
+          "label": "Bonus Item 2 - Text",
+          "info": "+ FREE $20 Gift Card"
+        },
+        {
+          "type": "header",
+          "content": "Option 3 - Cart Add-Ons"
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_1_opt3",
+          "label": "Add-on Product 1",
+          "info": "Adds this product to cart (first available variant, qty 1) when Option 3 is selected. Leave blank for no add-on."
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_2_opt3",
+          "label": "Add-on Product 2"
+        }
+      ]
+    },
+    {
+      "type": "product_options_tiers",
+      "name": "Gift Tier Options",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Tier buy box with a gift-reveal strip. Use INSTEAD of the Product Options block, not alongside it. Subscription-only: do not also add a Subscription Toggle block. Tier N unlocks gift N."
+        },
+        {
+          "type": "header",
+          "content": "Copy"
+        },
+        {
+          "type": "text",
+          "id": "save_label",
+          "label": "Savings label",
+          "default": "You save"
+        },
+        {
+          "type": "select",
+          "id": "save_rounding",
+          "label": "Savings rounding",
+          "options": [
+            {
+              "value": "nearest_dollar",
+              "label": "Nearest dollar ($84.99 → $85)"
+            },
+            {
+              "value": "exact",
+              "label": "Exact ($84.99)"
+            }
+          ],
+          "default": "nearest_dollar",
+          "info": "Per-tier overrides below take priority over this."
+        },
+        {
+          "type": "text",
+          "id": "divider_label",
+          "label": "Gift divider label",
+          "default": "PLUS FREE GIFTS",
+          "info": "Shown in a tier's panel only when it has both an included row and gift rows."
+        },
+        {
+          "type": "header",
+          "content": "Gifts Unlocked Strip"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_strip",
+          "label": "Show gifts unlocked strip",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "strip_label",
+          "label": "Strip label",
+          "default": "GIFTS UNLOCKED"
+        },
+        {
+          "type": "text",
+          "id": "locked_label",
+          "label": "Locked label",
+          "default": "Locked"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent (price, border, checks)",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "selected_bg_color",
+          "label": "Selected tier background",
+          "default": "#e6f4ef"
+        },
+        {
+          "type": "color",
+          "id": "free_color",
+          "label": "FREE gift text",
+          "default": "#d0342c"
+        },
+        {
+          "type": "color",
+          "id": "check_color",
+          "label": "Panel checkmarks",
+          "default": "#22a069",
+          "info": "Used for both the filled 'included' badge and the bare gift checkmarks."
+        },
+        {
+          "type": "color",
+          "id": "badge_bg_color",
+          "label": "Badge background",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Tier 1"
+        },
+        {
+          "type": "text",
+          "id": "title_text_1",
+          "label": "Title override",
+          "info": "Replaces the option value on this tier's row. Display only \u2014 the variant, cart and checkout keep the real option value. Leave blank to show the option value."
+        },
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Thumbnail image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_1",
+          "label": "Badge text"
+        },
+        {
+          "type": "text",
+          "id": "servings_text_1",
+          "label": "Servings text"
+        },
+        {
+          "type": "text",
+          "id": "save_text_1",
+          "label": "Savings override",
+          "info": "Leave blank to calculate from compare-at price."
+        },
+        {
+          "type": "header",
+          "content": "Tier 1 · Panel (selected only)"
+        },
+        {
+          "type": "text",
+          "id": "included_title_1",
+          "label": "Included row - title"
+        },
+        {
+          "type": "text",
+          "id": "included_sub_1",
+          "label": "Included row - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_1_opt1",
+          "label": "Gift row 1 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_1_opt1",
+          "label": "Gift row 1 - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_2_opt1",
+          "label": "Gift row 2 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_2_opt1",
+          "label": "Gift row 2 - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_3_opt1",
+          "label": "Gift row 3 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_3_opt1",
+          "label": "Gift row 3 - subtitle"
+        },
+        {
+          "type": "header",
+          "content": "Tier 1 · Gift it unlocks"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_1",
+          "label": "Gift image"
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_1",
+          "label": "Gift value (struck through)",
+          "default": "$4.95"
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_1",
+          "label": "Gift label",
+          "default": "FREE Shipping",
+          "info": "Leave blank to hide this cell."
+        },
+        {
+          "type": "select",
+          "id": "unlock_at_tier_1",
+          "label": "Unlocks at tier",
+          "options": [
+            { "value": "1", "label": "Tier 1" },
+            { "value": "2", "label": "Tier 2" },
+            { "value": "3", "label": "Tier 3" }
+          ],
+          "default": "1",
+          "info": "Which tier the customer must pick before this gift is revealed. Several gifts can share a tier."
+        },
+        {
+          "type": "header",
+          "content": "Tier 1 · Gift override when Tier 2 is selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_1_opt2",
+          "label": "Gift image",
+          "info": "Leave blank to keep the image above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_1_opt2",
+          "label": "Gift value (struck through)",
+          "info": "Leave blank to keep the value above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_1_opt2",
+          "label": "Gift label",
+          "info": "Leave blank to keep the label above."
+        },
+        {
+          "type": "header",
+          "content": "Tier 1 · Gift override when Tier 3 is selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_1_opt3",
+          "label": "Gift image",
+          "info": "Leave blank to keep the image above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_1_opt3",
+          "label": "Gift value (struck through)",
+          "info": "Leave blank to keep the value above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_1_opt3",
+          "label": "Gift label",
+          "info": "Leave blank to keep the label above."
+        },
+        {
+          "type": "header",
+          "content": "Tier 1 · Cart Add-Ons"
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_1_opt1",
+          "label": "Add-on product 1",
+          "info": "Added to cart (first available variant, qty 1) when Tier 1 is selected."
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_2_opt1",
+          "label": "Add-on product 2"
+        },
+        {
+          "type": "header",
+          "content": "Tier 2"
+        },
+        {
+          "type": "text",
+          "id": "title_text_2",
+          "label": "Title override",
+          "info": "Replaces the option value on this tier's row. Display only \u2014 the variant, cart and checkout keep the real option value. Leave blank to show the option value."
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Thumbnail image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_2",
+          "label": "Badge text",
+          "default": "Most Popular"
+        },
+        {
+          "type": "text",
+          "id": "servings_text_2",
+          "label": "Servings text"
+        },
+        {
+          "type": "text",
+          "id": "save_text_2",
+          "label": "Savings override",
+          "info": "Leave blank to calculate from compare-at price."
+        },
+        {
+          "type": "header",
+          "content": "Tier 2 · Panel (selected only)"
+        },
+        {
+          "type": "text",
+          "id": "included_title_2",
+          "label": "Included row - title"
+        },
+        {
+          "type": "text",
+          "id": "included_sub_2",
+          "label": "Included row - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_1_opt2",
+          "label": "Gift row 1 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_1_opt2",
+          "label": "Gift row 1 - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_2_opt2",
+          "label": "Gift row 2 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_2_opt2",
+          "label": "Gift row 2 - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_3_opt2",
+          "label": "Gift row 3 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_3_opt2",
+          "label": "Gift row 3 - subtitle"
+        },
+        {
+          "type": "header",
+          "content": "Tier 2 · Gift it unlocks"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_2",
+          "label": "Gift image"
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_2",
+          "label": "Gift value (struck through)"
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_2",
+          "label": "Gift label",
+          "info": "Leave blank to hide this cell."
+        },
+        {
+          "type": "select",
+          "id": "unlock_at_tier_2",
+          "label": "Unlocks at tier",
+          "options": [
+            { "value": "1", "label": "Tier 1" },
+            { "value": "2", "label": "Tier 2" },
+            { "value": "3", "label": "Tier 3" }
+          ],
+          "default": "2",
+          "info": "Which tier the customer must pick before this gift is revealed. Several gifts can share a tier."
+        },
+        {
+          "type": "header",
+          "content": "Tier 2 · Gift override when Tier 2 is selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_2_opt2",
+          "label": "Gift image",
+          "info": "Leave blank to keep the image above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_2_opt2",
+          "label": "Gift value (struck through)",
+          "info": "Leave blank to keep the value above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_2_opt2",
+          "label": "Gift label",
+          "info": "Leave blank to keep the label above."
+        },
+        {
+          "type": "header",
+          "content": "Tier 2 · Gift override when Tier 3 is selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_2_opt3",
+          "label": "Gift image",
+          "info": "Leave blank to keep the image above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_2_opt3",
+          "label": "Gift value (struck through)",
+          "info": "Leave blank to keep the value above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_2_opt3",
+          "label": "Gift label",
+          "info": "Leave blank to keep the label above."
+        },
+        {
+          "type": "header",
+          "content": "Tier 2 · Cart Add-Ons"
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_1_opt2",
+          "label": "Add-on product 1",
+          "info": "Added to cart (first available variant, qty 1) when Tier 2 is selected."
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_2_opt2",
+          "label": "Add-on product 2"
+        },
+        {
+          "type": "header",
+          "content": "Tier 3"
+        },
+        {
+          "type": "text",
+          "id": "title_text_3",
+          "label": "Title override",
+          "info": "Replaces the option value on this tier's row. Display only \u2014 the variant, cart and checkout keep the real option value. Leave blank to show the option value."
+        },
+        {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Thumbnail image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_3",
+          "label": "Badge text",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "servings_text_3",
+          "label": "Servings text"
+        },
+        {
+          "type": "text",
+          "id": "save_text_3",
+          "label": "Savings override",
+          "info": "Leave blank to calculate from compare-at price."
+        },
+        {
+          "type": "header",
+          "content": "Tier 3 · Panel (selected only)"
+        },
+        {
+          "type": "text",
+          "id": "included_title_3",
+          "label": "Included row - title"
+        },
+        {
+          "type": "text",
+          "id": "included_sub_3",
+          "label": "Included row - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_1_opt3",
+          "label": "Gift row 1 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_1_opt3",
+          "label": "Gift row 1 - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_2_opt3",
+          "label": "Gift row 2 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_2_opt3",
+          "label": "Gift row 2 - subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bonus_text_3_opt3",
+          "label": "Gift row 3 - title"
+        },
+        {
+          "type": "text",
+          "id": "bonus_sub_3_opt3",
+          "label": "Gift row 3 - subtitle"
+        },
+        {
+          "type": "header",
+          "content": "Tier 3 · Gift it unlocks"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_3",
+          "label": "Gift image"
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_3",
+          "label": "Gift value (struck through)"
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_3",
+          "label": "Gift label",
+          "info": "Leave blank to hide this cell."
+        },
+        {
+          "type": "select",
+          "id": "unlock_at_tier_3",
+          "label": "Unlocks at tier",
+          "options": [
+            { "value": "1", "label": "Tier 1" },
+            { "value": "2", "label": "Tier 2" },
+            { "value": "3", "label": "Tier 3" }
+          ],
+          "default": "3",
+          "info": "Which tier the customer must pick before this gift is revealed. Several gifts can share a tier."
+        },
+        {
+          "type": "header",
+          "content": "Tier 3 · Gift override when Tier 2 is selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_3_opt2",
+          "label": "Gift image",
+          "info": "Leave blank to keep the image above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_3_opt2",
+          "label": "Gift value (struck through)",
+          "info": "Leave blank to keep the value above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_3_opt2",
+          "label": "Gift label",
+          "info": "Leave blank to keep the label above."
+        },
+        {
+          "type": "header",
+          "content": "Tier 3 · Gift override when Tier 3 is selected"
+        },
+        {
+          "type": "image_picker",
+          "id": "unlock_image_3_opt3",
+          "label": "Gift image",
+          "info": "Leave blank to keep the image above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_value_3_opt3",
+          "label": "Gift value (struck through)",
+          "info": "Leave blank to keep the value above."
+        },
+        {
+          "type": "text",
+          "id": "unlock_label_3_opt3",
+          "label": "Gift label",
+          "info": "Leave blank to keep the label above."
+        },
+        {
+          "type": "header",
+          "content": "Tier 3 · Cart Add-Ons"
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_1_opt3",
+          "label": "Add-on product 1",
+          "info": "Added to cart (first available variant, qty 1) when Tier 3 is selected."
+        },
+        {
+          "type": "product",
+          "id": "cart_addon_2_opt3",
+          "label": "Add-on product 2"
+        }
+      ]
+    },
+    {
+      "type": "subscription_toggle",
+      "name": "Subscription Toggle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Save 25% With Automatic Refills!"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Zero Commitment | Exclusive Discounts | Cancel Anytime"
+        }
+      ]
+    },
+    {
+      "type": "delivery_estimate",
+      "name": "Delivery Estimate",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Estimate Text",
+          "default": "Order now for delivery by"
+        },
+        {
+          "type": "number",
+          "id": "max_shipping_days",
+          "label": "Max shipping days",
+          "info": "Effect the estimate date display",
+          "default": 7
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background color",
+          "default": "#D8FFF4"
+        }
+      ]
+    },
+    {
+      "type": "add_to_cart",
+      "name": "Add to Cart Button",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Button Settings"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Add to Cart"
+        },
+        {
+          "type": "color",
+          "id": "button_bg_color",
+          "label": "Button Background Color",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Sticky Add to Cart"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_sticky_atc",
+          "label": "Enable Sticky Add to Cart",
+          "info": "Shows a floating bar at the bottom when user scrolls past the main button",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "sticky_button_text",
+          "label": "Sticky Button Text",
+          "info": "Leave blank to use main button text",
+          "default": "Add to Cart"
+        },
+        {
+          "type": "color",
+          "id": "sticky_bg_color",
+          "label": "Sticky Bar Background",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Bundle Products"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_4",
+          "label": "Product 4"
+        },
+        {
+          "type": "header",
+          "content": "Checkout Behavior"
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_cart",
+          "label": "Skip cart & send to checkout",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "add_to_cart_tiers",
+      "name": "Add to Cart (Tiers)",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Tier-styled Add to Cart. Use INSTEAD of the standard Add to Cart Button block, not alongside it."
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Add To Cart"
+        },
+        {
+          "type": "color",
+          "id": "button_bg_color",
+          "label": "Button Background Color",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "button_hover_bg_color",
+          "label": "Button Hover Background Color",
+          "default": "#ffffff",
+          "info": "Hover inverts the button. Defaults to the button text color."
+        },
+        {
+          "type": "color",
+          "id": "button_hover_text_color",
+          "label": "Button Hover Text Color",
+          "default": "#125657",
+          "info": "Also colors the hover border, pill outline and arrow."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_arrow",
+          "label": "Show trailing arrow",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "guarantee_text",
+          "label": "Guarantee pill text",
+          "default": "365-Day Guarantee",
+          "info": "Sits beside the price inside the button. Leave blank to show price only."
+        },
+        {
+          "type": "header",
+          "content": "Notes Under Button"
+        },
+        {
+          "type": "text",
+          "id": "note_1",
+          "label": "Note 1",
+          "default": "Refills Ship Every 25 Days",
+          "info": "Type [price] to show the selected plan's recurring price, e.g. \"[price] every 30 days\". It updates when the shopper picks a different option."
+        },
+        {
+          "type": "text",
+          "id": "note_2",
+          "label": "Note 2",
+          "default": "Stop or Cancel Anytime"
+        },
+        {
+          "type": "color",
+          "id": "note_color",
+          "label": "Note Text Color",
+          "default": "#3d4a4a"
+        },
+        {
+          "type": "header",
+          "content": "Sticky Add to Cart"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_sticky_atc",
+          "label": "Enable Sticky Add to Cart",
+          "info": "Shows a floating bar at the bottom when user scrolls past the main button",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "sticky_button_text",
+          "label": "Sticky Button Text",
+          "info": "Leave blank to use main button text",
+          "default": "Add To Cart"
+        },
+        {
+          "type": "color",
+          "id": "sticky_bg_color",
+          "label": "Sticky Bar Background",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Bundle Products"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_1",
+          "label": "Product 1",
+          "info": "Added to cart alongside the main variant on every tier."
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_3",
+          "label": "Product 3"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product_4",
+          "label": "Product 4"
+        },
+        {
+          "type": "header",
+          "content": "Checkout Behavior"
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_cart",
+          "label": "Skip cart & send to checkout",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "guarantee_text",
+      "name": "Guarantee Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "365-day money back guarantee"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        }
+      ]
+    },
+    {
+      "type": "batch_schedule",
+      "name": "Batch Schedule",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<p>Pre-order to get the next available items. <strong>Next Batch Ships:</strong></p>"
+        },
+        {
+          "type": "header",
+          "content": "Row 1"
+        },
+        {
+          "type": "text",
+          "id": "date_1",
+          "label": "Date",
+          "default": "October 8th"
+        },
+        {
+          "type": "text",
+          "id": "status_1",
+          "label": "Status",
+          "default": "SOLD OUT",
+          "info": "Right-hand label, e.g. \"SOLD OUT\" or \"70% SOLD\"."
+        },
+        {
+          "type": "checkbox",
+          "id": "sold_out_1",
+          "label": "Mark as sold out",
+          "default": true,
+          "info": "Greys the row out."
+        },
+        {
+          "type": "header",
+          "content": "Row 2"
+        },
+        {
+          "type": "text",
+          "id": "date_2",
+          "label": "Date",
+          "default": "October 25th"
+        },
+        {
+          "type": "text",
+          "id": "status_2",
+          "label": "Status",
+          "default": "70% SOLD"
+        },
+        {
+          "type": "checkbox",
+          "id": "sold_out_2",
+          "label": "Mark as sold out",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Row 3"
+        },
+        {
+          "type": "text",
+          "id": "date_3",
+          "label": "Date",
+          "default": "November 11th"
+        },
+        {
+          "type": "text",
+          "id": "status_3",
+          "label": "Status",
+          "default": "0% SOLD"
+        },
+        {
+          "type": "checkbox",
+          "id": "sold_out_3",
+          "label": "Mark as sold out",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Row 4"
+        },
+        {
+          "type": "text",
+          "id": "date_4",
+          "label": "Date"
+        },
+        {
+          "type": "text",
+          "id": "status_4",
+          "label": "Status"
+        },
+        {
+          "type": "checkbox",
+          "id": "sold_out_4",
+          "label": "Mark as sold out",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Row 5"
+        },
+        {
+          "type": "text",
+          "id": "date_5",
+          "label": "Date"
+        },
+        {
+          "type": "text",
+          "id": "status_5",
+          "label": "Status"
+        },
+        {
+          "type": "checkbox",
+          "id": "sold_out_5",
+          "label": "Mark as sold out",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Card Background Color",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "row_bg_color",
+          "label": "Row Background Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "row_text_color",
+          "label": "Row Date Color",
+          "default": "#282828"
+        },
+        {
+          "type": "color",
+          "id": "row_status_color",
+          "label": "Row Status Color",
+          "default": "#125657"
+        },
+        {
+          "type": "color",
+          "id": "row_soldout_bg_color",
+          "label": "Sold Out Row Background Color",
+          "default": "#E1E4E4"
+        },
+        {
+          "type": "color",
+          "id": "row_soldout_text_color",
+          "label": "Sold Out Row Text Color",
+          "default": "#6B7280"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding Top",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding Bottom",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "trusted_by",
+      "name": "Trusted By",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Avatar Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Avatar Image 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Avatar Image 3"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "<p>100,000+ Bottles Sold</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "<p>who choose Resilia for consistent, long-term wellness support.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Block Background Color",
+          "default": "#EFEFEF"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#282828"
+        }
+      ]
+    },
+    {
+      "type": "warning_notice",
+      "name": "Warning Notice",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "WARNING: Low Stock Notice"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_icon",
+          "label": "Show Warning Icon",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Body Text",
+          "default": "<p>This product sold out 4 times this year. We encourage you to take advantage of the <strong>limited sale</strong> and buy now. Subscribing protects you against future stockouts.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#fef2f2"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border Color",
+          "default": "#fca5a5"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#9f3f3f"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Body Text Color",
+          "default": "#9f3f3f"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding Top",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding Bottom",
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "video_testimonials",
+      "name": "Video Testimonials",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "select",
+          "id": "column",
+          "label": "Column",
+          "options": [
+            { "value": "right", "label": "Right content" },
+            { "value": "left", "label": "Left content" }
+          ],
+          "default": "right",
+          "info": "On mobile the columns stack, so \"Left content\" places this above the buy box."
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "<h3>What our customers are saying:</h3>"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "label": "Subtext"
+        },
+        {
+          "type": "header",
+          "content": "Video 1"
+        },
+        {
+          "type": "video",
+          "id": "video_1",
+          "label": "Video 1"
+        },
+        {
+          "type": "header",
+          "content": "Video 2"
+        },
+        {
+          "type": "video",
+          "id": "video_2",
+          "label": "Video 2"
+        },
+
+        {
+          "type": "header",
+          "content": "Video 3"
+        },
+        {
+          "type": "video",
+          "id": "video_3",
+          "label": "Video 3"
+        },
+        {
+          "type": "header",
+          "content": "Video 4"
+        },
+        {
+          "type": "video",
+          "id": "video_4",
+          "label": "Video 4"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#111111"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent / Bold Color",
+          "default": "#125657"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "label": "Padding Top",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "label": "Padding Bottom",
+          "default": 24
+        },
+        {
+          "type": "header",
+          "content": "Disclaimer"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_disclaimer",
+          "label": "Show disclaimer",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "disclaimer_text",
+          "label": "Disclaimer text",
+          "default": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "product_image"
+        },
+        {
+          "type": "rating"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "benefits"
+        },
+        {
+          "type": "price_display"
+        },
+        {
+          "type": "product_options"
+        },
+        {
+          "type": "subscription_toggle"
+        },
+        {
+          "type": "delivery_estimate"
+        },
+        {
+          "type": "add_to_cart"
+        },
+        {
+          "type": "guarantee_text"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "faq"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
