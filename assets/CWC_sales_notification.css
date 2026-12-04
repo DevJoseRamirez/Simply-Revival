@@ -16,20 +16,20 @@
   --cwc-sn-gap: 1.25rem;
   --cwc-sn-lift: 0px;
   --cwc-sn-lift-factor: 1;
-  --cwc-sn-width: 26.5rem;
-  --cwc-sn-padding: 0.75rem 2.75rem 0.75rem 0.875rem;
-  --cwc-sn-inner-gap: 0.875rem;
-  --cwc-sn-radius: 12px;
-  --cwc-sn-font: 0.9375rem;
-  --cwc-sn-font-small: 0.875rem;
-  --cwc-sn-line-gap: 0.375rem;
-  --cwc-sn-img-w: 44px;
-  --cwc-sn-img-h: 60px;
-  --cwc-sn-pill-padding: 0.3125rem 0.625rem;
-  --cwc-sn-check: 18px;
-  --cwc-sn-close-icon: 14px;
-  --cwc-sn-close-offset: 0.5rem;
-  --cwc-sn-close-padding: 0.375rem;
+  --cwc-sn-width: 23rem;
+  --cwc-sn-padding: 0.625rem 2.375rem 0.625rem 0.75rem;
+  --cwc-sn-inner-gap: 0.75rem;
+  --cwc-sn-radius: 11px;
+  --cwc-sn-font: 0.84375rem;
+  --cwc-sn-font-small: 0.78125rem;
+  --cwc-sn-line-gap: 0.3125rem;
+  --cwc-sn-img-w: 38px;
+  --cwc-sn-img-h: 52px;
+  --cwc-sn-pill-padding: 0.25rem 0.5rem;
+  --cwc-sn-check: 16px;
+  --cwc-sn-close-icon: 12px;
+  --cwc-sn-close-offset: 0.4375rem;
+  --cwc-sn-close-padding: 0.3125rem;
 }
 
 /* === Card === */
