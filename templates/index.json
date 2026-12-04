@@ -1296,7 +1296,7 @@
         "price_display_8LMwX6": {
           "type": "price_display",
           "settings": {
-            "save_label": "Fall Sale - Save"
+            "save_label": "Black Friday - Save"
           }
         },
         "low_stock_rLxPtY": {
@@ -1448,6 +1448,7 @@
           "type": "warning_notice",
           "settings": {
             "title": "WARNING: Low Stock Notice",
+            "show_icon": true,
             "text": "<p>This product sold out 4 times this year. We encourage you to take advantage of the <strong>limited sale</strong> and buy now. Subscribing protects you against future stockouts.</p>",
             "bg_color": "#fff0ee",
             "border_color": "#e05a4e",

@@ -209,20 +209,20 @@
         "desc_aVrjLU": {
           "type": "desc",
           "settings": {
-            "desc": "<p><strong>See less shedding in 14 days. Noticeably fuller, thicker hair in 60 days — backed by our 365-day money-back guarantee. </strong>A natural blend of 10 ancient herbs formulated to support healthy DHT balance, healthier-looking, fuller hair — without relying on harsh ingredients.*</p>"
+            "desc": "<p><strong>See less shedding in 14 days. Noticeably fuller, thicker hair in 60 days — backed by our 365-day money-back guarantee*.&nbsp;</strong>A natural blend of 10 ancient herbs formulated to support healthy DHT balance, healthier-looking, fuller hair — without relying on harsh ingredients.*</p>"
           }
         },
         "benefits_XqmTFX": {
           "type": "benefits",
           "settings": {
             "icon1": "shopify://shop_images/bullet_icon_04-min.png",
-            "text1": "Supports Blocking DHT - Reduce Hair Loss",
+            "text1": "Supports Blocking DHT - Reduce Hair Loss*",
             "icon2": "shopify://shop_images/bullet_icon_02-min.png",
-            "text2": "Strengthens Hair & Supports Growth",
+            "text2": "Strengthens Hair & Supports Growth*",
             "icon3": "shopify://shop_images/bullet_icon_03-min.png",
-            "text3": "Restores Balance & Side Effect Free",
+            "text3": "Restores Balance Naturally*",
             "icon4": "shopify://shop_images/bullet_icon_01-min.png",
-            "text4": "Nutrient-Rich For Overall Health",
+            "text4": "Nutrient-Rich For Scalp Health*",
             "text5": "",
             "text6": ""
           }
@@ -233,40 +233,92 @@
             "save_label": "Fall Sale - Save"
           }
         },
-        "product_options_K4yi8r": {
-          "type": "product_options",
+        "product_options_tiers_VQkADh": {
+          "type": "product_options_tiers",
           "settings": {
-            "image1": "shopify://shop_images/Simply_Revival___Natural_Hair_Support_Blend___Buy_One-min.png",
+            "save_label": "You save",
+            "save_rounding": "nearest_dollar",
+            "divider_label": "PLUS FREE GIFTS",
+            "show_strip": true,
+            "strip_label": "GIFTS UNLOCKED",
+            "locked_label": "Locked",
+            "accent_color": "#125657",
+            "selected_bg_color": "#e6f4ef",
+            "free_color": "#d0342c",
+            "check_color": "#125657",
+            "badge_bg_color": "#125657",
+            "badge_text_color": "#ffffff",
+            "title_text_1": "",
+            "image1": "shopify://shop_images/herbal_hair_formula-05.png",
             "badge_text_1": "",
-            "servings_text_1": "1 Month Supply",
+            "servings_text_1": "",
+            "save_text_1": "",
+            "included_title_1": "",
+            "included_sub_1": "",
             "bonus_text_1_opt1": "",
+            "bonus_sub_1_opt1": "",
             "bonus_text_2_opt1": "",
+            "bonus_sub_2_opt1": "",
+            "bonus_text_3_opt1": "",
+            "bonus_sub_3_opt1": "",
+            "unlock_image_1": "shopify://shop_images/herbal_hair_formula-05.png",
+            "unlock_value_1": "$79.99",
+            "unlock_label_1": "2 FREE Months",
+            "unlock_at_tier_1": "2",
+            "unlock_image_1_opt2": "shopify://shop_images/herbal_hair_formula-05.png",
+            "unlock_value_1_opt2": "$54.99",
+            "unlock_label_1_opt2": "FREE 1 Month Supply",
+            "unlock_image_1_opt3": "shopify://shop_images/Mask_group_63130f2a-e982-4c4f-8e76-e2848a66e72a.png",
+            "unlock_value_1_opt3": "",
+            "unlock_label_1_opt3": "",
             "cart_addon_1_opt1": "",
             "cart_addon_2_opt1": "",
-            "image2": "shopify://shop_images/Simply_Revival___Natural_Hair_Support_Blend___Buy_2_-_Get_1_FREE-min.png",
+            "title_text_2": "",
+            "image2": "shopify://shop_images/herbal_hair_formula-04.png",
             "badge_text_2": "Most Popular",
-            "servings_text_2": "3 Month Supply",
-            "bonus_image_1_opt2": "shopify://shop_images/icon_guarantee.png",
-            "bonus_text_1_opt2": "+ FREE 365 Day Guarantee",
-            "bonus_text_2_opt2": "",
-            "cart_addon_1_opt2": "",
+            "servings_text_2": "",
+            "save_text_2": "",
+            "included_title_2": "",
+            "included_sub_2": "",
+            "bonus_text_1_opt2": "1 FREE Month ($59.99 Value)",
+            "bonus_sub_1_opt2": "Premium Hair Loss Formula",
+            "bonus_text_2_opt2": "FREE 365 Day Money Back Guarantee ($50 Value)",
+            "bonus_sub_2_opt2": "365-day money-back guarantee / Return your most recent order",
+            "bonus_text_3_opt2": "",
+            "bonus_sub_3_opt2": "",
+            "unlock_image_2": "shopify://shop_images/icon_prop_01.png",
+            "unlock_value_2": "$50.00",
+            "unlock_label_2": "FREE 365 Day Guarantee",
+            "unlock_at_tier_2": "2",
+            "unlock_value_2_opt2": "",
+            "unlock_label_2_opt2": "",
+            "unlock_value_2_opt3": "",
+            "unlock_label_2_opt3": "",
+            "cart_addon_1_opt2": "free-365-day-guarantee",
             "cart_addon_2_opt2": "",
-            "image3": "shopify://shop_images/Simply_Revival___Natural_Hair_Support_Blend___Buy_3_-_Get_2_FREE-min.png",
-            "badge_text_3": "Free Shipping",
-            "servings_text_3": "5 Month Supply",
-            "bonus_image_1_opt3": "shopify://shop_images/guaranteebundle-min_ae2f5d33-8b55-4192-9f4a-8670614449b7.png",
-            "bonus_text_1_opt3": "+ FREE 365 Day Guarantee",
-            "bonus_image_2_opt3": "shopify://shop_images/icon_gift_card.png",
-            "bonus_text_2_opt3": "+ FREE $20 Gift Card",
-            "cart_addon_1_opt3": "",
-            "cart_addon_2_opt3": ""
-          }
-        },
-        "subscription_toggle_ArNDfx": {
-          "type": "subscription_toggle",
-          "settings": {
-            "title": "Save 50% With Automatic Refills!",
-            "subtitle": "50% off for life | Refills ship every 25 days | Cancel Anytime"
+            "title_text_3": "",
+            "image3": "shopify://shop_images/herbal_hair_formula-01_b3129174-3900-42ac-9530-6f5234cf482a.png",
+            "badge_text_3": "Best Value + Free Shipping",
+            "servings_text_3": "",
+            "save_text_3": "",
+            "included_title_3": "3x Simply Revival DHT Blocker",
+            "included_sub_3": "Natural DHT Blocker - Less Shedding, Healthier Growth",
+            "bonus_text_1_opt3": "2 FREE Months ($79.99 Value)",
+            "bonus_sub_1_opt3": "Premium Hair Loss Formula",
+            "bonus_text_2_opt3": "FREE 365 Day Money Back Guarantee ($50 Value)",
+            "bonus_sub_2_opt3": "365-day money-back guarantee / Return your most recent order",
+            "bonus_text_3_opt3": "FREE $20 Gift Card ($20 Value)",
+            "bonus_sub_3_opt3": "Get $20 back!",
+            "unlock_image_3": "shopify://shop_images/icon_prop_02.png",
+            "unlock_value_3": "$20.00",
+            "unlock_label_3": "FREE $20 Gift Card",
+            "unlock_at_tier_3": "3",
+            "unlock_value_3_opt2": "",
+            "unlock_label_3_opt2": "",
+            "unlock_value_3_opt3": "",
+            "unlock_label_3_opt3": "",
+            "cart_addon_1_opt3": "free-365-day-guarantee",
+            "cart_addon_2_opt3": "25-gift-card"
           }
         },
         "delivery_estimate_g6E4Az": {
@@ -278,27 +330,57 @@
             "bg_color": "#d8fff4"
           }
         },
-        "add_to_cart_7gampa": {
-          "type": "add_to_cart",
+        "add_to_cart_tiers_H8aA6M": {
+          "type": "add_to_cart_tiers",
           "settings": {
-            "button_text": "Add to Cart",
+            "button_text": "Add To Cart",
             "button_bg_color": "#125657",
             "button_text_color": "#ffffff",
-            "enable_sticky_atc": true,
-            "sticky_button_text": "Add to Cart",
+            "button_hover_bg_color": "#ffffff",
+            "button_hover_text_color": "#125657",
+            "show_arrow": true,
+            "guarantee_text": "365-Day Guarantee",
+            "note_1": "Refills Ship Every 28 Days",
+            "note_2": "Stop or Cancel Anytime",
+            "note_color": "#3d4a4a",
+            "enable_sticky_atc": false,
+            "sticky_button_text": "Add To Cart",
             "sticky_bg_color": "#ffffff",
-            "bundle_product_1": "25-gift-card",
-            "bundle_product_2": "shipping-protection-free-gift",
-            "bundle_product_3": "free-365-day-guarantee",
+            "bundle_product_1": "",
+            "bundle_product_2": "",
+            "bundle_product_3": "",
             "bundle_product_4": "",
             "skip_cart": false
           }
         },
-        "guarantee_text_pAEtjq": {
-          "type": "guarantee_text",
+        "trusted_by_7dHdJq": {
+          "type": "trusted_by",
           "settings": {
-            "text": "365-day money back guarantee",
-            "icon": "shopify://shop_images/Simply_Revival___Gurantee-min.png"
+            "image_1": "shopify://shop_images/profile_image_-_women_blocker_09.png",
+            "image_2": "shopify://shop_images/profile_image_-_women_blocker_11.png",
+            "image_3": "shopify://shop_images/profile_image_-_women_blocker_10.png",
+            "title": "<p><strong>100,000+ Months Sold</strong></p>",
+            "subtext": "<p>women who choose Simply for consistent, long-term wellness support.</p>",
+            "bg_color": "#efefef",
+            "text_color": "#282828"
+          }
+        },
+        "video_testimonials_TgqRVp": {
+          "type": "video_testimonials",
+          "settings": {
+            "column": "right",
+            "heading": "<h3>What our customers are saying:</h3>",
+            "subtext": "",
+            "video_1": "shopify://files/videos/Trybe Performance-based UGC for Creators Brands copy 2.mp4",
+            "video_2": "shopify://files/videos/Trybe Performance-based UGC for Creators Brands copy.mp4",
+            "video_3": "shopify://files/videos/Trybe Performance-based UGC for Creators Brands.mp4",
+            "bg_color": "#ffffff",
+            "text_color": "#111111",
+            "accent_color": "#125657",
+            "padding_top": 4,
+            "padding_bottom": 8,
+            "show_disclaimer": true,
+            "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
           }
         },
         "faq_x8mxYm": {
@@ -328,8 +410,8 @@
             "title_2": "Shipping Protection",
             "desc_2": "Lost or damaged? We replace it.",
             "price_2": "$15.00",
-            "icon_3": "shopify://shop_images/bundle_and_save_dht_1.png",
-            "title_3": "Up To 2 Bottles Free",
+            "icon_3": "shopify://shop_images/Mask_group_63130f2a-e982-4c4f-8e76-e2848a66e72a.png",
+            "title_3": "Up To 2 Months Free",
             "desc_3": "On your First order",
             "price_3": "$79.99",
             "icon_4": "shopify://shop_images/icon_prop_02.png",
@@ -353,11 +435,11 @@
         "desc_aVrjLU",
         "benefits_XqmTFX",
         "price_display_8LMwX6",
-        "product_options_K4yi8r",
-        "subscription_toggle_ArNDfx",
+        "product_options_tiers_VQkADh",
         "delivery_estimate_g6E4Az",
-        "add_to_cart_7gampa",
-        "guarantee_text_pAEtjq",
+        "add_to_cart_tiers_H8aA6M",
+        "trusted_by_7dHdJq",
+        "video_testimonials_TgqRVp",
         "faq_x8mxYm",
         "faq_rgfywq",
         "value_props_x9niBd"
@@ -547,7 +629,7 @@
           "type": "usp",
           "settings": {
             "icon": "shopify://shop_images/Simply_Revival___No_Harsh_Side_Effects_-_64.png",
-            "text": "No Harsh Side Effects"
+            "text": "Natural Formula"
           }
         },
         "usp_8UbLgM": {
@@ -657,13 +739,15 @@
       "name": "Testimonial Images",
       "settings": {
         "testimonial_list": "",
-        "section_title": "<h2>REAL WOMEN <strong>REAL RESULTS!</strong></h2>",
+        "section_title": "<h2>Hair Transformations!</h2>",
         "bold_color": "#125657",
         "section_subtitle": "",
         "bg_color": "#fffee3",
         "text_color": "#111111",
         "padding_top": 32,
-        "padding_bottom": 32
+        "padding_bottom": 32,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
       }
     },
     "cwc_product_highlight_rows_EUh8KV": {
@@ -955,7 +1039,9 @@
         "card_bg": "#ffffff",
         "highlight_color": "#009370",
         "padding_top": 20,
-        "padding_bottom": 20
+        "padding_bottom": 20,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
       }
     },
     "cwc_background_features_fzEHDf": {
@@ -1018,7 +1104,7 @@
         "icon_block_AbpbTM": {
           "type": "icon_block",
           "settings": {
-            "text": "No Harsh Side Effects"
+            "text": "3rd Party Tested"
           }
         }
       },
@@ -1076,7 +1162,7 @@
         "reason_TKEJHx": {
           "type": "reason",
           "settings": {
-            "img": "shopify://shop_images/Simply_Revival___Reason_2_-_10_Legendary_Herbs._One_formula-min.png",
+            "img": "shopify://shop_images/simply-revival-pouch-warm-contrast-studio_1_1.png",
             "badge": "Reason 2",
             "badge_bg": "#60a1a2",
             "badge_color": "#ffffff",
@@ -1087,11 +1173,11 @@
         "reason_YLnYnw": {
           "type": "reason",
           "settings": {
-            "img": "shopify://shop_images/Simply_Revival___Reason_3_-_No_taste._No_hassle._No_Side_Effects-min.png",
+            "img": "shopify://shop_images/simply-revival-pouch-pill-lifestyle_1_a15035f9-8e31-4b42-b779-f79fdc73e3c3.png",
             "badge": "Reason 3",
             "badge_bg": "#60a1a2",
             "badge_color": "#ffffff",
-            "title": "No taste. No hassle. No Side Effects",
+            "title": "No taste. No hassle. Gentle formula.",
             "text": "<p>Our plant based capsules are easy to swallow, tasteless, and gentle on your body.</p>"
           }
         },
@@ -1252,7 +1338,9 @@
         "button_bg": "#125657",
         "button_text": "#ffffff",
         "padding_top": 32,
-        "padding_bottom": 32
+        "padding_bottom": 32,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
       }
     },
     "cwc_problem_solution_3rW9Gt": {
@@ -1299,7 +1387,7 @@
             "icon2": "shopify://shop_images/Simply_Revival___New_found_confidence-min.png",
             "text2": "New found confidence",
             "icon3": "shopify://shop_images/Simply_Revival___No_harsh_side_effects-min_a3ac93f0-38c8-4903-88e4-7ddcc56efb4e.png",
-            "text3": "All Natural - No harsh side effects"
+            "text3": "All Natural"
           }
         },
         "image_row_Bdgqed": {
@@ -1480,12 +1568,12 @@
         "brand_table_ziRYCm": {
           "type": "brand_table",
           "settings": {
-            "product_image": "shopify://shop_images/Simply_Revival___Buy_1-min_52525d88-7cfb-486f-bcfd-4c0cb6a8e6ec.png",
+            "product_image": "shopify://shop_images/herbal_hair_formula-05.png",
             "title": "Simply Revival®",
             "background_color": "#60a1a2",
             "text_color": "#ffffff",
             "icon1": "shopify://shop_images/Simply_Revival___No_harsh_side_effects-min_a3ac93f0-38c8-4903-88e4-7ddcc56efb4e.png",
-            "text1": "No harsh side effects",
+            "text1": "No Compromise",
             "icon2": "shopify://shop_images/Simply_Revival___All_Natural-min.png",
             "text2": "All Natural Formula",
             "icon3": "shopify://shop_images/Simply_Revival___Preservative_paraben_free-min.png",
@@ -1512,7 +1600,7 @@
         "bullet_tHDNbt": {
           "type": "bullet",
           "settings": {
-            "text": "<p><strong>Real Results Without Harsh Side Effects</strong> – Gentle on your body, tough on hair loss.</p>",
+            "text": "<p><strong>Real Results Without Compromise</strong>&nbsp;– Gentle on your body, tough on hair loss.</p>",
             "text_color": "#ffffff"
           }
         },

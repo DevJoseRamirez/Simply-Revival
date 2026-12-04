@@ -115,7 +115,7 @@
         "title_iKGYG9": {
           "type": "title",
           "settings": {
-            "title": "<h3>$100 Cashback Challenge</h3><h4>Natural DHT Blocker 2.0</h4>",
+            "title": "<h3>UP TO 70% OFF + $100 BONUS</h3><h4>Natural DHT Blocker 2.0</h4>",
             "text_color": "#282828",
             "highlight_color": "#45b5b7"
           }
@@ -123,7 +123,7 @@
         "desc_aVrjLU": {
           "type": "desc",
           "settings": {
-            "desc": "<p><strong>Early Black Friday 90-day challenge — finish it and we pay you $100 cash, backed by our 365-day money-back guarantee. </strong>A natural blend of 10 ancient herbs formulated to support healthy DHT balance, healthier-looking, fuller hair — without relying on harsh ingredients.*</p>"
+            "desc": "<p><strong>Cyber Monday &nbsp;— See less shedding in 14 days. Noticeably fuller, thicker hair in 60 days backed by our 365-day money-back guarantee + NEW $100 cashback bonus</strong>.*</p>"
           }
         },
         "benefits_XqmTFX": {
@@ -144,7 +144,7 @@
         "price_display_8LMwX6": {
           "type": "price_display",
           "settings": {
-            "save_label": "Fall Sale - Save"
+            "save_label": "Cyber Week - Save"
           }
         },
         "low_stock_rLxPtY": {
@@ -370,7 +370,7 @@
             "price_1": "$50.00",
             "icon_2": "shopify://shop_images/icon_FREE_100_Cashback_Challenge_1.png",
             "title_2": "$100 Cashback Challenge",
-            "desc_2": "Take for 90 days, get $100 back",
+            "desc_2": "Take for 90 days, document your journey, get $100 back",
             "price_2": "$100.00",
             "icon_3": "shopify://shop_images/Mask_group_1_0eea0e73-f9ba-45d8-94c1-2f1733eeb367.png",
             "title_3": "Up To 2 Months Free",
