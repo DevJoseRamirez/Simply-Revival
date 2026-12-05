@@ -328,7 +328,8 @@
                     {% render 'CWC_add_to_cart_tiers_dc',
                       product: current_product,
                       section_id: section.id,
-                      block: block
+                      block: block,
+                      default_variant: default_variant
                     %}
                   </div>
 
@@ -1934,6 +1935,22 @@
           "label": "Note 1",
           "default": "Refills Ship Every 25 Days",
           "info": "Type [price] to show the selected plan's recurring price, e.g. \"[price] every 30 days\". It updates when the shopper picks a different option."
+        },
+        {
+          "type": "text",
+          "id": "recurring_price_1",
+          "label": "Recurring price · option 1",
+          "info": "Replaces [price] when option 1 is selected, e.g. $39.99. Leave blank to use the selling plan price."
+        },
+        {
+          "type": "text",
+          "id": "recurring_price_2",
+          "label": "Recurring price · option 2"
+        },
+        {
+          "type": "text",
+          "id": "recurring_price_3",
+          "label": "Recurring price · option 3"
         },
         {
           "type": "text",

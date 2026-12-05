@@ -39,6 +39,9 @@
   templates/page.cwc_direct_checkout.json. The original
   snippet is unchanged and still powers every other template.
 
+  Optional "Recurring price · option 1/2/3" settings override the
+  computed value per tier (e.g. "$39.99"). Blank = computed.
+
   The only change: Note 1 accepts a [price] token. It is
   replaced with the RECURRING price of the selected tier
   (e.g. "[price] every 30 days" → "$39.99 every 30 days")
@@ -59,7 +62,12 @@
     assign note_1_has_price = true
   endif
 
-  assign initial_variant = product.selected_or_first_available_variant
+  comment
+    Start on the same variant the tier cards pre-select
+    (default_variant from the section), so the note doesn't
+    flash option 1's price before the script corrects it.
+  endcomment
+  assign initial_variant = default_variant | default: product.selected_or_first_available_variant
   assign initial_recurring = initial_variant.price
   assign initial_allocation = initial_variant.selling_plan_allocations[0]
   if initial_allocation
@@ -68,6 +76,23 @@
       assign initial_recurring = initial_allocation.price_adjustments.last.price
     endif
   endif
+  assign initial_recurring = initial_recurring | money
+
+  comment
+    Manual per-option overrides (Recurring price · option 1/2/3).
+    Option N = the Nth value of the product's first option, i.e.
+    the same order as the tier cards (data-tier-index).
+  endcomment
+  assign initial_option_value = initial_variant.options[0]
+  for value in product.options_with_values[0].values
+    if value == initial_option_value
+      assign override_key = 'recurring_price_' | append: forloop.index
+      if block.settings[override_key] != blank
+        assign initial_recurring = block.settings[override_key]
+      endif
+      break
+    endif
+  endfor
 -%}
 
 {%- liquid
@@ -554,7 +579,7 @@
           {%- if note_1_has_price -%}
             {%- capture recurring_span -%}
               <span class="cwc-atc-tiers__recurring-price" data-recurring-price>
-                {{- initial_recurring | money -}}
+                {{- initial_recurring | escape -}}
               </span>
             {%- endcapture -%}
             {{ block.settings.note_1 | escape | replace: recurring_token, recurring_span }}
@@ -610,6 +635,13 @@
         {%- endfor -%}
       }
     </script>
+    <script type="application/json" data-recurring-overrides>
+      {
+        "1": {{ block.settings.recurring_price_1 | json }},
+        "2": {{ block.settings.recurring_price_2 | json }},
+        "3": {{ block.settings.recurring_price_3 | json }}
+      }
+    </script>
     <script>
       (function () {
         var root = document.getElementById('cwc-atc-tiers-{{ block.id }}');
@@ -625,13 +657,32 @@
           return;
         }
 
+        var overrides = {};
+        var overridesEl = root.querySelector('[data-recurring-overrides]');
+        try {
+          overrides = JSON.parse(overridesEl ? overridesEl.textContent : '{}') || {};
+        } catch (e) {}
+
+        function selectedButton() {
+          var section = root.closest('form') || document;
+          return section.querySelector('.cwc-featured-product__option_button.selected[data-variant-id]');
+        }
+
+        // Manual "Recurring price · option N" wins; else the selling-plan price.
         function show(variantId) {
-          if (variantId && prices[variantId]) priceEl.textContent = prices[variantId];
+          var scope = root.closest('form') || document;
+          var btn = (variantId && scope.querySelector('.cwc-featured-product__option_button[data-variant-id="' + variantId + '"]')) || selectedButton();
+          var wrap = btn && btn.closest('[data-tier-index]');
+          var tier = wrap && wrap.getAttribute('data-tier-index');
+          if (tier && overrides[tier]) {
+            priceEl.textContent = overrides[tier];
+          } else if (variantId && prices[variantId]) {
+            priceEl.textContent = prices[variantId];
+          }
         }
 
         function syncFromSelected() {
-          var section = root.closest('form') || document;
-          var selected = section.querySelector('.cwc-featured-product__option_button.selected[data-variant-id]');
+          var selected = selectedButton();
           if (selected) show(selected.dataset.variantId);
         }
 
