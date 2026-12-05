@@ -435,7 +435,7 @@
       ],
       "name": "Featured Product",
       "settings": {
-        "product": "new-improved-formula-natural-dht-blocker",
+        "product": "get-natural-dht-blocker-2-0",
         "background_color": "#ffffff",
         "padding_top": 40,
         "padding_bottom": 40,
@@ -1613,21 +1613,21 @@
       "type": "CWC_sales_notification",
       "settings": {
         "product": "new-improved-formula-natural-dht-blocker",
+        "metaobject_type": "sales_notifications",
+        "metaobject_handle": "sales-notifications-s9jcluem",
         "product_label": "",
         "purchased_text": "purchased",
         "show_image": true,
         "first_delay": 4,
         "interval": 10,
+        "interval_max": 15,
         "display_time": 6,
         "min_seconds": 45,
         "max_minutes": 20,
         "bg_color": "#ffffff",
         "text_color": "#111111",
         "bold_color": "#125657",
-        "border_color": "#d0f0f2",
-        "metaobject_type": "sales_notifications",
-        "metaobject_handle": "sales-notifications-s9jcluem",
-        "interval_max": 15
+        "border_color": "#d0f0f2"
       }
     }
   },
