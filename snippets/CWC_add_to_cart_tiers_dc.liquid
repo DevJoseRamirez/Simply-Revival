@@ -703,25 +703,108 @@
 
   {%- if block.settings.skip_cart -%}
     {%- comment -%}
-      Direct-to-checkout. core.js only honours data-skip-cart on its
-      bundle path (items with add-ons). On the single-item path it
-      fires cwc:item-added-to-cart on document, which opens the cart
-      drawer. We catch that event on window in the CAPTURE phase
-      (runs before any document listener), stop it so the drawer
-      never opens, and send the visitor to /checkout.
+      Direct-to-checkout.
+      core.js adds to cart via fetch('/cart/add.js'). The Upcart app
+      watches every AJAX cart add and opens its slide-out drawer on its
+      own, so blocking our cwc:item-added-to-cart event is not enough.
+
+      Instead we take over the click (window CAPTURE phase, which runs
+      before core.js's listener on the button) and do a plain, native
+      form POST to /cart/add with return_to=/checkout. It's a full page
+      navigation, so no AJAX happens and Upcart never sees it. The form
+      is sent with form.submit(), which doesn't fire a submit event,
+      so no app can catch it that way either.
+
+      Payload mirrors core.js: selected variant + selling plan, plus
+      option-level add-ons and ATC-level bundle variants (deduped).
       The sticky bar just clicks this button, so it is covered too.
     {%- endcomment -%}
     <script>
-      window.addEventListener(
-        'cwc:item-added-to-cart',
-        function (event) {
-          var detail = event.detail || {};
-          if (detail.sectionId !== '{{ section_id }}') return;
-          event.stopImmediatePropagation();
-          window.location.href = '/checkout';
-        },
-        true
-      );
+      (function () {
+        var SECTION_ID = '{{ section_id }}';
+        var BTN_ID = 'add-to-cart-' + SECTION_ID;
+        var submitting = false;
+
+        function scope() {
+          return document.getElementById('shopify-section-' + SECTION_ID) || document;
+        }
+
+        function addInput(form, name, value) {
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          form.appendChild(input);
+        }
+
+        function collectExtras(root, btn) {
+          var extras = [];
+          var selected = root.querySelector('.cwc-featured-product__option_button.selected');
+          if (selected) {
+            for (var i = 1; i <= 2; i++) {
+              var a = selected.dataset['addonVariant-' + i];
+              if (a && !isNaN(a)) extras.push(String(Number(a)));
+            }
+          }
+          ['bundleVariant1', 'bundleVariant2', 'bundleVariant3', 'bundleVariant4'].forEach(function (key) {
+            var b = btn.dataset[key];
+            if (b && !isNaN(b)) extras.push(String(Number(b)));
+          });
+          return extras.filter(function (id, idx) {
+            return extras.indexOf(id) === idx;
+          });
+        }
+
+        window.addEventListener(
+          'click',
+          function (event) {
+            var btn = event.target && event.target.closest ? event.target.closest('#' + BTN_ID) : null;
+            if (!btn || btn.disabled) return;
+
+            var root = scope();
+            var variantInput = root.querySelector('.variant-id-input');
+            var variantId = variantInput && variantInput.value;
+            if (!variantId) return; // let core.js handle / warn
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (submitting) return;
+            submitting = true;
+            btn.setAttribute('aria-busy', 'true');
+
+            var planInput = root.querySelector('.selling-plan-input');
+            var sellingPlan = planInput && planInput.value;
+
+            var form = document.createElement('form');
+            form.method = 'post';
+            form.action = '/cart/add';
+            form.style.display = 'none';
+
+            var n = 0;
+            collectExtras(root, btn).forEach(function (id) {
+              if (id === String(variantId)) return;
+              addInput(form, 'items[' + n + '][id]', id);
+              addInput(form, 'items[' + n + '][quantity]', '1');
+              n++;
+            });
+            addInput(form, 'items[' + n + '][id]', variantId);
+            addInput(form, 'items[' + n + '][quantity]', '1');
+            if (sellingPlan) addInput(form, 'items[' + n + '][selling_plan]', sellingPlan);
+
+            addInput(form, 'return_to', '/checkout');
+            document.body.appendChild(form);
+            HTMLFormElement.prototype.submit.call(form);
+          },
+          true
+        );
+
+        // Back button (bfcache) restores the page — let the button work again.
+        window.addEventListener('pageshow', function () {
+          submitting = false;
+          var btn = document.getElementById(BTN_ID);
+          if (btn) btn.removeAttribute('aria-busy');
+        });
+      })();
     </script>
   {%- endif -%}
 </div>
