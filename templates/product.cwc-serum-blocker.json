@@ -382,12 +382,13 @@
         "price_display_PeyPD7": {
           "type": "price_display",
           "settings": {
-            "save_label": "Fall Sale - Save"
+            "save_label": "HOLIDAY SALE - Save"
           }
         },
         "low_stock_X3WxmQ": {
           "type": "low_stock",
           "settings": {
+            "inventory_threshold": 1000,
             "text_primary": "Low Stock",
             "text_primary_color": "#125657",
             "text_secondary": "Selling Fast",
@@ -488,6 +489,7 @@
           "type": "warning_notice",
           "settings": {
             "title": "WARNING: Low Stock Notice",
+            "show_icon": true,
             "text": "<p>This product sold out 4 times this year. We encourage you to take advantage of the <strong>limited sale</strong> and buy now. Subscribing protects you against future stockouts.</p>",
             "bg_color": "#fef2f2",
             "border_color": "#fca5a5",
@@ -672,7 +674,9 @@
         "bg_color": "#fffee3",
         "text_color": "#111111",
         "padding_top": 32,
-        "padding_bottom": 32
+        "padding_bottom": 32,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
       }
     },
     "cwc_product_highlight_rows_EUh8KV": {
@@ -957,7 +961,9 @@
         "card_bg": "#ffffff",
         "highlight_color": "#009370",
         "padding_top": 20,
-        "padding_bottom": 20
+        "padding_bottom": 20,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
       }
     },
     "cwc_background_features_fzEHDf": {
@@ -1254,7 +1260,9 @@
         "button_bg": "#125657",
         "button_text": "#ffffff",
         "padding_top": 32,
-        "padding_bottom": 32
+        "padding_bottom": 32,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>Individual results vary. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>"
       }
     },
     "cwc_problem_solution_3rW9Gt": {
