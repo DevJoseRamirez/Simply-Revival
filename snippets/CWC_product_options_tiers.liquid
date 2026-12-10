@@ -227,8 +227,33 @@
               {%- assign addon_2 = block.settings.cart_addon_2_opt3 -%}
           {%- endcase -%}
 
+          {%- comment -%}
+            PER-BAG MODE (opt-in) · only when the block has
+            save_mode == 'per_bag'. That setting exists solely in
+            CWC_featured_product_dc's schema, so in every other
+            section it's nil and the savings path below runs as-is.
+            Price per bag = displayed tier price ÷ bags in the tier.
+          {%- endcomment -%}
+          {%- assign per_bag_display = null -%}
+          {%- if block.settings.save_mode == 'per_bag' and candidate -%}
+            {%- case tier_number -%}
+              {%- when 1 -%}{%- assign bag_count = block.settings.bags_1 | default: 1 -%}
+              {%- when 2 -%}{%- assign bag_count = block.settings.bags_2 | default: 1 -%}
+              {%- when 3 -%}{%- assign bag_count = block.settings.bags_3 | default: 1 -%}
+              {%- else -%}{%- assign bag_count = 1 -%}
+            {%- endcase -%}
+            {%- if bag_count < 1 -%}{%- assign bag_count = 1 -%}{%- endif -%}
+            {%- assign per_bag_cents = display_price | times: 1.0 | divided_by: bag_count | round -%}
+            {%- assign per_bag_suffix = block.settings.per_bag_suffix | default: 'per bag' -%}
+            {%- assign per_bag_display = per_bag_cents | money | append: ' ' | append: per_bag_suffix -%}
+          {%- endif -%}
+
           {%- assign save_display = null -%}
-          {%- if save_override != blank -%}
+          {%- if per_bag_display -%}
+            {%- if save_override != blank -%}
+              {%- assign per_bag_display = save_override -%}
+            {%- endif -%}
+          {%- elsif save_override != blank -%}
             {%- assign save_display = save_override -%}
           {%- elsif save_money > 0 -%}
             {%- if block.settings.save_rounding == 'exact' -%}
@@ -323,7 +348,11 @@
 
               <span class="cwc-gift-tier__labels">
                 <span class="cwc-gift-tier__title">{{ title_display }}</span>
-                {%- if save_display -%}
+                {%- if per_bag_display -%}
+                  <span class="cwc-gift-tier__save cwc-gift-tier__save--per-bag">
+                    {{- per_bag_display -}}
+                  </span>
+                {%- elsif save_display -%}
                   {%- comment -%}
                     New class name on purpose — keeps ui.js:290 from
                     overwriting this with a percentage.

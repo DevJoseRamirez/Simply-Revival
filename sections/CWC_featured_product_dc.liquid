@@ -1137,6 +1137,42 @@
           "content": "Copy"
         },
         {
+          "type": "select",
+          "id": "save_mode",
+          "label": "Line under tier title",
+          "options": [
+            { "value": "savings", "label": "You save $X" },
+            { "value": "per_bag", "label": "Price per bag" }
+          ],
+          "default": "savings"
+        },
+        {
+          "type": "text",
+          "id": "per_bag_suffix",
+          "label": "Per-bag suffix",
+          "default": "per bag",
+          "info": "Price per bag mode only. Shows e.g. \"$34.99 per bag\"."
+        },
+        {
+          "type": "number",
+          "id": "bags_1",
+          "label": "Bags in tier 1",
+          "default": 1,
+          "info": "Price per bag mode: tier price ÷ this number (paid bags only, not free ones)."
+        },
+        {
+          "type": "number",
+          "id": "bags_2",
+          "label": "Bags in tier 2",
+          "default": 2
+        },
+        {
+          "type": "number",
+          "id": "bags_3",
+          "label": "Bags in tier 3",
+          "default": 3
+        },
+        {
           "type": "text",
           "id": "save_label",
           "label": "Savings label",
@@ -1934,7 +1970,7 @@
           "id": "note_1",
           "label": "Note 1",
           "default": "Refills Ship Every 25 Days",
-          "info": "Type [price] to show the selected plan's recurring price, e.g. \"[price] every 30 days\". It updates when the shopper picks a different option."
+          "info": "Type [price] for the selected plan's recurring price, or [price_each] for that price divided by the bags paid for (see Bags paid below), e.g. \"Refills Ship Every 30 Days ([price_each]/ea)\". Updates when the shopper picks a different option."
         },
         {
           "type": "text",
@@ -1951,6 +1987,25 @@
           "type": "text",
           "id": "recurring_price_3",
           "label": "Recurring price · option 3"
+        },
+        {
+          "type": "number",
+          "id": "recurring_bags_1",
+          "label": "Bags paid · option 1",
+          "default": 1,
+          "info": "[price_each] = recurring price ÷ this. Count paid bags only, not free ones."
+        },
+        {
+          "type": "number",
+          "id": "recurring_bags_2",
+          "label": "Bags paid · option 2",
+          "default": 2
+        },
+        {
+          "type": "number",
+          "id": "recurring_bags_3",
+          "label": "Bags paid · option 3",
+          "default": 3
         },
         {
           "type": "text",

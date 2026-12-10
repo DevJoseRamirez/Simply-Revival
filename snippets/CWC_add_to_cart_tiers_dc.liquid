@@ -93,6 +93,74 @@
       break
     endif
   endfor
+
+  comment
+    [price_each] · recurring price ÷ paid bags for each tier
+    ("Bags paid · option N", default 1). Same source as [price]:
+    the manual "Recurring price · option N" if set (parsed from
+    text like "$79.99"), else the selling-plan recurring price.
+    Pre-computed per tier here; the script below swaps it live.
+  endcomment
+  assign each_token = '[price_each]'
+  assign note_1_has_each = false
+  if block.settings.note_1 contains each_token
+    assign note_1_has_each = true
+  endif
+
+  assign each_json = ''
+  assign initial_each = ''
+  if note_1_has_each
+    for value in product.options_with_values[0].values
+      assign tier_i = forloop.index
+      assign tier_variant = null
+      for v in product.variants
+        if v.options[0] == value
+          assign tier_variant = v
+          break
+        endif
+      endfor
+      if tier_variant == null
+        continue
+      endif
+
+      assign tier_cents = tier_variant.price
+      assign tier_alloc = tier_variant.selling_plan_allocations[0]
+      if tier_alloc
+        assign tier_cents = tier_alloc.price
+        if tier_alloc.price_adjustments.size > 1
+          assign tier_cents = tier_alloc.price_adjustments.last.price
+        endif
+      endif
+
+      assign override_key = 'recurring_price_' | append: tier_i
+      assign override_text = block.settings[override_key] | strip
+      if override_text != blank
+        assign override_num = override_text | remove: '$' | remove: ',' | strip
+        assign tier_cents = override_num | times: 100 | round
+      endif
+
+      assign bags_key = 'recurring_bags_' | append: tier_i
+      assign tier_bags = block.settings[bags_key] | default: 1
+      if tier_bags < 1
+        assign tier_bags = 1
+      endif
+
+      assign tier_each = tier_cents | times: 1.0 | divided_by: tier_bags | round | money
+      if each_json != ''
+        assign each_json = each_json | append: ','
+      endif
+      assign tier_each_json = tier_each | json
+      assign each_json = each_json | append: '"' | append: tier_i | append: '":' | append: tier_each_json
+      if value == initial_option_value
+        assign initial_each = tier_each
+      endif
+    endfor
+  endif
+
+  assign note_1_dynamic = false
+  if note_1_has_price or note_1_has_each
+    assign note_1_dynamic = true
+  endif
 -%}
 
 {%- liquid
@@ -262,6 +330,7 @@
      margin-top: 10px;
      color: var(--atc-note);
      font-size: .8125rem;
+     font-size: .75rem;
      line-height: 1.3;
      padding-bottom: 1.5rem;
    }
@@ -576,13 +645,30 @@
               stroke-linejoin="round"
             />
           </svg>
-          {%- if note_1_has_price -%}
+          {%- if note_1_dynamic -%}
             {%- capture recurring_span -%}
               <span class="cwc-atc-tiers__recurring-price" data-recurring-price>
                 {{- initial_recurring | escape -}}
               </span>
             {%- endcapture -%}
-            {{ block.settings.note_1 | escape | replace: recurring_token, recurring_span }}
+            {%- capture each_span -%}
+              <span class="cwc-atc-tiers__recurring-price" data-recurring-each>
+                {{- initial_each | escape -}}
+              </span>
+            {%- endcapture -%}
+            {%- comment -%} [price_each] first; "[price]" is not a substring of it, but keep the order explicit. {%- endcomment -%}
+            {%- comment -%}
+              One wrapper so the note's flex gap only spaces icon ↔ text,
+              not "(" ↔ price ↔ "/ea)".
+            {%- endcomment -%}
+            <span class="cwc-atc-tiers__note-text">
+              {{-
+                block.settings.note_1
+                | escape
+                | replace: each_token, each_span
+                | replace: recurring_token, recurring_span
+              -}}
+            </span>
           {%- else -%}
             {{ block.settings.note_1 }}
           {%- endif -%}
@@ -612,7 +698,7 @@
     </div>
   {%- endif -%}
 
-  {%- if note_1_has_price -%}
+  {%- if note_1_dynamic -%}
     {%- comment -%}
       Pre-formatted recurring price for every variant, keyed by
       variant id. core.js fires cwc:variant-changed on the section
@@ -642,13 +728,23 @@
         "3": {{ block.settings.recurring_price_3 | json }}
       }
     </script>
+    <script type="application/json" data-recurring-each-map>
+      { {{- each_json -}} }
+    </script>
     <script>
       (function () {
         var root = document.getElementById('cwc-atc-tiers-{{ block.id }}');
         if (!root) return;
         var mapEl = root.querySelector('[data-recurring-prices]');
         var priceEl = root.querySelector('[data-recurring-price]');
-        if (!mapEl || !priceEl) return;
+        var eachEl = root.querySelector('[data-recurring-each]');
+        if (!mapEl || (!priceEl && !eachEl)) return;
+
+        var eachMap = {};
+        var eachMapEl = root.querySelector('[data-recurring-each-map]');
+        try {
+          eachMap = JSON.parse(eachMapEl ? eachMapEl.textContent : '{}') || {};
+        } catch (e) {}
 
         var prices = {};
         try {
@@ -671,13 +767,22 @@
         // Manual "Recurring price · option N" wins; else the selling-plan price.
         function show(variantId) {
           var scope = root.closest('form') || document;
-          var btn = (variantId && scope.querySelector('.cwc-featured-product__option_button[data-variant-id="' + variantId + '"]')) || selectedButton();
+          var btn =
+            (variantId &&
+              scope.querySelector('.cwc-featured-product__option_button[data-variant-id="' + variantId + '"]')) ||
+            selectedButton();
           var wrap = btn && btn.closest('[data-tier-index]');
           var tier = wrap && wrap.getAttribute('data-tier-index');
-          if (tier && overrides[tier]) {
-            priceEl.textContent = overrides[tier];
-          } else if (variantId && prices[variantId]) {
-            priceEl.textContent = prices[variantId];
+          if (priceEl) {
+            if (tier && overrides[tier]) {
+              priceEl.textContent = overrides[tier];
+            } else if (variantId && prices[variantId]) {
+              priceEl.textContent = prices[variantId];
+            }
+          }
+          // [price_each]: recurring ÷ paid bags, pre-computed per tier in Liquid.
+          if (eachEl && tier && eachMap[tier]) {
+            eachEl.textContent = eachMap[tier];
           }
         }
 
