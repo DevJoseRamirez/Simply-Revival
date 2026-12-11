@@ -245,9 +245,26 @@
        font-size: .8125rem;
      }
 
+     /* keep both notes on one line on mobile (scale text to fit) */
      .cwc-atc-tiers .cwc-atc-tiers__notes {
-       font-size: .75rem;
-       gap: 4px 10px;
+       flex-wrap: nowrap;
+       font-size: clamp(.5625rem, 2.7vw, .75rem);
+       gap: 0 6px;
+       gap: 0 4px;
+       white-space: nowrap;
+       max-width: 100%;
+     }
+
+     .cwc-atc-tiers .cwc-atc-tiers__note {
+       align-items: center;
+       gap: 4px;
+       min-width: 0;
+       white-space: nowrap;
+     }
+
+     .cwc-atc-tiers .cwc-atc-tiers__note svg {
+       width: .9em;
+       height: .9em;
      }
    }
 
