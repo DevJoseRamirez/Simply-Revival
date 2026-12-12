@@ -149,11 +149,13 @@
       endif
 
       comment
-        Full ($39.99) for desktop; rounded UP to the whole dollar ($40) for
-        mobile. Round to integer cents first so float noise can't bump an
-        exact dollar amount up (e.g. 12000 / 3 → $40, not $41).
+        Per-bag price, truncated DOWN to the cent (integer division):
+        $79.99 / 2 = $39.995 → $39.99, not $40.00. tier_cents and
+        tier_bags are both integers, so divided_by floors.
       endcomment
-      assign tier_each_cents = tier_cents | times: 1.0 | divided_by: tier_bags | round
+      assign tier_cents = tier_cents | round
+      assign tier_bags = tier_bags | round
+      assign tier_each_cents = tier_cents | divided_by: tier_bags
       assign tier_each = tier_each_cents | money
       assign tier_each_round = tier_each_cents | divided_by: 100.0 | ceil | times: 100 | money_without_trailing_zeros
       if each_json != ''
@@ -362,7 +364,7 @@
      opacity: .45;
    }
 
-   /* [price_each]: full price on desktop, whole-dollar on mobile */
+   /* [price_each]: full price on all screens (rounded span kept but hidden) */
    .cwc-atc-tiers .cwc-atc-tiers__each-round {
      display: none;
    }
@@ -395,7 +397,7 @@
      /* keep both notes on one line on mobile (scale text to fit) */
      .cwc-atc-tiers .cwc-atc-tiers__notes {
        flex-wrap: nowrap;
-       font-size: clamp(.5625rem, 2.7vw, .75rem);
+       font-size: clamp(.5625rem, 2.6vw, .75rem);
        gap: 0 4px;
        white-space: nowrap;
        max-width: 100%;
@@ -411,14 +413,6 @@
      .cwc-atc-tiers .cwc-atc-tiers__note svg {
        width: .9em;
        height: .9em;
-     }
-
-     .cwc-atc-tiers .cwc-atc-tiers__each-full {
-       display: none;
-     }
-
-     .cwc-atc-tiers .cwc-atc-tiers__each-round {
-       display: inline;
      }
    }
 
