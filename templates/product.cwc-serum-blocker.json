@@ -361,15 +361,15 @@
           "type": "benefits",
           "settings": {
             "icon1": "shopify://shop_images/Natural_Hair_Support_Serum___Simply_Revival___Helps_maintain_fuller-looking_hair_with_consistent_use-min.png",
-            "text1": "Supports Blocking DHT - Reduce Hair Loss",
+            "text1": "Supports Blocking DHT - Reduce Hair Loss*",
             "icon2": "shopify://shop_images/Natural_Hair_Support_Serum___Simply_Revival___Deeply_hydrates_the_scalp_and_smooths_the_appearance_of_damaged_hair-min.png",
-            "text2": "Hydrates Scalp & Strengthens Hair",
+            "text2": "Hydrates Scalp & Strengthens Hair*",
             "icon3": "shopify://shop_images/bullet_icon_04-min.png",
-            "text3": "Supports Growth & Repairs Damage",
+            "text3": "Supports Growth & Repairs Damage*",
             "icon4": "shopify://shop_images/bullet_icon_01-min.png",
-            "text4": "Formulated To Be Side Effect Free",
+            "text4": "All Natural Formula*",
             "icon5": "shopify://shop_images/Simply_Revival___Safe_Blend-min.png",
-            "text5": "Designed for Men & Women",
+            "text5": "Designed for Men & Women*",
             "text6": ""
           }
         },
@@ -668,7 +668,7 @@
       "name": "Testimonial Images",
       "settings": {
         "testimonial_list": "",
-        "section_title": "<h2>Real <strong>Hair Transformations</strong></h2>",
+        "section_title": "<h2><strong>Hair Transformations</strong></h2>",
         "bold_color": "#125657",
         "section_subtitle": "",
         "bg_color": "#fffee3",
@@ -1026,7 +1026,7 @@
         "icon_block_AbpbTM": {
           "type": "icon_block",
           "settings": {
-            "text": "No Harsh Side Effects"
+            "text": "Gentle Formula"
           }
         }
       },
@@ -1078,7 +1078,7 @@
             "badge_bg": "#60a1a2",
             "badge_color": "#ffffff",
             "title": "Strength",
-            "text": "<p>Simply Revival®’s new topical serum contains pumpkin seed oil which is a strong, natural DHT blocker. </p>"
+            "text": "<p>Simply Revival®’s new topical serum contains pumpkin seed oil which is a strong, natural DHT blocker.&nbsp;</p>"
           }
         },
         "reason_TKEJHx": {
@@ -1089,7 +1089,7 @@
             "badge_bg": "#60a1a2",
             "badge_color": "#ffffff",
             "title": "9 Legendary Oils. One formula",
-            "text": "<p>We combined 9 of the best natural oils into one potent formula designed to support a healthy hair growth cycle and reduce excess shedding — without harsh side effects.</p>"
+            "text": "<p>We combined 9 of the best natural oils into one potent formula designed to support a healthy hair growth cycle and reduce excess shedding.</p>"
           }
         },
         "reason_YLnYnw": {
@@ -1099,8 +1099,8 @@
             "badge": "Reason 3",
             "badge_bg": "#60a1a2",
             "badge_color": "#ffffff",
-            "title": "No dryness. No hassle. No Side Effects",
-            "text": "<p>Our natural formula is designed to be safe and effective. Great results without the risk.</p>"
+            "title": "No dryness. No hassle.",
+            "text": "<p>Our natural formula is designed to avoid dry scalp & fit into any routine.&nbsp;</p>"
           }
         },
         "reason_xJhUca": {
@@ -1111,7 +1111,7 @@
             "badge_bg": "#60a1a2",
             "badge_color": "#ffffff",
             "title": "Real Results Fast",
-            "text": "<p>Most people see a visible difference in hair shedding in 30 days or less - then comes new found confidence. </p>"
+            "text": "<p>Most people see a visible difference in hair shedding in 30 days or less - then comes new found confidence.&nbsp;</p>"
           }
         },
         "reason_az3atk": {
@@ -1309,7 +1309,7 @@
             "icon2": "shopify://shop_images/Simply_Revival___New_found_confidence-min.png",
             "text2": "New found confidence",
             "icon3": "shopify://shop_images/Simply_Revival___No_harsh_side_effects-min_a3ac93f0-38c8-4903-88e4-7ddcc56efb4e.png",
-            "text3": "All Natural - No harsh side effects"
+            "text3": "All Natural"
           }
         },
         "image_row_Bdgqed": {
@@ -1347,15 +1347,15 @@
         "fact_blend": {
           "type": "fact",
           "settings": {
-            "number": "350mg+",
-            "title": "<p>Proprietary herbal blend per serving</p>",
-            "text": "<p>Including saw palmetto and stinging nettle</p>"
+            "number": "1 Simple Solution",
+            "title": "<p>All in one oil blend</p>",
+            "text": "<p>Including argan oil & pumpkin seed</p>"
           }
         },
         "fact_herbs": {
           "type": "fact",
           "settings": {
-            "number": "10",
+            "number": "9",
             "title": "<p>Legendary herbs in one formula</p>",
             "text": "<p>Chosen to support a healthy hair growth cycle</p>"
           }
@@ -1364,8 +1364,8 @@
           "type": "fact",
           "settings": {
             "number": "2",
-            "title": "<p>Capsules a day</p>",
-            "text": "<p>Tasteless, plant-based, taken with breakfast</p>"
+            "title": "<p>drops a day</p>",
+            "text": "<p>Topical solution for easy application</p>"
           }
         },
         "fact_free": {
@@ -1385,8 +1385,8 @@
       ],
       "name": "Key Facts",
       "settings": {
-        "heading": "<p>What's <strong>Inside</strong> Every Capsule</p>",
-        "subtext": "<p>Ten plant-based ingredients, full doses, nothing hidden behind a label.</p>",
+        "heading": "<p>What's <strong>Inside</strong>&nbsp;</p>",
+        "subtext": "<p>9 plant-based ingredients, full doses, nothing hidden behind a label.</p>",
         "heading_font": "--g-font-1",
         "number_font": "--g-font-2",
         "bg_color": "#faf9f6",
@@ -1493,7 +1493,7 @@
             "background_color": "#60a1a2",
             "text_color": "#ffffff",
             "icon1": "shopify://shop_images/Simply_Revival___No_harsh_side_effects-min_a3ac93f0-38c8-4903-88e4-7ddcc56efb4e.png",
-            "text1": "No harsh side effects",
+            "text1": "Gentle Formula",
             "icon2": "shopify://shop_images/Simply_Revival___All_Natural-min.png",
             "text2": "All Natural Formula",
             "icon3": "shopify://shop_images/Simply_Revival___Preservative_paraben_free-min.png",
@@ -1520,7 +1520,7 @@
         "bullet_tHDNbt": {
           "type": "bullet",
           "settings": {
-            "text": "<p><strong>Real Results Without Harsh Side Effects</strong> – Gentle on your body, tough on hair loss.</p>",
+            "text": "<p><strong>Real Results Without Compromise</strong>&nbsp;– Gentle on your body, tough on hair loss.</p>",
             "text_color": "#ffffff"
           }
         },

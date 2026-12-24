@@ -169,7 +169,7 @@
       }
     },
     "cwc_featured_product_B7WhGk": {
-      "type": "CWC_featured_product",
+      "type": "CWC_featured_product_dc",
       "blocks": {
         "image_carousel_jFp4EA": {
           "type": "image_carousel",
@@ -236,6 +236,11 @@
         "product_options_tiers_VQkADh": {
           "type": "product_options_tiers",
           "settings": {
+            "save_mode": "per_bag",
+            "per_bag_suffix": "per bag",
+            "bags_1": 1,
+            "bags_2": 2,
+            "bags_3": 3,
             "save_label": "You save",
             "save_rounding": "nearest_dollar",
             "divider_label": "PLUS FREE GIFTS",
@@ -298,7 +303,7 @@
             "cart_addon_2_opt2": "",
             "title_text_3": "",
             "image3": "shopify://shop_images/herbal_hair_formula-01_b3129174-3900-42ac-9530-6f5234cf482a.png",
-            "badge_text_3": "Best Value + Free Shipping",
+            "badge_text_3": "Best Value",
             "servings_text_3": "",
             "save_text_3": "",
             "included_title_3": "3x Simply Revival DHT Blocker",
@@ -340,8 +345,14 @@
             "button_hover_text_color": "#125657",
             "show_arrow": true,
             "guarantee_text": "365-Day Guarantee",
-            "note_1": "Refills Ship Every 28 Days",
-            "note_2": "Stop or Cancel Anytime",
+            "note_1": "Refills Ship Every 28 Days ([price_each]/ea)",
+            "recurring_price_1": "$39.99",
+            "recurring_price_2": "$79.99",
+            "recurring_price_3": "$99.99",
+            "recurring_bags_1": 1,
+            "recurring_bags_2": 2,
+            "recurring_bags_3": 3,
+            "note_2": "Stop or cancel anytime",
             "note_color": "#3d4a4a",
             "enable_sticky_atc": false,
             "sticky_button_text": "Add To Cart",
