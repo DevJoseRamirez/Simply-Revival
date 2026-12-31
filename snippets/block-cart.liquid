@@ -62,7 +62,7 @@
          </div>
       {% endif %}
      
-      <footer class="mini-cart-footer js-cart-bottom pb-4">
+      <div class="mini-cart-footer js-cart-bottom pb-4">
           <div class="mini-cart-total font-family-1">
             <div class="d-flex align-items-center mb-3 pb-3 border-bottom block-addon gap-5 ">
               {%- if settings.e_notecart -%}
@@ -217,7 +217,7 @@
               data-src="{{ settings.safe_checkout_pcart | image_url: width: 500 }}"/>
           </div>
           {%- endif -%}
-        </footer>
+        </div>
     </div>
       <div class="overlaycart">
       </div>

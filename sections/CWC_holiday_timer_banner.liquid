@@ -108,9 +108,10 @@
 
 {% unless hide_when_expired %}
   {% if banner_title != blank or section.settings.show_timer %}
-    <section
+    <aside
       id="CWC_holiday_timer_banner-{{ section.id }}"
       class="cwc-holiday-timer-banner"
+      aria-label="Limited-time offer"
     >
       <a
         class="cwc-holiday-timer-banner__container"
@@ -167,7 +168,7 @@
           </div>
         {% endif %}
       </a>
-    </section>
+    </aside>
   {% endif %}
 {% endunless %}
 
