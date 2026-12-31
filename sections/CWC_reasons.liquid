@@ -97,7 +97,7 @@
                     {% endif %}
 
                     {% if block.settings.title != blank %}
-                      <h3 class="cwc-reasons__title">{{ block.settings.title }}</h3>
+                      <h3 class="cwc-reasons__title" id="reason-title-{{ section.id }}-{{ block.id }}">{{ block.settings.title }}</h3>
                     {% endif %}
                   </div>
                 {% endif %}
@@ -110,7 +110,16 @@
               {% endif %}
             </div>
             <!-- Toggle button always at bottom -->
-            <button class="toggle-button" aria-expanded="false">
+            <button
+              type="button"
+              class="toggle-button"
+              aria-expanded="false"
+              {% if block.settings.title != blank %}
+                aria-labelledby="reason-title-{{ section.id }}-{{ block.id }}"
+              {% else %}
+                aria-label="Show details"
+              {% endif %}
+            >
               <span class="cwc-icon-plus">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
@@ -208,7 +217,7 @@
           "type": "color",
           "id": "caption_bg",
           "label": "Caption background",
-          "default": "#60A1A2"
+          "default": "#3e7374"
         },
         {
           "type": "color",
@@ -273,7 +282,7 @@
           "type": "color",
           "id": "badge_bg",
           "label": "Badge background",
-          "default": "#60A1A2"
+          "default": "#3e7374"
         },
         {
           "type": "color",

@@ -511,6 +511,9 @@ function initFeaturedProduct(section, sectionId, variants, sellingPlanGroups) {
             setTimeout(() => {
               otherAnswer.style.maxHeight = "0";
               other.classList.remove("active");
+              other
+                .querySelector(".cwc-featured-product__faq-question")
+                ?.setAttribute("aria-expanded", "false");
               if (otherIcon) otherIcon.textContent = "+";
             }, 10);
           }
@@ -525,12 +528,14 @@ function initFeaturedProduct(section, sectionId, variants, sellingPlanGroups) {
             setTimeout(() => {
               answer.style.maxHeight = "0";
               item.classList.remove("active");
+              question.setAttribute("aria-expanded", "false");
               if (icon) icon.textContent = "+";
             }, 10);
           } else {
             console.log(`Opening clicked FAQ ${index}`);
             // Open this FAQ
             item.classList.add("active");
+            question.setAttribute("aria-expanded", "true");
             if (icon) icon.textContent = "−";
             answer.style.maxHeight = answer.scrollHeight + "px";
 

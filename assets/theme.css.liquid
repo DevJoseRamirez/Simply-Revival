@@ -13713,3 +13713,79 @@ button:active {
   -webkit-tap-highlight-color: transparent;
   box-shadow: none;
 }
+
+/* === Accessibility: keyboard focus ring ===
+   Overrides every outline: none in the theme, Bootstrap and section CSS.
+   The white halo keeps the ring visible on dark sections. */
+*:focus-visible {
+  outline: 3px solid #005a8c !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #fff !important;
+}
+
+/* The skip link moves focus to the main area: keep it clear of the sticky header,
+   and don't ring the whole page */
+#MainContent {
+  scroll-margin-top: 90px;
+}
+
+#MainContent:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* === Accessibility: carousel announcements ===
+   Swiper adds "This is the last slide" etc. for screen readers. The theme's
+   older Swiper CSS doesn't hide it, so hide it visually here. Don't use
+   display: none, or screen readers lose it too. */
+.swiper .swiper-notification {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+/* === Accessibility: skip link === */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  padding: 12px 20px;
+  background: #fff;
+  color: #16201f;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  padding: 12px 20px;
+  background: #fff;
+  color: #16201f;
+}
+
+/* === Accessibility: review app rating number ===
+   The app sets #f3c621 with its own !important rule; the doubled ID outranks it.
+   3:1 is enough here because the number is 64px bold. */
+#az_reviews#az_reviews .box_rating4_average {
+  color: #b5900a !important;
+}
+
+/* === Accessibility: 16px review form fields on mobile, so iOS doesn't zoom on tap === */
+@media only screen and (max-width: 989px) {
+  #az_reviews select,
+  #az_reviews #enter_reviews textarea,
+  #az_reviews #enter_questions textarea,
+  #az_reviews form#enter_reviews input[type="email"],
+  #az_reviews form#enter_questions input[type="email"],
+  #az_reviews form#enter_reviews input[type="text"],
+  #az_reviews form#enter_questions input[type="text"] {
+    font-size: 16px !important;
+  }
+}

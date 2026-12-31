@@ -73,6 +73,12 @@
 
 }
 
+/* .faq-item clips its children, so draw the focus ring inside the button */
+.faq-item .faq-question:focus-visible {
+    outline-offset: -5px !important;
+    box-shadow: none !important;
+}
+
 .faq-question p {
     margin: 0rem;
     font-weight: inherit;

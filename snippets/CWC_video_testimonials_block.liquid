@@ -37,6 +37,7 @@
                 <div class="cwc-video-testimonials-block__card">
                   <div class="cwc-video-testimonials-block__video-wrapper">
                     <video
+                      aria-label="Customer testimonial {{ i }}"
                       data-video-id="{{ block.id }}-{{ i }}"
                       class="cwc-video-testimonials-block__video"
                       playsinline
@@ -50,7 +51,11 @@
                       {% endif %}
                     </video>
 
-                    <div class="cwc-video-testimonials-block__play-btn" aria-label="Play video">
+                    <button
+                      type="button"
+                      class="cwc-video-testimonials-block__play-btn"
+                      aria-label="Play video testimonial {{ i }}"
+                    >
                       <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <foreignObject x="-7.62703" y="-7.61355" width="59.9436" height="59.9436">
                           <div xmlns="http://www.w3.org/1999/xhtml"
@@ -65,7 +70,7 @@
                           </clipPath>
                         </defs>
                       </svg>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -105,10 +110,17 @@
       const carouselEl = document.querySelector('.cwc-video-testimonials-block__carousel--' + blockId);
       if (!carouselEl) return;
 
+      // No loop, so the last snap position is always 100%
+      const updateProgress = function (s) {
+        const bar = document.querySelector('.cwc-video-testimonials-block__progress-bar--' + blockId);
+        if (bar && s.snapGrid.length) bar.style.width = ((s.snapIndex + 1) / s.snapGrid.length) * 100 + '%';
+      };
+
       const swiper = new Swiper(carouselEl, {
-        loop: true,
+        // Keep this off. Looping re-orders the slides on focus, which traps
+        // keyboard users inside the carousel (WCAG 2.1.2).
+        loop: false,
         speed: 400,
-          loop: true,
         slidesPerGroup: 1,  // always advance exactly one slide at a time
         preventClicks: false,
         preventClicksPropagation: false,
@@ -133,11 +145,10 @@
       s.update(); // force recalculate after reveal
       const blockRoot = document.getElementById('cwc-block-' + blockId);
       if (blockRoot) blockRoot.classList.add('is-ready');
+      updateProgress(s);
     },
-          slideChange: function (s) {
-            const bar = document.querySelector('.cwc-video-testimonials-block__progress-bar--' + blockId);
-            if (bar) bar.style.width = ((s.realIndex + 1) / s.slides.length) * 100 + '%';
-          },
+          snapIndexChange: updateProgress,
+          snapGridLengthChange: updateProgress,
         },
       });
 
@@ -161,7 +172,11 @@
         if (!videoEl || !playBtn) return;
 
         const updateBtn = function () {
+          const videoHadFocus = document.activeElement === videoEl;
           playBtn.style.display = videoEl.paused ? 'block' : 'none';
+          // One tab stop per slide: the button while paused, the video while playing
+          videoEl.tabIndex = videoEl.paused ? -1 : 0;
+          if (videoEl.paused && videoHadFocus) playBtn.focus({ preventScroll: true });
         };
 
         let downX = 0,
@@ -213,6 +228,25 @@
           },
           { passive: false }
         );
+
+        // Keyboard and screen readers send a click with no pointer events
+        playBtn.addEventListener('click', function (e) {
+          const fromKeyboard = e.detail === 0;
+          if (moved && !fromKeyboard) return;
+          if (!videoEl.paused) return;
+          pauseOtherVideos(videoEl);
+          videoEl.play().catch(function (err) {
+            console.warn('play() blocked:', err);
+          });
+          updateBtn();
+          if (fromKeyboard) videoEl.focus({ preventScroll: true });
+        });
+
+        videoEl.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          if (!videoEl.paused) videoEl.pause();
+        });
 
         playBtn.addEventListener('pointercancel', unlockDrag);
         playBtn.addEventListener('pointerleave', unlockDrag);

@@ -37,6 +37,7 @@
 
                   <div class="cwc-video-testimonials__video-wrapper">
                     <video
+                      aria-label="{% if video_testimonial.author != blank %}Testimonial from {{ video_testimonial.author | escape }}{% else %}Customer testimonial{% endif %}"
                       data-video-id="{{ video_testimonial.id }}{{ forloop.index0 }}"
                       class="cwc-video-testimonials__video"
                       playsinline
@@ -50,7 +51,7 @@
                       {% endif %}
                     </video>
 
-                    <button class="cwc-video-testimonials__custom-play-button" aria-label="Play video">
+                    <button type="button" class="cwc-video-testimonials__custom-play-button" aria-label="Play video testimonial{% if video_testimonial.author != blank %} from {{ video_testimonial.author | escape }}{% endif %}">
                       <svg
                         class="play-icon"
                         width="44"
@@ -104,6 +105,7 @@
 
                     <div class="cwc-video-testimonials__video-wrapper">
                       <video
+                        aria-label="{% if block.settings.author_name != blank %}Testimonial from {{ block.settings.author_name | escape }}{% else %}Customer testimonial{% endif %}"
                         data-video-id="{{ block.id }}{{ forloop.index0 }}"
                         class="cwc-video-testimonials__video"
                         playsinline
@@ -117,7 +119,7 @@
                         {% endif %}
                       </video>
 
-                      <button class="cwc-video-testimonials__custom-play-button" aria-label="Play video">
+                      <button type="button" class="cwc-video-testimonials__custom-play-button" aria-label="Play video testimonial{% if block.settings.author_name != blank %} from {{ block.settings.author_name | escape }}{% endif %}">
                         <svg
                           class="play-icon"
                           width="44"
@@ -148,6 +150,7 @@
                   {% elsif block.settings.video_url != blank %}
                     <div class="cwc-video-testimonials__video-wrapper">
                       <video
+                        aria-label="{% if block.settings.author_name != blank %}Testimonial from {{ block.settings.author_name | escape }}{% else %}Customer testimonial{% endif %}"
                         playsinline
                         loop
                         preload="metadata"
@@ -155,7 +158,7 @@
                       >
                         <source src="{{ block.settings.video_url }}" type="video/mp4">
                       </video>
-                      <button class="cwc-custom-play-button" aria-label="Play video">
+                      <button type="button" class="cwc-custom-play-button" aria-label="Play video testimonial{% if block.settings.author_name != blank %} from {{ block.settings.author_name | escape }}{% endif %}">
                         <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <foreignObject x="-7.62703" y="-7.61355" width="59.9436" height="59.9436">
                               <div xmlns="http://www.w3.org/1999/xhtml"

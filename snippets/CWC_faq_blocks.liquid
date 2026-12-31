@@ -166,9 +166,9 @@
   }
 {% endstyle %}
 
-<button class="cwc-featured-product__faq-question" type="button">
+<button class="cwc-featured-product__faq-question" type="button" aria-expanded="false">
   {{ block.settings.title }}
-  <span class="cwc-featured-product__faq-icon">+</span>
+  <span class="cwc-featured-product__faq-icon" aria-hidden="true">+</span>
 </button>
 <div class="cwc-featured-product__faq-answer">
   {{ block.settings.content }}

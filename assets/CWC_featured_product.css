@@ -127,7 +127,7 @@ text-decoration: underline;
    ================================ */
 
 .cwc-featured-product__title>* strong {
-    background: linear-gradient(90deg, var(--highlight-start, #1e6c7a), var(--highlight-end, #45b5b7));
+    background: linear-gradient(90deg, var(--highlight-start, #1e6c7a), var(--highlight-end, #389fa1));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

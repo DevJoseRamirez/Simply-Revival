@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
           setTimeout(() => {
             otherAnswer.style.maxHeight = "0";
             other.classList.remove("open");
+            other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
             if (otherIcon) otherIcon.textContent = "+";
           }, 10);
         }
@@ -28,11 +29,13 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(() => {
           answer.style.maxHeight = "0";
           item.classList.remove("open");
+          question.setAttribute("aria-expanded", "false");
           if (icon) icon.textContent = "+";
         }, 10);
       } else {
         answer.style.maxHeight = answer.scrollHeight + "px";
         item.classList.add("open");
+        question.setAttribute("aria-expanded", "true");
         if (icon) icon.textContent = "−";
 
         answer.addEventListener(

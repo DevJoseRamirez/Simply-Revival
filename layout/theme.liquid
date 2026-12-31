@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_header_bg }}">
     <link rel="preconnect" href="//cdn.shopify.com" crossorigin>
     <link rel="dns-prefetch" href="//cdn.shopify.com">
@@ -257,12 +257,13 @@
             endif
           -%}
           {%- unless hide_header -%}
+            <a href="#MainContent" class="skip-link in-page-link disabled-anchor">{{ 'general.accessibility.skip_to_content' | t }}</a>
             {%- sections 'header-group' -%}
           {%- endunless -%}
 
           <div class="page-container page-element is-moved-by-drawer">
           {%- render 'breadcrumb' -%}
-          <main class="main-content" id="MainContent" role="main">
+          <main class="main-content" id="MainContent" role="main" tabindex="-1">
           {%- if settings.enable_animationscroll -%}
             <div id="js-scroll">
           {% endif %}

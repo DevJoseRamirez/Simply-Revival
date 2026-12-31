@@ -34,8 +34,12 @@
     font-size: 0.75rem;
     line-height: 1.5;
     color: var(--text-color, #111111);
-    opacity: 0.65;
     text-align: var(--cwc-disclaimer-align, center);
+  }
+
+  /* Parent only: on the children too, the opacity doubled up and the text was too faint */
+  .cwc_disclaimer__text {
+    opacity: 0.65;
   }
 
   .cwc_disclaimer__text > * + * {

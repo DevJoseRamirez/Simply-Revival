@@ -1,9 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // No loop, so the last snap position is always 100%
+  const updateProgress = (s) => {
+    const progressBar = document.querySelector(
+      ".cwc-video-testimonials__progress-bar",
+    );
+    if (!progressBar || !s.snapGrid.length) return;
+    progressBar.style.width = `${((s.snapIndex + 1) / s.snapGrid.length) * 100}%`;
+  };
+
   // swiper
   const swiper = new Swiper(".cwc-video-testimonials__carousel", {
     slidesPerView: 5,
     spaceBetween: 10,
-    loop: true,
+    // Keep this off. Looping re-orders the slides on focus, which traps
+    // keyboard users inside the carousel (WCAG 2.1.2).
+    loop: false,
     speed: 400,
 
     preventClicks: false,
@@ -26,16 +37,9 @@ document.addEventListener("DOMContentLoaded", function () {
       1200: { slidesPerView: 5, spaceBetween: 10 },
     },
     on: {
-      slideChange(swiper) {
-        const progressBar = document.querySelector(
-          ".cwc-video-testimonials__progress-bar",
-        );
-        if (progressBar) {
-          const progress =
-            ((swiper.realIndex + 1) / swiper.slides.length) * 100;
-          progressBar.style.width = `${progress}%`;
-        }
-      },
+      init: updateProgress,
+      snapIndexChange: updateProgress,
+      snapGridLengthChange: updateProgress,
     },
   });
   //
@@ -52,11 +56,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const TAP_MOVE_TOL = 8; // px
 
   function pauseOtherVideos(currentVideo) {
-    const currentId = currentVideo.dataset.videoId;
     document
       .querySelectorAll(".cwc-video-testimonials__swiper-slide video")
       .forEach((vid) => {
-        if (vid.dataset.videoId !== currentId) {
+        if (vid !== currentVideo) {
           vid.pause();
           const btn = vid
             .closest(".cwc-video-testimonials__video-wrapper")
@@ -75,7 +78,13 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!videoEl || !playBtn) return;
 
       const updateBtn = () => {
+        const videoHadFocus = document.activeElement === videoEl;
         playBtn.style.display = videoEl.paused ? "block" : "none";
+        // One tab stop per slide: the button while paused, the video while playing
+        videoEl.tabIndex = videoEl.paused ? -1 : 0;
+        if (videoEl.paused && videoHadFocus) {
+          playBtn.focus({ preventScroll: true });
+        }
       };
 
       // --- Play button: reliable first-tap play, without killing swipe elsewhere
@@ -132,6 +141,23 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         { passive: false },
       );
+
+      // Keyboard and screen readers send a click with no pointer events
+      playBtn.addEventListener("click", (e) => {
+        const fromKeyboard = e.detail === 0;
+        if (moved && !fromKeyboard) return;
+        if (!videoEl.paused) return;
+        pauseOtherVideos(videoEl);
+        videoEl.play().catch((err) => console.warn("play() blocked:", err));
+        updateBtn();
+        if (fromKeyboard) videoEl.focus({ preventScroll: true });
+      });
+
+      videoEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        if (!videoEl.paused) videoEl.pause();
+      });
 
       playBtn.addEventListener("pointercancel", unlockDrag);
       playBtn.addEventListener("pointerleave", unlockDrag);

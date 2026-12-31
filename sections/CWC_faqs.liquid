@@ -31,9 +31,9 @@
         {% case block.type %}
           {% when 'faq' %}
             <div class="faq-item" {{ block.shopify_attributes }}>
-              <button class="faq-question">
+              <button type="button" class="faq-question" aria-expanded="false">
                 {{ block.settings.title }}
-                <span class="toggle-icon">+</span>
+                <span class="toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer">
                 {{ block.settings.text }}

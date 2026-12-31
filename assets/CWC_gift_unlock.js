@@ -62,7 +62,15 @@
     var cells = root.querySelectorAll("[data-gift-cell]");
     for (var j = 0; j < cells.length; j++) {
       var cellTier = parseInt(cells[j].dataset.tier, 10) || 0;
-      cells[j].classList.toggle("is-unlocked", cellTier > 0 && cellTier <= tier);
+      var isUnlocked = cellTier > 0 && cellTier <= tier;
+      cells[j].classList.toggle("is-unlocked", isUnlocked);
+
+      // Screen readers: announce the gift only once it is unlocked, and
+      // the lock label until then. Matches what is shown on screen.
+      var reveal = cells[j].querySelector(".cwc-gift-strip__reveal");
+      var lock = cells[j].querySelector(".cwc-gift-strip__lock");
+      if (reveal) reveal.setAttribute("aria-hidden", isUnlocked ? "false" : "true");
+      if (lock) lock.setAttribute("aria-hidden", isUnlocked ? "true" : "false");
 
       // A cell can carry per-tier overrides — e.g. the bottle gift shows
       // one bottle on tier 2 and two bottles on tier 3. Every view is

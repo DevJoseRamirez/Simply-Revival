@@ -73,7 +73,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": true,
@@ -90,7 +90,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": false,
@@ -107,7 +107,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": true,
@@ -124,7 +124,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": false,
@@ -141,7 +141,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": true,
@@ -158,7 +158,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": false,
@@ -175,7 +175,7 @@
       "settings": {
         "bg_color": "#ffffff",
         "text_color": "#111111",
-        "pill_color": "#60a1a2",
+        "pill_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 50,
         "image_position": true,

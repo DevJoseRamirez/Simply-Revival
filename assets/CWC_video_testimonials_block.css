@@ -112,6 +112,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 2;
+    padding: 0;
     background: none;
     border: none;
     cursor: pointer;
@@ -250,4 +251,22 @@
     .cwc-video-testimonials-block__subtext>* {
         font-size: 0.9rem;
     }
+}
+
+/* The video is a tab stop while it plays. Its wrapper clips a normal focus
+   ring, so draw a two-tone ring on top of it instead. */
+.cwc-video-testimonials-block__video:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.cwc-video-testimonials-block__video-wrapper:has(video:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 3px solid #005a8c;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 3px #fff;
+    pointer-events: none;
 }

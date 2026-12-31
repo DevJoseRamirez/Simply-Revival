@@ -29,14 +29,19 @@
   <div class="cwc-social-proof__wrapper">
     {% if section.settings.show_stars %}
       {% comment %} #az_reviews {% endcomment %}
-      <a
-        {% if section.settings.star_link != blank %}
+      {% if section.settings.star_link != blank %}
+        <a
           href="{{ section.settings.star_link }}"
-        {% endif %}
-        class="cwc-social-proof__stars"
-      >
-        {% render 'CWC_trust_stars' %}
-      </a>
+          class="cwc-social-proof__stars"
+          aria-label="Read customer reviews"
+        >
+          {% render 'CWC_trust_stars' %}
+        </a>
+      {% else %}
+        <div class="cwc-social-proof__stars" aria-hidden="true">
+          {% render 'CWC_trust_stars' %}
+        </div>
+      {% endif %}
     {% endif %}
 
     {% if section.settings.heading != blank %}

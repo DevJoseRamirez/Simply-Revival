@@ -361,7 +361,7 @@
         "text_color": "#000000",
         "title_color": "#000000",
         "caption_color": "#ffffff",
-        "caption_bg": "#60a1a2",
+        "caption_bg": "#3e7374",
         "padding_top": 60,
         "padding_bottom": 60
       }
@@ -533,7 +533,7 @@
           "type": "caption",
           "settings": {
             "text": "5 reasons why",
-            "caption_bg": "#60a1a2",
+            "caption_bg": "#3e7374",
             "caption_color": "#ffffff"
           }
         },
@@ -549,7 +549,7 @@
           "settings": {
             "img": "shopify://shop_images/Simply_Revival___Reason_1_-_Clinical_Strength-min.png",
             "badge": "Reason 1",
-            "badge_bg": "#60a1a2",
+            "badge_bg": "#3e7374",
             "badge_color": "#ffffff",
             "title": "Clinical Strength",
             "text": "<p>Simply Revival® delivers 350mg+ of our proprietary blend of herbs including saw palmetto and stinging nettle.</p>"
@@ -560,7 +560,7 @@
           "settings": {
             "img": "shopify://shop_images/Simply_Revival___Reason_2_-_10_Legendary_Herbs._One_formula-min_1.png",
             "badge": "Reason 2",
-            "badge_bg": "#60a1a2",
+            "badge_bg": "#3e7374",
             "badge_color": "#ffffff",
             "title": "10 Legendary Herbs. One formula",
             "text": "<p>We combine 10 renowned herbs into one potent blend that supports scalp and hair wellness for a fuller-looking appearance.</p>"
@@ -571,7 +571,7 @@
           "settings": {
             "img": "shopify://shop_images/Simply_Revival___Reason_3_-_No_taste._No_hassle._No_Side_Effects-min.png",
             "badge": "Reason 3",
-            "badge_bg": "#60a1a2",
+            "badge_bg": "#3e7374",
             "badge_color": "#ffffff",
             "title": "No taste. No hassle. Clean and Gentle",
             "text": "<p>Our plant-based capsules are easy to swallow, tasteless, and gentle on your body.</p>"
@@ -582,7 +582,7 @@
           "settings": {
             "img": "shopify://shop_images/Simply_Revival___Reason_4_-_Real_Results_Fast-min.png",
             "badge": "Reason 4",
-            "badge_bg": "#60a1a2",
+            "badge_bg": "#3e7374",
             "badge_color": "#ffffff",
             "title": "Visible Improvement Over Time",
             "text": "<p>Many users notice their hair looks healthier and fuller with consistent use – leading to greater confidence in their routine.</p>"
@@ -593,7 +593,7 @@
           "settings": {
             "img": "shopify://shop_images/Simply_Revival___Reason_5_-_Radical_Transparency-min.png",
             "badge": "Reason 5",
-            "badge_bg": "#60a1a2",
+            "badge_bg": "#3e7374",
             "badge_color": "#ffffff",
             "title": "Radical Transparency",
             "text": "<p>No fillers. No fluff. Just clinically backed ingredients.</p>"
@@ -706,7 +706,7 @@
           "settings": {
             "text": "Hair Health Starts Here",
             "text_color": "#ffffff",
-            "bg_color": "#60a1a2"
+            "bg_color": "#3e7374"
           }
         },
         "heading_3aqWp6": {
@@ -735,7 +735,7 @@
           "type": "table",
           "settings": {
             "title": "Our Solution",
-            "bg_color": "#72c9ca",
+            "bg_color": "#318283",
             "text_color": "#ffffff",
             "icon1": "shopify://shop_images/Simply_Revival___A_full_head_of_healthy_hair-min.png",
             "text1": "Hair that looks fuller and healthier",
@@ -844,7 +844,7 @@
           "settings": {
             "heading": "<h3>Simply Revival® in Numbers –</h3><h3>What<strong> Customers Are Saying</strong></h3>",
             "text_color": "#202020",
-            "bold_color": "#60a1a2"
+            "bold_color": "#3e7374"
           }
         },
         "text_PWD9dg": {
@@ -901,7 +901,7 @@
         "bg_color": "#ffffff",
         "bg_image_desktop": "shopify://shop_images/Simply_Revival_Works_-_The_Numbers_Prove_it.png",
         "bg_image_mobile": "shopify://shop_images/Simply_Revival_Works_-_The_Numbers_Prove_it-min.png",
-        "highlight_color": "#60a1a2",
+        "highlight_color": "#3e7374",
         "padding_top": 40,
         "padding_bottom": 60
       }
@@ -913,7 +913,7 @@
           "type": "heading",
           "settings": {
             "bold_text": "Simply Revival®",
-            "bold_color": "#72c9ca",
+            "bold_color": "#b9ebec",
             "text": "vs. Conventional Formulas",
             "text_color": "#ffffff"
           }
@@ -923,7 +923,7 @@
           "settings": {
             "product_image": "shopify://shop_images/Simply_Revival___Natural_DHT_Blocker-min.png",
             "title": "Simply Revival®",
-            "background_color": "#60a1a2",
+            "background_color": "#3e7374",
             "text_color": "#ffffff",
             "icon1": "shopify://shop_images/Simply_Revival___No_harsh_side_effects-min_a3ac93f0-38c8-4903-88e4-7ddcc56efb4e.png",
             "text1": "Clean, gentle formula",
@@ -1008,7 +1008,7 @@
           "settings": {
             "badge_text": "BestSeller",
             "badge_text_color": "#ffffff",
-            "badge_bg_color": "#60a1a2",
+            "badge_bg_color": "#3e7374",
             "badge_sold_text": "50+ Sold Today",
             "badge_sold_text_color": "#000000",
             "badge_sold_bg_color": "#ffffff"

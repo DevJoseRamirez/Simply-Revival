@@ -197,6 +197,25 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-bg) 22%, transparent);
 }
 
+/* The field clips its children (overflow: hidden), so the site-wide focus
+   ring would be cut off here. Ring the whole field for the input, and draw
+   the button's ring inside the button. */
+.cwc_footer__newsletter-field .cwc_footer__newsletter-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.cwc_footer__newsletter-field:has(.cwc_footer__newsletter-input:focus-visible) {
+  outline: 3px solid #005a8c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #fff;
+}
+
+.cwc_footer__newsletter-field .cwc_footer__newsletter-submit:focus-visible {
+  outline-offset: -6px !important;
+  box-shadow: none !important;
+}
+
 .cwc_footer__newsletter-submit {
   flex: 0 0 auto;
   background-color: var(--btn-bg);
@@ -465,5 +484,12 @@
 
   .cwc_footer__col {
     height: auto;
+  }
+}
+
+/* 16px on mobile, so iOS doesn't zoom in when the field is tapped */
+@media screen and (max-width: 991px) {
+  .cwc_footer__newsletter-input {
+    font-size: 16px;
   }
 }
