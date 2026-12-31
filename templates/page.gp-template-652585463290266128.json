@@ -1,0 +1,309 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp_section_652586049922400873": {
+      "settings": {
+        "checksum": "66ab41c78b61b4b2bd3d3036ead66878690ce76ecba1cc2b36303d3c7d917a55_1_1_1_0__1",
+        "ggT1Text001_text": "<p>\"SHOWER DRAIN STAYS CLEAN NOW\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">CONNOR L.</span></p>",
+        "ggT1Text002_text": "<p>\"TEMPLES ARE GROWING BACK\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">DEREK J.</span></p>",
+        "ggT1Text003_text": "<p>\"CROWN AREA FILLING IN NICELY\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">RYAN M.</span></p>",
+        "ggT1Text004_text": "<p>\"HAIR FEELS STRONGER AND HEALTHIER\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">BRANDON W.</span></p>",
+        "ggT1Text005_text": "<p>\"BEST INVESTMENT I'VE MADE\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">JASON R.</span></p>",
+        "section_preload": "true"
+      },
+      "type": "gp-section-652586049922400873"
+    },
+    "gp_section_652586051147137641": {
+      "settings": {
+        "checksum": "3ddc02c16a824ba3eed329d26e5cf3b689cdf8584a6646d2c8c0dd8cbab66971_1_1_1_0__1",
+        "ggT2Bull001_text": "<p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Helps support less shedding*</p><p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Targets DHT naturally, drug-free</p><p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Supports thicker, fuller-looking hair*</p><p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Supports a healthy scalp + stronger hair*</p><p style=\"padding-left:28px;text-indent:-28px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Just 2 capsules a day. No harsh chemicals.</p>",
+        "ggT2Buy0001_label": "<p>BUY 1 GET 1 FREE</p>",
+        "ggT2CashHd1_text": "<p>$100 Cashback Challenge</p>",
+        "ggT2CashTx1_text": "<p>Getting your $100 is easy: just send us your hair selfies to support@simplyrevival.com — one on day 1, day 30, day 60, and day 90. All 4 check-ins are required to receive the $100. <a href=\"$locationOrigin/pages/the-100-challenge-official-terms\" style=\"color:#4fc3c3;text-decoration:underline\">Full challenge terms →</a></p>",
+        "ggT2DlgImg1_alt": "Simply Revival supplement facts",
+        "ggT2DlgImg1_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/Screenshot2026-09-24at10.22.41AM.png?width=1260#",
+        "ggT2GalIm01_alt": "Simply Revival Natural DHT Blocker, buy 1 get 1 free",
+        "ggT2GalIm01_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233819_f0ed5582-9a66-4c4b-90b0-352c164820f0.png?width=1536#",
+        "ggT2GalIm02_alt": "What is included with your order",
+        "ggT2GalIm02_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/9837bf61-a5e2-4431-9ac6-266a84029b8f.png?width=1536#",
+        "ggT2GalIm03_alt": "Key benefits",
+        "ggT2GalIm03_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/6fcf18f2-7586-4616-af48-4e0a9ebfc657.png?width=1536#",
+        "ggT2GalIm04_alt": "How DHT shrinks hair follicles",
+        "ggT2GalIm04_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/e332c2fd-d64b-414c-a139-1c6e4c084635.png?width=1536#",
+        "ggT2GalIm05_alt": "Ingredients",
+        "ggT2GalIm05_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/07956a31-b80a-4bb9-8e61-7253a6c405cd.png?width=1536#",
+        "ggT2GalIm06_alt": "Supplement facts label",
+        "ggT2GalIm06_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/Screenshot2026-09-24at10.22.41AM.png?width=1260#",
+        "ggT2GalIm07_alt": "Simply Revival compared with typical hair supplements",
+        "ggT2GalIm07_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/90f22b8f-141d-46d2-91bd-78a1c4248b08.png?width=1536#",
+        "ggT2GalIm08_alt": "Happy Simply Revival customers",
+        "ggT2GalIm08_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/0452de8f-714a-4757-adce-ee36022d65f8.png?width=1536#",
+        "ggT2Head001_text": "<p>Natural DHT Blocker</p><p>For Thicker, Fuller Hair</p>",
+        "ggT2IcTxt01_text": "<p><span style=\"color:#4fc3c3;font-size:24px;line-height:28px\">↻</span></p><p>$49 Refill Ships</p><p>Every 28 Days</p>",
+        "ggT2IcTxt02_text": "<p><span style=\"color:#4fc3c3;font-size:24px;line-height:28px\">✓</span></p><p>365-Day Money-Back</p><p>Guarantee</p>",
+        "ggT2IcTxt03_text": "<p><span style=\"color:#4fc3c3;font-size:24px;line-height:28px\">✕</span></p><p>No Commitment,</p><p>Cancel Anytime</p>",
+        "ggT2KitAcc1_childItem_0": "LAUNCH KIT: ARRIVES WITH 1ST ORDER",
+        "ggT2KtIm001_alt": "Free 1 month supply",
+        "ggT2KtIm001_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233405_9caff4bc-54dd-47ac-aa6a-c070f79858a8.png?width=512#",
+        "ggT2KtIm002_alt": "$100 cashback challenge",
+        "ggT2KtIm002_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233404_fa503f5a-fd97-468e-94b3-004c7bfa7a29.png?width=512#",
+        "ggT2KtIm003_alt": "365-day money-back guarantee",
+        "ggT2KtIm003_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233402_54317a2a-62de-42d4-8e7d-f0d2b2eb2b7d.png?width=512#",
+        "ggT2KtIm004_alt": "$20 gift card",
+        "ggT2KtIm004_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233403_4b9699cf-05ec-4ec9-9d67-9593ad7de160.png?width=512#",
+        "ggT2KtTx001_text": "<p><span style=\"color:#4fc3c3\">FREE <span style=\"text-decoration:line-through\">$49</span></span></p><p>1 Month Supply</p>",
+        "ggT2KtTx002_text": "<p><span style=\"color:#4fc3c3\">FREE <span style=\"text-decoration:line-through\">$100</span></span></p><p>$100 Cashback Challenge</p>",
+        "ggT2KtTx003_text": "<p><span style=\"color:#4fc3c3\">FREE <span style=\"text-decoration:line-through\">$50</span></span></p><p>365-Day Guarantee</p>",
+        "ggT2KtTx004_text": "<p><span style=\"color:#4fc3c3\">FREE <span style=\"text-decoration:line-through\">$20</span></span></p><p>$20 Gift Card</p>",
+        "ggT2LabD001_label": "<p>View Nutrition Label</p>",
+        "ggT2LabM001_label": "<p>View Nutrition Label</p>",
+        "ggT2NoCod01_text": "<p>NO CODE REQUIRED</p>",
+        "ggT2Para001_text": "<p>Formulated with 8 herbal actives to help block DHT, support healthy follicles, and keep your hair looking thicker and fuller.*</p>",
+        "ggT2Pays001_text": "<p><span style=\"display:inline-block;background:#2e77bc;color:#fff;padding:5px 7px;border-radius:4px\">AMEX</span> <span style=\"display:inline-block;background:#fff;color:#111;padding:5px 7px;border-radius:4px\">Apple Pay</span> <span style=\"display:inline-block;background:#fff;color:#e65c00;padding:5px 7px;border-radius:4px\">DISCOVER</span> <span style=\"display:inline-block;background:#fff;color:#444;padding:5px 7px;border-radius:4px\">G Pay</span> <span style=\"display:inline-block;background:#333;color:#fff;padding:5px 7px;border-radius:4px\">MC</span> <span style=\"display:inline-block;background:#5a31f4;color:#fff;padding:5px 7px;border-radius:4px\">shop</span> <span style=\"display:inline-block;background:#1434cb;color:#fff;padding:5px 7px;border-radius:4px\">VISA</span></p>",
+        "ggT2Pill001_text": "<p><span style=\"display:inline-block;background:#1c8a90;color:#ffffff;border-radius:4px;padding:4px 6px\">50% OFF FOR LIFE</span></p>",
+        "ggT2PrSub01_text": "<p>+ 1 MONTH FREE</p>",
+        "ggT2Price01_text": "<p>$49 <span style=\"color:#8fa5a7;text-decoration:line-through\">$98</span></p>",
+        "ggT2Rate001_text": "<p><span style=\"color:#f2a51f;letter-spacing:2px\">★★★★★</span>&nbsp; <span style=\"text-decoration:underline\">25,000+</span> reviews</p>",
+        "ggT2RevNm01_text": "<p><span style=\"color:#f2a51f\">★★★★★</span><span style=\"float:right\">Brandon W.</span></p>",
+        "ggT2RevNm02_text": "<p><span style=\"color:#f2a51f\">★★★★★</span><span style=\"float:right\">Ryan M.</span></p>",
+        "ggT2RevNm03_text": "<p><span style=\"color:#f2a51f\">★★★★★</span><span style=\"float:right\">Connor L.</span></p>",
+        "ggT2RevNm04_text": "<p><span style=\"color:#f2a51f\">★★★★★</span><span style=\"float:right\">Alex T.</span></p>",
+        "ggT2RevNm05_text": "<p><span style=\"color:#f2a51f\">★★★★★</span><span style=\"float:right\">Jason R.</span></p>",
+        "ggT2RevTx01_text": "<p>\"Not just about stopping loss, my hair actually feels different now. <strong>Thicker, stronger, more volume.</strong>\"</p>",
+        "ggT2RevTx02_text": "<p>\"After 3 months on Simply Revival, <strong>the area is definitely filling back in.</strong> My barber even commented.\"</p>",
+        "ggT2RevTx03_text": "<p>\"Since starting 5 months ago, <strong>barely any hair comes out when I wash.</strong> The shedding reduction is incredible.\"</p>",
+        "ggT2RevTx04_text": "<p>\"Six months in and <strong>my hairline looks better than it has in years.</strong>\"</p><p>&nbsp;</p>",
+        "ggT2RevTx05_text": "<p>\"<strong>My hair is thicker, stronger,</strong> and I'm not shedding nearly as much. Wish I found this sooner!\"</p>",
+        "section_preload": "true"
+      },
+      "type": "gp-section-652586051147137641"
+    },
+    "gp_section_652586452273595277": {
+      "settings": {
+        "checksum": "a54d3802decc917c54f8d0000d6a4945263e6f70b011aeec07263a819301c328_1_1_1_0__1",
+        "ggT3DayHd01_text": "<p>DAY 14: LESS SHEDDING</p>",
+        "ggT3DayHd02_text": "<p>DAY 60: FULLER HAIR</p>",
+        "ggT3DayHd03_text": "<p>DAY 90: REVIVAL</p>",
+        "ggT3DayTx01_text": "<ul style=\"list-style:disc outside;padding-left:22px;margin:0\"><li style=\"list-style-position:outside!important;margin-bottom:4px\">Less hair in the shower drain and on your pillow.*</li><li style=\"list-style-position:outside!important\">Two capsules a day becomes an easy habit.</li></ul>",
+        "ggT3DayTx02_text": "<ul style=\"list-style:disc outside;padding-left:22px;margin:0\"><li style=\"list-style-position:outside!important;margin-bottom:4px\">Hair starts to look noticeably thicker and fuller.*</li><li style=\"list-style-position:outside!important\">Many users report new growth between weeks 6 and 12.*</li></ul>",
+        "ggT3DayTx03_text": "<ul style=\"list-style:disc outside;padding-left:22px;margin:0\"><li style=\"list-style-position:outside!important;margin-bottom:4px\">Compare your day 1 and day 90 hair selfies.</li><li style=\"list-style-position:outside!important\">Send in all 4 check-ins to claim your $100 cashback.</li></ul>",
+        "ggT3FaqAc01_childItem_0": "<p>How and when do I take Simply Revival?</p>",
+        "ggT3FaqAc01_childItem_1": "<p>How long until I see results?</p>",
+        "ggT3FaqAc01_childItem_2": "<p>Does age matter?</p>",
+        "ggT3FaqAc01_childItem_3": "<p>How does the 365 day back guarantee work?</p>",
+        "ggT3FaqAn01_text": "<p>Take 2 capsules daily with food. Most people take them with breakfast.</p>",
+        "ggT3FaqAn02_text": "<p>Results vary from person to person. Most users reported noticing less hair loss in 3-6 weeks and new growth after 6-12 weeks.*</p>",
+        "ggT3FaqAn03_text": "<p>No. Men and women of all ages trust Simply Revival with there hair!</p>",
+        "ggT3FaqAn04_text": "<p>Return your most recent order at any time, even if its empty!</p>",
+        "ggT3FaqLk01_label": "<p>READ ALL FAQS</p>",
+        "ggT3PanAHd1_text": "<p>What Happens When You Block DHT With Simply Revival</p>",
+        "ggT3RvIm001_alt": "Derek J.",
+        "ggT3RvIm001_srcSet_desktop_src": "https://simplyrevival.com/cdn/shop/files/Simply_Revival_-_Testimonial_Profile_Image_01-min.png",
+        "ggT3RvIm002_alt": "Connor L.",
+        "ggT3RvIm002_srcSet_desktop_src": "https://simplyrevival.com/cdn/shop/files/Simply_Revival_-_Testimonial_Profile_Image_12-min.png",
+        "ggT3RvIm003_alt": "Ryan M.",
+        "ggT3RvIm003_srcSet_desktop_src": "https://simplyrevival.com/cdn/shop/files/Simply_Revival_-_Testimonial_Profile_Image_04-min.png",
+        "ggT3RvNm001_text": "<p>DEREK J. <span style=\"display:inline-block;margin-left:4px;padding:3px 9px;border:1px solid #16ca70;border-radius:12px;color:#16ca70;font-family:Hanken Grotesk,sans-serif;font-size:12px;letter-spacing:0\">Verified Customer</span></p>",
+        "ggT3RvNm002_text": "<p>CONNOR L. <span style=\"display:inline-block;margin-left:4px;padding:3px 9px;border:1px solid #16ca70;border-radius:12px;color:#16ca70;font-family:Hanken Grotesk,sans-serif;font-size:12px;letter-spacing:0\">Verified Customer</span></p>",
+        "ggT3RvNm003_text": "<p>RYAN M. <span style=\"display:inline-block;margin-left:4px;padding:3px 9px;border:1px solid #16ca70;border-radius:12px;color:#16ca70;font-family:Hanken Grotesk,sans-serif;font-size:12px;letter-spacing:0\">Verified Customer</span></p>",
+        "ggT3RvQt001_text": "<p>\"My temples were pretty far gone but Simply Revival is bringing them back. It's slow but steady progress. After 6 months I can see actual hair where there was just scalp before.\"</p>",
+        "ggT3RvQt002_text": "<p>\"Used to clog the shower drain with hair every week. Since starting Simply Revival 5 months ago, barely any hair comes out when I wash. The shedding reduction is incredible.\"</p>",
+        "ggT3RvQt003_text": "<p>\"My crown was getting pretty thin and obvious. After 3 months on Simply Revival, the area is definitely filling back in. My barber even commented on how much better my hair looks now.\"</p>",
+        "ggT3RvSt001_text": "<p>★★★★★</p>",
+        "ggT3RvSt002_text": "<p>★★★★★</p>",
+        "ggT3RvSt003_text": "<p>★★★★★</p>",
+        "ggT3RvTi001_text": "<p>Temples are growing back!</p>",
+        "ggT3RvTi002_text": "<p>Shower drain stays clean now!</p>",
+        "ggT3RvTi003_text": "<p>Crown area filling in nicely</p>",
+        "ggT3Tabs001_childItem_0": "WHAT TO EXPECT",
+        "ggT3Tabs001_childItem_1": "FAQS",
+        "ggT3Tabs001_childItem_2": "REVIEWS"
+      },
+      "type": "gp-section-652586452273595277"
+    },
+    "gp_section_652586453229896589": {
+      "settings": {
+        "checksum": "b7a95fec800d05f009e2af3f4584b886f56a48b9de81f1fecd9280bb24400513_1_1_1_0__1",
+        "ggT5BtnD001_label": "<p>BUY 1 GET 1 FREE</p>",
+        "ggT5BtnM001_label": "<p>BUY 1 GET 1 FREE</p>",
+        "ggT5Head001_text": "<p>The Simply Revival Difference</p>",
+        "ggT5Para001_text": "<p>Simply Revival is not your typical hair supplement. It targets DHT naturally with 8 herbal actives plus zinc, copper and vitamin D3, in just 2 capsules a day.*</p>",
+        "ggT5TblTx01_text": "<p style=\"height:104px\">&nbsp;</p><p style=\"height:92px\">APPROACH</p><p style=\"height:92px\">CONVENIENCE</p><p style=\"height:92px\">SIDE<br>EFFECTS</p><p style=\"height:92px\">DHT<br>FOCUS</p><p style=\"height:80px\">ALL<br>NATURAL</p>",
+        "ggT5TblTx02_text": "<p style=\"height:104px;font-weight:800;padding-top:18px\">SIMPLY<br>REVIVAL</p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800;margin-bottom:4px\">✓</span><br>Natural Herbal</p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800;margin-bottom:4px\">✓</span><br>2 Capsules/Day</p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800;margin-bottom:4px\">✓</span><br>No Harsh Ones</p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800;margin-bottom:4px\">✓</span><br>Targets DHT*</p><p style=\"height:80px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800\">✓</span></p>",
+        "ggT5TblTx03_text": "<p style=\"height:104px;padding-top:18px;font-weight:600\">Generic Hair<br>Supplements</p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800\">?</span></p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800\">?</span></p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800\">?</span></p><p style=\"height:92px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800\">✕</span></p><p style=\"height:80px\"><span style=\"display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#ffffff;color:#0b1e21;font-size:13px;font-weight:800\">?</span></p>"
+      },
+      "type": "gp-section-652586453229896589"
+    },
+    "gp_section_652586581793702740": {
+      "settings": {
+        "checksum": "85cef4f036715c373620a839203a86ee3bfa7754d8e6ebbc9568a37c8624d3f5_1_1_1_0__1",
+        "ggT4Band001_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233401_91f700b6-7ca6-4886-a955-013c9930eeba.png",
+        "ggT4Ds00001_text": "<p>Helps support reduced shedding.*</p>",
+        "ggT4Ds00002_text": "<p>Supports thicker, fuller-looking hair.*</p>",
+        "ggT4Ds00003_text": "<p>Supports healthy hair follicles.*</p>",
+        "ggT4Ds00004_text": "<p>Supports healthy hair and scalp.*</p>",
+        "ggT4Ds00005_text": "<p>Antioxidant support for healthy follicles.*</p>",
+        "ggT4Ds00006_text": "<p>Supports hair density and healthy growth.*</p>",
+        "ggT4Ds00007_text": "<p>Supports healthy hair growth and follicles.*</p>",
+        "ggT4Ds00008_text": "<p>Supports stronger, healthier hair.*</p>",
+        "ggT4Ds00009_text": "<p>125% of your daily value, in every serving.</p>",
+        "ggT4Ds00010_text": "<p>Helps strengthen hair foli.*</p>",
+        "ggT4Ds00011_text": "<p>Helps support normal hair color.*</p>",
+        "ggT4Head001_text": "<p>11 Ingredients</p><p><span style=\"color:#f2a51f\">1 Powerful Formula</span></p>",
+        "ggT4Im00001_alt": "Saw palmetto",
+        "ggT4Im00001_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233324_7c761587-7965-47ba-a66a-331e7daac2aa.png?width=800#",
+        "ggT4Im00002_alt": "Pumpkin seed",
+        "ggT4Im00002_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233325_d4f72441-f60a-4b04-9a8a-81b7bb158f64.png?width=800#",
+        "ggT4Im00003_alt": "Stinging nettle root",
+        "ggT4Im00003_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233327_7ec0c70b-6fe9-4612-9521-1db4de212b59.png?width=800#",
+        "ggT4Im00004_alt": "Reishi mushroom",
+        "ggT4Im00004_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233326_71156ad1-0823-4e51-bc98-a557525d0569.png?width=800#",
+        "ggT4Im00005_alt": "Grape seed",
+        "ggT4Im00005_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233325_a3b2e4ec-c877-4d28-9976-8bc00dd427de.png?width=800#",
+        "ggT4Im00006_alt": "Annurca apple",
+        "ggT4Im00006_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233328_cf065fdb-1296-4214-8735-f4b5229dce98.png?width=800#",
+        "ggT4Im00007_alt": "Green tea",
+        "ggT4Im00007_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233323_49e447f9-e44f-4a44-9510-95236878039a.png?width=800#",
+        "ggT4Im00008_alt": "Bamboo",
+        "ggT4Im00008_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233326_34ba80df-c3b0-4d98-8a5e-e7109da4be60.png?width=800#",
+        "ggT4Im00009_alt": "Vitamin D3",
+        "ggT4Im00009_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233327_254f361c-77a0-4f79-8da7-eeeb88635554.png?width=800#",
+        "ggT4Im00010_alt": "Zinc",
+        "ggT4Im00010_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233323_9d974ad5-b861-43e9-8ade-195f8844f669.png?width=800#",
+        "ggT4Im00011_alt": "Copper",
+        "ggT4Im00011_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233328_3d898ab2-bc4a-4812-84e0-e8d4b667d593.png?width=800#",
+        "ggT4Mt00001_text": "<p>HERBAL <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00002_text": "<p>HERBAL <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00003_text": "<p>ROOT HERB <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00004_text": "<p>MUSHROOM <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00005_text": "<p>FRUIT <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00006_text": "<p>FRUIT <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00007_text": "<p>LEAF <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00008_text": "<p>HERBAL <span style=\"float:right\">BLEND</span></p>",
+        "ggT4Mt00009_text": "<p>VITAMIN <span style=\"float:right\">1,000 IU</span></p>",
+        "ggT4Mt00010_text": "<p>MINERAL <span style=\"float:right\">15 MG</span></p>",
+        "ggT4Mt00011_text": "<p>MINERAL <span style=\"float:right\">1.5 MG</span></p>",
+        "ggT4Nm00001_text": "<p>Saw Palmetto</p>",
+        "ggT4Nm00002_text": "<p>Pumpkin Seed</p>",
+        "ggT4Nm00003_text": "<p>Stinging Nettle</p>",
+        "ggT4Nm00004_text": "<p>Reishi</p>",
+        "ggT4Nm00005_text": "<p>Grape Seed</p>",
+        "ggT4Nm00006_text": "<p>Annurca Apple</p>",
+        "ggT4Nm00007_text": "<p>Green Tea</p>",
+        "ggT4Nm00008_text": "<p>Bamboo</p>",
+        "ggT4Nm00009_text": "<p>Vitamin D3</p>",
+        "ggT4Nm00010_text": "<p>Zinc</p>",
+        "ggT4Nm00011_text": "<p>Copper</p>",
+        "ggT4Para001_text": "<p>8 herbal actives plus zinc, copper and vitamin D3, working together in every 2-capsule serving.</p>"
+      },
+      "type": "gp-section-652586581793702740"
+    },
+    "gp_section_652586958962295312": {
+      "settings": {
+        "checksum": "cda443fa242c18aba08ca7e40d6182385c78f22bc877a91fe20e9715119d24e0_1_1_1_0__1",
+        "ggT6CiteD01_text": "<p>1. <strong>Rhodes T, et al.</strong> Prevalence of male pattern hair loss in 18-49 year old men. <em>Dermatol Surg.</em> 1998;24(12):1330-2.<br>https://pubmed.ncbi.nlm.nih.gov/9865198/<br>Moderate to extensive hair loss: 16% of men aged 18-29, 53% of men aged 40-49.</p>",
+        "ggT6CiteM01_text": "<p>1. <strong>Rhodes T, et al.</strong> Prevalence of male pattern hair loss in 18-49 year old men. <em>Dermatol Surg.</em> 1998;24(12):1330-2.<br>https://pubmed.ncbi.nlm.nih.gov/9865198/<br>Moderate to extensive hair loss: 16% of men aged 18-29, 53% of men aged 40-49.</p>",
+        "ggT6Head001_text": "<p>Hair Loss Grows</p><p>More Common</p><p>With Age</p>",
+        "ggT6ParaD01_text": "<p>A little more hair in the drain. A hairline that keeps creeping back. A crown that shows in photos. DHT can shrink hair follicles over time, and a lot of men just write it off as 'getting older.'</p>",
+        "ggT6ParaM01_text": "<p>A little more hair in the drain. A hairline that keeps creeping back. A crown that shows in photos. DHT can shrink hair follicles over time, and a lot of men just write it off as 'getting older.'</p>"
+      },
+      "type": "gp-section-652586958962295312"
+    },
+    "gp_section_652586960002482704": {
+      "settings": {
+        "checksum": "74e296eee64d2549af706d7ccec82a5d41d72818ee736183bfa2dbf3ec88136b_1_1_1_0__1",
+        "ggT7CdTx001_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">RYAN M.</p><p style=\"font-size:14px;margin:4px 0 14px\">Crown Regrowth</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Crown area filling in nicely</p><p>My crown was getting pretty thin and obvious. After 3 months on Simply Revival, the area is definitely filling back in. My barber even commented on how much better my hair looks now.</p>",
+        "ggT7CdTx002_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">BRANDON W.</p><p style=\"font-size:14px;margin:4px 0 14px\">Hair Quality</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Hair feels stronger and healthier</p><p>Not just about stopping loss - my hair actually feels different now. Thicker, stronger, more volume.</p>",
+        "ggT7CdTx003_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">TRAVIS S.</p><p style=\"font-size:14px;margin:4px 0 14px\">Natural Alternative</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Perfect alternative</p><p>Didn't want to deal with standard solutions and potential side effects. Simply Revival gives me natural DHT blocking with ingredients I can actually pronounce. Results speak for themselves.</p>",
+        "ggT7CdTx004_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">NOAH P.</p><p style=\"font-size:14px;margin:4px 0 14px\">Easy Routine</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Easy daily routine addition</p><p>Just two capsules with breakfast - couldn't be simpler. Simply Revival fits perfectly into my morning routine and the results after 4 months make it totally worth it. My hair is my confidence!</p>",
+        "ggT7Head001_text": "<p>Trusted by Real Men</p><p>Getting Their Hair Back</p>"
+      },
+      "type": "gp-section-652586960002482704"
+    },
+    "gp_section_652586961327883149": {
+      "settings": {
+        "checksum": "b55c46d3468c42574f18b7d7ba4fbd2b403849a766bffea20d797fe9e3bebd78_1_1_1_0__1",
+        "ggT8Badge01_text": "<p><span style=\"display:inline-block;width:86px;height:86px;border:3px solid #f2a51f;border-radius:50%;color:#f2a51f;padding-top:19px;line-height:1.1\"><span style=\"font-size:24px;font-weight:700\">365</span><br><span style=\"font-size:11px\">DAYS</span></span></p>",
+        "ggT8Btn0001_label": "<p>BUY 1 GET 1 FREE</p>",
+        "ggT8Head001_text": "<p>365-Day Money-Back Guarantee</p>",
+        "ggT8Para001_text": "<p>If you're not happy, send your most recent order back, opened is fine, and we'll refund that order in full.</p>"
+      },
+      "type": "gp-section-652586961327883149"
+    },
+    "gp_section_652586962451956240": {
+      "settings": {
+        "checksum": "bc4ccfc719d56852bd6324d7f41e97baebcd4aa2399f342938ad080c9d7da30f_1_1_1_0__1",
+        "ggT9Btn0001_label": "<p>BUY 1 GET 1 FREE</p>",
+        "ggT9Eyebrw1_text": "<p>OVER $200 IN FREE GIFTS</p>",
+        "ggT9Head002_text": "<p>Your Launch Kit Includes:</p>",
+        "ggT9ImgD001_alt": "Simply Revival launch kit with free gifts",
+        "ggT9ImgD001_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233406_91575ac5-397c-4791-a4c1-4287d05988fa.png?width=2048#",
+        "ggT9ImgM001_alt": "Simply Revival launch kit with free gifts",
+        "ggT9ImgM001_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233406_91575ac5-397c-4791-a4c1-4287d05988fa.png?width=1536#",
+        "ggT9List001_text": "<p style=\"overflow:hidden\"><span style=\"float:right;font-size:20px\">$49 <span style=\"color:#8fa5a7;text-decoration:line-through\">$98</span></span>Simply Revival DHT Blocker</p>",
+        "ggT9List002_text": "<p style=\"overflow:hidden;margin-bottom:7px\"><span style=\"float:right\">Free <span style=\"color:#8fa5a7;text-decoration:line-through\">$49</span></span>Extra 1 Month Supply</p><p style=\"overflow:hidden;margin-bottom:7px\"><span style=\"float:right\">Free <span style=\"color:#8fa5a7;text-decoration:line-through\">$100</span></span>$100 Cashback Challenge</p><p style=\"overflow:hidden;margin-bottom:7px\"><span style=\"float:right\">Free <span style=\"color:#8fa5a7;text-decoration:line-through\">$50</span></span>365-Day Money-Back Guarantee</p><p style=\"overflow:hidden\"><span style=\"float:right\">Free <span style=\"color:#8fa5a7;text-decoration:line-through\">$20</span></span>$20 Gift Card</p>"
+      },
+      "type": "gp-section-652586962451956240"
+    },
+    "gp_section_652586963760579469": {
+      "settings": {
+        "checksum": "0c668b6b6d56338020d1390dd4ed80b6805ccdf73958c11de6faab74f99eedd5_1_1_1_0__1",
+        "ggT9Head001_text": "<p>Questions?</p><p>We're Here to Help.</p>",
+        "ggTAAcc0001_childItem_0": "<p>What is Simply Revival?</p>",
+        "ggTAAcc0001_childItem_1": "<p>Is it safe to use?</p>",
+        "ggTAAcc0001_childItem_2": "<p>How do I take Simply Revival?</p>",
+        "ggTAAcc0001_childItem_3": "<p>How long until I see results?</p>",
+        "ggTAAcc0001_childItem_4": "<p>Does it work for men and women?</p>",
+        "ggTAAcc0001_childItem_5": "<p>How does the $100 Cashback Challenge work?</p>",
+        "ggTAAcc0001_childItem_6": "<p>What if it doesn't work for me?</p>",
+        "ggTADisc001_text": "<p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease. Individual results may vary.</p>",
+        "ggTATx00001_text": "<p>Simply Revival is a natural hair supplement made to support thicker, fuller-looking hair.* Every serving has 8 herbal actives that target DHT naturally, plus zinc, copper and vitamin D3.</p>",
+        "ggTATx00002_text": "<p>Simply Revival is drug-free and made with natural herbal ingredients.&nbsp;</p>",
+        "ggTATx00003_text": "<p>Take 2 capsules daily with food. Each pouch has 60 capsules, a full 30-day supply.</p>",
+        "ggTATx00004_text": "<p>Most users reported noticing less hair loss in 3-6 weeks and new growth after 6-12 weeks. Results vary, and consistency matters most.*</p>",
+        "ggTATx00005_text": "<p>Yes, simply revival is designed for men and women!</p>",
+        "ggTATx00006_text": "<p>Send us your hair selfies to support@simplyrevival.com: one on day 1, day 30, day 60 and day 90. All 4 check-ins are required to get your $100 cashback.</p>",
+        "ggTATx00007_text": "<p>You're covered by our 365-day money-back guarantee. If you're not happy, send your most recent order back to our warehouse, opened is fine, and once we receive it we'll refund that order in full.</p>"
+      },
+      "type": "gp-section-652586963760579469"
+    },
+    "gp_section_652586965505409933": {
+      "settings": {
+        "checksum": "afaeb6598d99537d248c2bc145386084ddaf7387279d3ea88c48e401b8e01465_1_1_1_0__1",
+        "ggTBBtn0001_label": "<p>BUY 1 GET 1 FREE</p>",
+        "ggTBImg0001_alt": "Simply Revival pouch",
+        "ggTBImg0001_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233405_9caff4bc-54dd-47ac-aa6a-c070f79858a8.png?width=256#",
+        "ggTBTxt0001_text": "<p style=\"font-weight:700\">Get 50% Off</p><p style=\"color:#4fc3c3\">$49 <span style=\"color:#8fa5a7;text-decoration:line-through\">$98</span></p>"
+      },
+      "type": "gp-section-652586965505409933"
+    },
+    "gp_section_652589479067910761": {
+      "settings": {
+        "checksum": "eac0f4083f68f2b5415dcf00e6cacd9d28c8c702fe6cd3e3c1f7e076e2ddf360_1_1_1_0__1"
+      },
+      "type": "gp-section-652589479067910761"
+    }
+  },
+  "order": [
+    "gp_section_652586049922400873",
+    "gp_section_652586051147137641",
+    "gp_section_652586452273595277",
+    "gp_section_652586581793702740",
+    "gp_section_652586453229896589",
+    "gp_section_652586958962295312",
+    "gp_section_652586960002482704",
+    "gp_section_652586961327883149",
+    "gp_section_652586962451956240",
+    "gp_section_652586963760579469",
+    "gp_section_652589479067910761",
+    "gp_section_652586965505409933"
+  ]
+}
