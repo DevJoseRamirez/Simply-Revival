@@ -204,6 +204,7 @@
             {% unless candidate and candidate.available %}
               disabled aria-disabled="true"
             {% endunless %}
+            aria-pressed="{% if is_selected %}true{% else %}false{% endif %}"
           >
             {% if thumb_url %}
               <span class="cwc-featured-product__option_button_thumb-wrap">

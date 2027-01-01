@@ -98,9 +98,12 @@
         <div class="swiper-wrapper">
           {% for image in product.images limit: block.settings.img_limit %}
             <div class="swiper-slide">
-              <div
+              <button
+                type="button"
                 class="cwc-product-thumbnail {% if forloop.first %}active{% endif %}"
                 data-slide="{{ forloop.index0 }}"
+                aria-label="Show photo {{ forloop.index }} of {{ forloop.length }}"
+                {% if forloop.first %}aria-current="true"{% endif %}
               >
                 <img
                   src="{{ image | image_url: width: 135 }}"
@@ -109,7 +112,7 @@
                   height="{{ image.height }}"
                   loading="lazy"
                 >
-              </div>
+              </button>
             </div>
           {% endfor %}
         </div>
@@ -125,6 +128,19 @@
     const thumbnails = document.getElementById('product-thumbnails-{{ section_id }}');
 
     let mainSwiper, thumbSwiper;
+
+    // Mark the thumbnail of the photo on screen, for the border and for screen readers
+    function setActiveThumb(activeIndex) {
+      thumbnails.querySelectorAll('.cwc-product-thumbnail').forEach((thumb, index) => {
+        const isActive = index === activeIndex;
+        thumb.classList.toggle('active', isActive);
+        if (isActive) {
+          thumb.setAttribute('aria-current', 'true');
+        } else {
+          thumb.removeAttribute('aria-current');
+        }
+      });
+    }
 
     if (carousel) {
       // Thumbnail swiper (initialize first)
@@ -184,9 +200,7 @@
             // Update thumbnail active state
             if (thumbnails) {
               const thumbnailItems = thumbnails.querySelectorAll('.cwc-product-thumbnail');
-              thumbnailItems.forEach((thumb, index) => {
-                thumb.classList.toggle('active', index === this.realIndex);
-              });
+              setActiveThumb(this.realIndex);
 
               // Center the active thumbnail
               if (thumbSwiper && this.realIndex < thumbnailItems.length) {
@@ -209,16 +223,16 @@
         }
       });
 
-      // Manual thumbnail click handlers
+      // Manual thumbnail click handlers (Enter and Space also fire a click on a button)
       if (thumbnails) {
         const thumbnailItems = thumbnails.querySelectorAll('.cwc-product-thumbnail');
         thumbnailItems.forEach((thumb, index) => {
           thumb.addEventListener('click', () => {
             if (mainSwiper) {
-              mainSwiper.slideTo(index);
+              // The main carousel loops and reorders its slides, so go by photo number
+              mainSwiper.slideToLoop(index);
             }
-            thumbnailItems.forEach(t => t.classList.remove('active'));
-            thumb.classList.add('active');
+            setActiveThumb(index);
           });
         });
       }

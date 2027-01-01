@@ -34,7 +34,7 @@
       --row-text-color: {{ block.settings.row_text_color | default: '#282828' }};
       --row-status-color: {{ block.settings.row_status_color | default: '#125657' }};
       --row-soldout-bg: {{ block.settings.row_soldout_bg_color | default: '#E1E4E4' }};
-      --row-soldout-text-color: {{ block.settings.row_soldout_text_color | default: '#6B7280' }};
+      --row-soldout-text-color: {{ block.settings.row_soldout_text_color | default: '#5A6270' }};
       --padding-top: {{ block.settings.padding_top | default: 16 }}px;
       --padding-bottom: {{ block.settings.padding_bottom | default: 16 }}px;
     }
@@ -109,7 +109,7 @@
 
     .cwc-batch-schedule__row--sold-out .cwc-batch-schedule__row-date,
     .cwc-batch-schedule__row--sold-out .cwc-batch-schedule__row-status {
-      color: var(--row-soldout-text-color, #6b7280);
+      color: var(--row-soldout-text-color, #5a6270);
     }
 
     /* ================================

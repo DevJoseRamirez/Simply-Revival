@@ -360,6 +360,12 @@
 }
 
 .cwc-product-thumbnail {
+    display: block;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
@@ -379,6 +385,17 @@
 
 .cwc-product-thumbnail.active {
     border-color: var(--badge-bg, #60a1a2);
+}
+
+/* The strip clips its contents, so draw the focus ring inside the thumbnail */
+.cwc-product-thumbnail:focus-visible {
+    outline-offset: -3px !important;
+    box-shadow: none !important;
+}
+
+.cwc-product-thumbnail:focus-visible img {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
 }
 
 .cwc-product-thumbnail:hover {

@@ -775,6 +775,12 @@
       width: calc((100% - 32px) / 5) !important;
       }
       #replicant-simply-starter-test-gallery .g-thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: none;
+      -webkit-appearance: none;
+      appearance: none;
       aspect-ratio: 1/1;
       overflow: hidden;
       cursor: pointer;
@@ -789,6 +795,15 @@
       }
       #replicant-simply-starter-test-gallery .g-thumb.active {
       border-color: var(--g-accent);
+      }
+      /* The strip clips its contents, so draw the focus ring inside the thumbnail */
+      #replicant-simply-starter-test-gallery .g-thumb:focus-visible {
+      outline-offset: -3px !important;
+      box-shadow: none !important;
+      }
+      #replicant-simply-starter-test-gallery .g-thumb:focus-visible img {
+      outline: 2px solid #fff;
+      outline-offset: -3px;
       }
 
       /* ATC */
@@ -2284,7 +2299,13 @@
                   <div class="swiper-wrapper">
                     {% for image in p.images limit: 8 %}
                       <div class="swiper-slide">
-                        <div class="g-thumb {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}">
+                        <button
+                          type="button"
+                          class="g-thumb {% if forloop.first %}active{% endif %}"
+                          data-slide="{{ forloop.index0 }}"
+                          aria-label="Show photo {{ forloop.index }} of {{ forloop.length }}"
+                          {% if forloop.first %}aria-current="true"{% endif %}
+                        >
                           <img
                             width="135"
                             height="135"
@@ -2292,7 +2313,7 @@
                             alt="{% render 'CWC_image_alt', image: image, product_title: p.title, fallback: p.title %}"
                             loading="lazy"
                           >
-                        </div>
+                        </button>
                       </div>
                     {% endfor %}
                   </div>
@@ -3467,6 +3488,8 @@
               var idx = this.realIndex;
               items.forEach(function (t, i) {
                 t.classList.toggle('active', i === idx);
+                if (i === idx) t.setAttribute('aria-current', 'true');
+                else t.removeAttribute('aria-current');
               });
             },
           },

@@ -370,9 +370,13 @@ function initFeaturedProductCore(
         const siblings = buttonsContainer.querySelectorAll(
           ".cwc-featured-product__option_button",
         );
-        siblings.forEach((sibling) => sibling.classList.remove("selected"));
+        siblings.forEach((sibling) => {
+          sibling.classList.remove("selected");
+          sibling.setAttribute("aria-pressed", "false");
+        });
       }
       this.classList.add("selected");
+      this.setAttribute("aria-pressed", "true");
 
       // Update hidden option input
       const hiddenInput = section.querySelector(

@@ -402,11 +402,18 @@ function initProductTemplate(section, sectionId, variants, sellingPlanGroups) {
       console.log("Button data:", { optionIndex, value, variantId });
 
       // Update visual selection state
-      const siblings = this.parentNode.querySelectorAll(
+      // Each button sits in its own wrapper, so look up the whole option group
+      const buttonsContainer =
+        this.closest(".cwc-featured-product__option_buttons") || this.parentNode;
+      const siblings = buttonsContainer.querySelectorAll(
         ".cwc-featured-product__option_button"
       );
-      siblings.forEach((sibling) => sibling.classList.remove("selected"));
+      siblings.forEach((sibling) => {
+        sibling.classList.remove("selected");
+        sibling.setAttribute("aria-pressed", "false");
+      });
       this.classList.add("selected");
+      this.setAttribute("aria-pressed", "true");
 
       // Update the option's hidden input (for form submission)
       const hiddenInput = section.querySelector(
