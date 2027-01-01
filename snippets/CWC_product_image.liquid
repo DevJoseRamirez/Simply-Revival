@@ -118,7 +118,7 @@
 
   <img
     src="{{ block.settings.image | image_url: width: 700 }}"
-    alt="{{ block.settings.image.alt }}"
+    alt="{% render 'CWC_image_alt', image: block.settings.image %}"
     width="{{ block.settings.image.width }}"
     height="{{ block.settings.image.height }}"
     fetchpriority="meduim"
@@ -148,7 +148,7 @@
   <div class="cwc-featured-product__image" {{ block.shopify_attributes }}>
     <img
       src="{{ product.featured_image | image_url: width: 700 }}"
-      alt="{{ product.featured_image.alt }}"
+      alt="{% render 'CWC_image_alt', image: product.featured_image, product_title: product.title, fallback: product.title %}"
       width="{{ product.featured_image.width }}"
       height="{{ product.featured_image.height }}"
       fetchpriority="meduim"

@@ -65,7 +65,7 @@
             {% assign item_image = item.image.value %}
             {% if item_image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ item_image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ item_image | img_url: '100x' }}" alt="{% render 'CWC_image_alt', image: item_image, fallback: 'Customer photo' %}">
               </div>
             {% endif %}
           {% endfor %}
@@ -74,7 +74,7 @@
             {% assign item_image = item.image.value %}
             {% if item_image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ item_image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ item_image | img_url: '100x' }}" alt="">
               </div>
             {% endif %}
           {% endfor %}
@@ -82,7 +82,7 @@
             {% assign item_image = item.image.value %}
             {% if item_image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ item_image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ item_image | img_url: '100x' }}" alt="">
               </div>
             {% endif %}
           {% endfor %}
@@ -90,7 +90,7 @@
             {% assign item_image = item.image.value %}
             {% if item_image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ item_image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ item_image | img_url: '100x' }}" alt="">
               </div>
             {% endif %}
           {% endfor %}
@@ -100,7 +100,7 @@
           {% for block in section.blocks %}
             {% if block.settings.image != blank %}
               <div class="cwc_carousel-item" {{ block.shopify_attributes }}>
-                <img src="{{ block.settings.image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ block.settings.image | img_url: '100x' }}" alt="{% render 'CWC_image_alt', image: block.settings.image, fallback: 'Customer photo' %}">
               </div>
             {% endif %}
           {% endfor %}
@@ -108,21 +108,21 @@
           {% for block in section.blocks %}
             {% if block.settings.image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ block.settings.image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ block.settings.image | img_url: '100x' }}" alt="">
               </div>
             {% endif %}
           {% endfor %}
           {% for block in section.blocks %}
             {% if block.settings.image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ block.settings.image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ block.settings.image | img_url: '100x' }}" alt="">
               </div>
             {% endif %}
           {% endfor %}
           {% for block in section.blocks %}
             {% if block.settings.image != blank %}
               <div class="cwc_carousel-item">
-                <img src="{{ block.settings.image | img_url: '100x' }}" alt="Social Proof">
+                <img src="{{ block.settings.image | img_url: '100x' }}" alt="">
               </div>
             {% endif %}
           {% endfor %}

@@ -45,7 +45,7 @@
                     loading="lazy"
                     fetchpriority="medium"
                     src="{{ image__testimonial.image_testimonial | image_url: width: 400  }}"
-                    alt="{{ image__testimonial.image_testimonial.alt }}"
+                    alt="{% render 'CWC_image_alt', image: image__testimonial.image_testimonial %}"
                     width="{{ image__testimonial.image_testimonial.width }}"
                     height="{{ image__testimonial.image_testimonial.height }}"
                   >
@@ -66,7 +66,7 @@
                     loading="lazy"
                     fetchpriority="medium"
                     src="{{ block.settings.image | image_url: width: 400  }}"
-                    alt="{{ block.settings.image.alt }}"
+                    alt="{% render 'CWC_image_alt', image: block.settings.image %}"
                     width="{{ block.settings.image.width }}"
                     height="{{ block.settings.image.height }}"
                   >

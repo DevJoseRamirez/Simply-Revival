@@ -112,6 +112,7 @@ ttq('track', 'PageView');
 {%- unless template contains 'listicle' or template contains 'advertorial' or template contains 'offer' or template contains 'black-friday'-%}
   <a href="#MainContent" class="skip-link in-page-link disabled-anchor">{{ 'general.accessibility.skip_to_content' | t }}</a>
   {%- sections 'header-group' -%}
+  {%- render 'upcart-header-icon' -%}
 {%- endunless -%}
 
 

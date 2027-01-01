@@ -36,7 +36,7 @@
 
         {% if section.settings.heading != blank %}
           <div class="cwc_about-story__content-heading cwc-rte">
-            {{ section.settings.heading }}
+            {% render 'CWC_page_heading', html: section.settings.heading %}
           </div>
         {% endif %}
 

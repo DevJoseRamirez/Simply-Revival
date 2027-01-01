@@ -58,7 +58,7 @@
         {% endif %}
 
         {% if section.settings.heading != blank %}
-          <div class="cwc_contact-reach-out__heading cwc-rte">{{ section.settings.heading }}</div>
+          <div class="cwc_contact-reach-out__heading cwc-rte">{% render 'CWC_page_heading', html: section.settings.heading %}</div>
         {% endif %}
 
         {% if section.settings.subtext != blank %}

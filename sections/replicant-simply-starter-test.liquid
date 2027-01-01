@@ -162,6 +162,7 @@
       #replicant-simply-starter-test {
       --text: #282828;
       --accent: #72c9ca;
+      --accent-text: #2b7778; /* accent for text on light backgrounds (4.5:1) */
       --bg: #ffffff;
       --cream: #fffee3;
       --darkteal: #125657;
@@ -246,7 +247,7 @@
       margin: 0;
       }
       #replicant-simply-starter-test .rp-accent {
-      color: var(--accent);
+      color: var(--accent-text);
       }
       #replicant-simply-starter-test .rp-wrap {
       max-width: 1300px;
@@ -509,11 +510,10 @@
       line-height: 1;
       }
       #replicant-simply-starter-test .cm-price s {
-      color: rgba(40, 40, 40, 0.5);
+      color: #686868;
       {% comment %} font-size: var(--fs-lg); {% endcomment %}
       font-weight: 600;
       text-decoration: line-through;
-      opacity: .7;
       }
       #replicant-simply-starter-test .cm-offer {
       text-align: right;
@@ -577,7 +577,7 @@
       }
       #replicant-simply-starter-test .offer-price .was {
       text-decoration: line-through;
-      opacity: 0.5;
+      opacity: 0.72;
       font-size: var(--fs-md);
       }
       #replicant-simply-starter-test .offer-life-badge {
@@ -646,7 +646,7 @@
       }
       #replicant-simply-starter-test .offer-col .price s {
       color: var(--text);
-      opacity: 0.45;
+      opacity: 0.72;
       font-weight: 400;
       margin-left: 0.25rem;
       }
@@ -670,7 +670,7 @@
       }
       #replicant-simply-starter-test .offer-fine {
       font-size: var(--fs-xs);
-      opacity: 0.6;
+      opacity: 0.75;
       text-align: center;
       margin: 0 0 1.25rem;
       line-height: normal;
@@ -723,7 +723,7 @@
       margin-bottom: 0.4rem;
       }
       #replicant-simply-starter-test .gift .gift-flag s {
-      opacity: 0.55;
+      opacity: 0.8;
       font-weight: 600;
       }
       #replicant-simply-starter-test .gift .gift-flag--win {
@@ -877,7 +877,7 @@
       }
       #replicant-simply-starter-test-sticky .sk-sub s {
       color: var(--text);
-      opacity: 0.5;
+      opacity: 0.72;
       font-weight: 400;
       }
       #replicant-simply-starter-test-sticky .rp-btn {
@@ -985,7 +985,7 @@
       }
       #replicant-simply-starter-test .tab-disc {
       font-size: var(--fs-xs);
-      opacity: 0.6;
+      opacity: 0.75;
       margin-top: 0.6rem;
       }
 
@@ -1128,7 +1128,7 @@
       margin: 0 0 0.6rem;
       }
       #replicant-simply-starter-test .wte .wte-col .wte-day {
-      color: var(--accent);
+      color: #7fd3d4;
       }
       #replicant-simply-starter-test .wte .wte-col ul {
       list-style: none;
@@ -1460,7 +1460,7 @@
       object-fit: cover;
       }
       #replicant-simply-starter-test .cc-verified {
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 700;
       }
       #replicant-simply-starter-test .cc-controls {
@@ -1828,7 +1828,7 @@
       }
       #replicant-simply-starter-test-kit .kit-list .was {
       text-decoration: line-through;
-      opacity: 0.5;
+      opacity: 0.72;
       font-size: var(--fs-sm);
       }
       #replicant-simply-starter-test-kit .kit-list .free {
@@ -1933,7 +1933,7 @@
       }
       #replicant-simply-starter-test-reviews .rv-card .rv-vb {
       font-size: var(--fs-xs);
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 700;
       }
       #replicant-simply-starter-test-reviews .rv-card p {
@@ -2256,7 +2256,7 @@
                     <div class="swiper-slide">
                       <img
                         src="{{ image | image_url: width: 700 }}"
-                        alt="{{ image.alt | default: p.title | escape }}"
+                        alt="{% render 'CWC_image_alt', image: image, product_title: p.title, fallback: p.title %}"
                         width="{{ image.width }}"
                         height="{{ image.height }}"
                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
@@ -2289,7 +2289,7 @@
                             width="135"
                             height="135"
                             src="{{ image | image_url: width: 135 }}"
-                            alt="{{ image.alt | default: p.title | escape }}"
+                            alt="{% render 'CWC_image_alt', image: image, product_title: p.title, fallback: p.title %}"
                             loading="lazy"
                           >
                         </div>
@@ -2733,7 +2733,7 @@
                       width="600"
                       height="450"
                       src="{{ section.settings[_kimg] | image_url: width: 600 }}"
-                      alt="Real hair transformation {{ i }}"
+                      alt="{% render 'CWC_image_alt', image: section.settings[_kimg] %}"
                       loading="lazy"
                     >
                   {%- else -%}
@@ -2870,9 +2870,11 @@
                 {% assign _kv = i | prepend: 'video_' %}
                 {% assign _vid = section.settings[_kv] %}
                 {% if _vid != blank %}
+                  {%- comment -%} The fallback image inside the video needs an alt attribute {%- endcomment -%}
                   {{
                     _vid
                     | video_tag: image_size: '480x', controls: true, playsinline: true, muted: true, preload: 'none'
+                    | replace: '<img ', '<img alt="" '
                   }}
                 {% else %}
                   <div class="ugc-ph">

@@ -155,7 +155,7 @@
 
                 {% when 'title' %}
                   <div class="cwc-bundle-product-template__title" {{ block.shopify_attributes }}>
-                    {{ block.settings.title }}
+                    {% render 'CWC_page_heading', html: block.settings.title %}
                   </div>
 
                 {% when 'desc' %}

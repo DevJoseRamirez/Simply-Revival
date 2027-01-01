@@ -28,10 +28,13 @@
           {% if section.settings.image != blank %}
             <div class="cwc-card-image-text__image-wrapper">
               {% comment %} Render image with responsive settings {% endcomment %}
+              {%- capture image_alt -%}{% render 'CWC_image_alt', image: section.settings.image %}{%- endcapture -%}
+              {%- comment -%} image_tag escapes alt itself {%- endcomment -%}
+              {%- assign image_alt = image_alt | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' -%}
               {{
                 section.settings.image
                 | image_url: width: 800
-                | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 50vw, 100vw', widths: '300, 500, 700, 1000'
+                | image_tag: alt: image_alt, loading: 'lazy', sizes: '(min-width: 768px) 50vw, 100vw', widths: '300, 500, 700, 1000'
               }}
             </div>
           {% endif %}

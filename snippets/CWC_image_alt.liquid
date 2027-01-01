@@ -1,0 +1,256 @@
+{%- comment -%}
+  Outputs the alt text for a content image, escaped and ready for the alt attribute.
+
+  1. The alt text set on the file in Shopify wins, unless it is only the product title.
+  2. Otherwise the description below that matches the file name.
+  3. Otherwise `fallback` (empty when not passed).
+
+  To describe a new image, add its alt text in Shopify (Content > Files, or on the
+  product photo). No code change needed.
+
+  Params: image (required), product_title, fallback
+  Usage:  alt="{% render 'CWC_image_alt', image: block.settings.image %}"
+{%- endcomment -%}
+{%- liquid
+  assign cwc_alt = image.alt | strip
+  assign cwc_product_title = product_title | strip
+  if cwc_alt != blank and cwc_alt == cwc_product_title
+    assign cwc_alt = ''
+  endif
+
+  if cwc_alt == blank and image != blank
+    assign cwc_file = image | image_url: width: 100 | split: '?' | first | split: '/' | last
+    if cwc_file contains 'Simply_Revival___Transformation_-_My_bald_spot_on_my_crown_is_gone_and_my_hairline_is_so_thick_now.'
+      assign cwc_alt = "Comments beside a hand holding a DHT Blocker bottle. black_phenomenon: “It actually works guys. I've used this for 3 months. I also take vitamin D and minoxidil. My bald spot on my crown is gone and my hairline is so thick now.” __kavaughn__: “Just received my order. Gonna order another one or two.”"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_I_m_on_my_4th_bottle_I_gained_all_my_hair_back_I_m_super_happy'
+      assign cwc_alt = "Comments beside a DHT Blocker bottle. 24hrslockdownprotection: “I'm living testimony bro. I'm on my 4th bottle, I gained all my hair back, I'm super happy.” norton_witter: “That's crazy, I just got my first bottle yesterday.”"
+    elsif cwc_file contains '5_Natural_Ways_Women_Are_Reversing_Postpartum_Hair_Loss_Without_Hormones_or_Harsh_Drugs_01-min'
+      assign cwc_alt = "Smiling woman holding a toddler in a kitchen"
+    elsif cwc_file contains '5_Natural_Ways_Women_Are_Reversing_Postpartum_Hair_Loss_Without_Hormones_or_Harsh_Drugs_03-min'
+      assign cwc_alt = "Man and woman smiling at a DHT Blocker bottle"
+    elsif cwc_file contains '5_Natural_Ways_Women_Are_Reversing_Postpartum_Hair_Loss_Without_Hormones_or_Harsh_Drugs_04-min'
+      assign cwc_alt = "Woman outdoors with her eyes closed and her hands on her chest"
+    elsif cwc_file contains '5_Natural_Ways_Women_Are_Reversing_Postpartum_Hair_Loss_Without_Hormones_or_Harsh_Drugs_05-min'
+      assign cwc_alt = "Salad with strawberries, blueberries and walnuts"
+    elsif cwc_file contains '5_Natural_Ways_Women_Are_Reversing_Postpartum_Hair_Loss_Without_Hormones_or_Harsh_Drugs_06-min'
+      assign cwc_alt = "Woman parting her hair to show her scalp"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_I_have_baby_hairs_growing_where_nothing_used_to_be'
+      assign cwc_alt = "Comment from Michelle: “I am too young for a receding hairline. I saw all the good reviews on this product, gave it a shot a few months ago, and I have baby hairs growing where nothing used to be!” Below, two photos of a woman's temple: thin on the left, more hair on the right."
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_notice_a_tremendous_improvement_in_my_hairline'
+      assign cwc_alt = "Comments beside hands pouring out capsules. _shyastar: “I take this product and have noticed a tremendous improvement in my hairline.” johnwright7389: “Did you say you also use minoxidil?” simply.revival: “Yes. We actually just launched a DHT blocking serum too.”"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_It_s_a_process_but_so_far_it_has_been_good'
+      assign cwc_alt = "Two customer comments beside a hand holding a DHT Blocker bottle. Cliff Bingham: “It works bro, not gone lie. My hair was shedding every day, now it doesn't and has been growing normal now.” K: “It's a process but so far it has been good for me with no side effects. I see the difference.”"
+    elsif cwc_file contains 'Simply_Revival___The_1_Natural_DHT_Blocker_for_Hair_Loss_-_Hero_Image_Mobile-min' or cwc_file contains 'Simply_Revival___The_1_Natural_DHT_Blocker_for_Hair_Loss_-_Hero_Image-min'
+      assign cwc_alt = "DHT Blocker bottle, 60 capsules"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_started_seeing_results_after_21_days'
+      assign cwc_alt = "Three customer comments beside a hand holding capsules. Beqway Jonhson: “I started seeing results after 21 days.” Ava Grover White: “Trust the process, it really do work. I'm on my 2nd bottle.” Farao Frank: “My hair has stopped shedding and you can see the light spots actually getting darker.”"
+    elsif cwc_file contains 'Simply_Revival___Topical_DHT_Blocker_Serum_-_Before_Transformatoin' or cwc_file contains 'Simply_Revival___Natural_Hair_Support_Serum___Consistent_Use-min'
+      assign cwc_alt = "Smiling man with full hair pointing to a Hair Revival Serum bottle"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_Look_y_all_this_product_works.'
+      assign cwc_alt = "Two customer comments beside a hand holding two capsules. E: “I am seeing this very thin hair growing. It works, however each body is different, therefore it requires 2 to 6 months.” Lawrence King: “Look, y'all, this product works. I just received my second order yesterday.”"
+    elsif cwc_file contains '3_Common_Hair_Loss_Myths_That_Are_Costing_You_Your_Hair_01-min'
+      assign cwc_alt = "Hands lathering shampoo into a person's hair"
+    elsif cwc_file contains '3_Common_Hair_Loss_Myths_That_Are_Costing_You_Your_Hair_02-min'
+      assign cwc_alt = "Old portrait of two men. The bald older man is labeled “Your pops”, the younger man with hair is labeled “You”."
+    elsif cwc_file contains '3_Common_Hair_Loss_Myths_That_Are_Costing_You_Your_Hair_03-min'
+      assign cwc_alt = "Man looking at his phone while holding a prescription pill bottle"
+    elsif cwc_file contains 'Simply_Revival___Everyday_elements_can_affect_shine_fullness_and_scalp_comfort.-min' or cwc_file contains 'Simply_Revival_DHT__The_Hidden_Hormone_Behind_Hair_Loss-min'
+      assign cwc_alt = "Diagram of a shrunken hair follicle with a short, thin hair next to a healthy follicle with a long, thick hair"
+    elsif cwc_file contains 'Simply_Revival___365_Day_Money_Back_Guarantee___Natural_DHT_Blocker-min' or cwc_file contains 'Simply_Revival___Natural_Hair_Support_Blend___Guarantee-min'
+      assign cwc_alt = "Smiling man holding a capsule, next to a 365-day money-back guarantee badge"
+    elsif cwc_file contains 'Simply_Revival___365_Day_Money_Back_Guarantee___Topical_DHT_Blocker-min' or cwc_file contains 'Simply_Revival___Natural_Hair_Support_Serum___Guarantee-min'
+      assign cwc_alt = "Smiling man holding a Hair Revival Serum bottle, next to a 365-day money-back guarantee badge"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_Definitely_see_my_results'
+      assign cwc_alt = "Comments beside a DHT Blocker bottle on a plate. fds2011: “Anyone with results?” andreb_aries: “Definitely see my results. I even see a difference in my hair pattern, and it's only been 3 weeks for me.” active_888: “Keep going.”"
+    elsif cwc_file contains 'Simply_Revival___Natural_Hair_Support_Formula___Transformatoin-min' or cwc_file contains 'Simply_Revival___Topical_DHT_Blocker_Serum_-_After_Transformatoin' or cwc_file contains 'Simply_Revival___DHT_Blocker_-_Before_Transformatoin-min'
+      assign cwc_alt = "Man with thinning hair looking down"
+    elsif cwc_file contains 'Simply_Revival___Transformation_-_noticeable_difference'
+      assign cwc_alt = "Comment from gembirefnau: “I've been using this DHT blocker for three months now and it's the only thing I've seen a noticeable difference with. I know it's not a lot but it's progress!” Below, two photos of the back of a head: a thin crown on the left, more hair at the crown on the right."
+    elsif cwc_file contains 'simply-revival-character-new-pouch-larger_1'
+      assign cwc_alt = "Smiling man with full hair pointing to a Herbal Hair Formula pouch"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_01-min'
+      assign cwc_alt = "Person in a white coat pointing at a wall chart, with a DHT Blocker bottle in front and an inset photo of a thinning crown"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_02-min'
+      assign cwc_alt = "Man in a black T-shirt holding a DHT Blocker bottle"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_03-min'
+      assign cwc_alt = "Man looking down at a DHT Blocker bottle in his hand"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_04-min'
+      assign cwc_alt = "Man in a sleeveless shirt standing at a bathroom sink"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_05-min'
+      assign cwc_alt = "Man holding a DHT Blocker bottle, with capsules in his open hand"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_06-min'
+      assign cwc_alt = "Man holding a DHT Blocker bottle. Caption: “the only bad review I will say about these is that they sell out so fast”"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_07-min'
+      assign cwc_alt = "Man with a mustache holding a DHT Blocker bottle next to his face"
+    elsif cwc_file contains 'Simply_Revival___Customer_Reviews_-_08-min'
+      assign cwc_alt = "Man in an orange and white cap holding an open DHT Blocker bottle"
+    elsif cwc_file contains 'lpad-male_natural_hair_support_02-min'
+      assign cwc_alt = "Palm leaves, bamboo and nettle leaves"
+    elsif cwc_file contains 'lpad-male_natural_hair_support_03-min'
+      assign cwc_alt = "Man checking his hairline in a mirror"
+    elsif cwc_file contains 'lpad-male_natural_hair_support_04-min'
+      assign cwc_alt = "Diagram of a healthy follicle with a long, thick hair next to a follicle shrunken by DHT with a short, thin hair"
+    elsif cwc_file contains 'lpad-male_natural_hair_support_06-min'
+      assign cwc_alt = "Four pairs of photos of men's heads. In each pair, the left photo shows thinning hair and the right photo shows fuller hair."
+    elsif cwc_file contains 'Screenshot_2026-04-19_at_2.04.55_PM'
+      assign cwc_alt = "Two photos of the back of a man's head. Left, dated Feb 1st 2026: a thinning patch at the crown. Right, dated April 8th 2026: full, even hair at the crown."
+    elsif cwc_file contains 'New_Improved_Natural_DHT_Blocker-1'
+      assign cwc_alt = "Herbal Hair Formula pouch, Natural DHT Blocker"
+    elsif cwc_file contains 'Screenshot2026-09-24at10.22.41AM'
+      assign cwc_alt = "Supplement facts. 2 capsules per serving, 30 servings. Vitamin D3 25 mcg, zinc 15 mg, copper 1.5 mg, proprietary herbal blend 1,045 mg. Consult a healthcare professional first if you are pregnant, nursing, taking medication or scheduled for surgery."
+    elsif cwc_file contains 'Screenshot2026-12-03at11.17.01AM'
+      assign cwc_alt = "Five men each holding a Herbal Hair Formula pouch, under the heading “100,000+ happy customers”."
+    elsif cwc_file contains 'adult-male-looking-at-his-hair-min' or cwc_file contains 'lplist-male_hair_support_07-min'
+      assign cwc_alt = "Close-up of a man parting his hair to show a thinning hairline"
+    elsif cwc_file contains 'lplist-male_hair_support_01-min'
+      assign cwc_alt = "Close-up of thinning hair at the crown of a head"
+    elsif cwc_file contains 'lplist-male_hair_support_02-min'
+      assign cwc_alt = "Hand above loose hairs on a white bed sheet"
+    elsif cwc_file contains 'lplist-male_hair_support_03-min'
+      assign cwc_alt = "Man looking at himself in a bathroom mirror"
+    elsif cwc_file contains 'lplist-male_hair_support_04-min'
+      assign cwc_alt = "Man in a robe checking his hairline in a mirror"
+    elsif cwc_file contains 'lplist-male_hair_support_05-min'
+      assign cwc_alt = "Hand pulling a clump of hair out of a drain"
+    elsif cwc_file contains 'lplist-male_hair_support_06-min'
+      assign cwc_alt = "Man at a table looking at a pill bottle and holding a glass of water"
+    elsif cwc_file contains 'womens_natural_dht_blocker_01'
+      assign cwc_alt = "Woman with her hair tied back, looking down"
+    elsif cwc_file contains 'womens_natural_dht_blocker_02'
+      assign cwc_alt = "Smiling woman with full hair pointing to a DHT Blocker bottle"
+    elsif cwc_file contains 'Natural_Hair_Support_Blend_1'
+      assign cwc_alt = "DHT Blocker bottle, 60 capsules, with saw palmetto and nettle leaves"
+    elsif cwc_file contains 'Natural_Hair_Support_Blend_2'
+      assign cwc_alt = "Hand holding a DHT Blocker bottle. Listed benefits: reduce shedding, stimulate growth, regulate oil production, boost energy, strengthen follicles, support scalp health."
+    elsif cwc_file contains 'Natural_Hair_Support_Blend_3'
+      assign cwc_alt = "DHT Blocker bottle with its ingredients labeled: saw palmetto, stinging nettle, bamboo extract, spirulina and alfalfa."
+    elsif cwc_file contains 'Natural_Hair_Support_Blend_4'
+      assign cwc_alt = "Comparison chart. Simply Revival: made in the USA, FDA-registered facility, natural herbal formula, 30-day money-back guarantee. Other brands: shown without these."
+    elsif cwc_file contains 'Natural_Hair_Support_Blend_5'
+      assign cwc_alt = "Timeline. Few days: feel nourished, less scalp oiliness. Few weeks: less shedding, stronger hair. Few months: thicker-looking hair, reduced thinning spots."
+    elsif cwc_file contains 'Natural_Hair_Support_Blend_6'
+      assign cwc_alt = "DHT Blocker bottle surrounded by saw palmetto, stinging nettle, bamboo and spirulina."
+    elsif cwc_file contains 'Natural_Hair_Support_1_-min'
+      assign cwc_alt = "Man touching the top of his hair and looking to the side"
+    elsif cwc_file contains 'hair_support-1-min_a9e5ebe1'
+      assign cwc_alt = "Hand holding a DHT Blocker bottle"
+    elsif cwc_file contains 'natural_hair_support-1-min'
+      assign cwc_alt = "DHT Blocker bottle next to a glass of water"
+    elsif cwc_file contains 'natural_hair_support-2-min'
+      assign cwc_alt = "Saw palmetto leaves"
+    elsif cwc_file contains 'natural_hair_support-3-min'
+      assign cwc_alt = "Stinging nettle leaves"
+    elsif cwc_file contains 'natural_hair_support-4-min'
+      assign cwc_alt = "Hands parting hair at the crown of a head"
+    elsif cwc_file contains 'Simply_Revival___The_1_Natural_DHT_Blocker_for_Hair_Loss___Trasformatoin_-_After-min' or cwc_file contains 'Natural_Hair_Support-min'
+      assign cwc_alt = "Smiling man with full hair pointing to a DHT Blocker bottle"
+    elsif cwc_file contains 'natural_hair_support-min'
+      assign cwc_alt = "Yellow softgel capsules"
+    elsif cwc_file contains 'women_carousel_image_02'
+      assign cwc_alt = "Woman sitting on a rug holding a DHT Blocker bottle"
+    elsif cwc_file contains 'women_carousel_image_03'
+      assign cwc_alt = "Woman in an orange sweater holding a DHT Blocker bottle"
+    elsif cwc_file contains 'Screenshot2026-12-03at11.16.01AM' or cwc_file contains 'Untitleddesign_4_copy8'
+      assign cwc_alt = "Key benefits: helps block DHT, can reduce shedding within 30 days, stimulates new hair growth, supports scalp health and circulation, strengthens hair defenses, can improve thickness and density."
+    elsif cwc_file contains 'Untitleddesign_4_copy5' or cwc_file contains 'Untitleddesign_4_copy6'
+      assign cwc_alt = "Four photos of a man's hair, thin at the top and fuller at the bottom right. Quote from Marc S.: “In 30 days I noticed way less hair shedding and in 90 days my hair was visibly thicker and fuller!”"
+    elsif cwc_file contains 'social_image_shot_01'
+      assign cwc_alt = "Man holding a Hair Revival Serum bottle"
+    elsif cwc_file contains 'social_image_shot_02'
+      assign cwc_alt = "Woman with long wavy hair next to a table with a Hair Revival Serum bottle and a hairbrush"
+    elsif cwc_file contains 'social_image_shot_03'
+      assign cwc_alt = "Man holding a Hair Revival Serum bottle. Caption: “the only bad review I will say about these is that they sell out so fast”"
+    elsif cwc_file contains 'social_image_shot_04'
+      assign cwc_alt = "Man with a mustache holding a Hair Revival Serum bottle next to his face"
+    elsif cwc_file contains 'social_image_shot_06'
+      assign cwc_alt = "Woman in a white top holding a Hair Revival Serum bottle"
+    elsif cwc_file contains 'social_image_shot_07'
+      assign cwc_alt = "Woman in a bathroom holding a Hair Revival Serum bottle up to her hair"
+    elsif cwc_file contains 'social_image_shot_08'
+      assign cwc_alt = "Man in a black T-shirt holding a Hair Revival Serum bottle"
+    elsif cwc_file contains 'social_image_shot_09'
+      assign cwc_alt = "Woman with long dark hair holding a Hair Revival Serum bottle"
+    elsif cwc_file contains 'lpad-male_natural_hair_support_01-min' or cwc_file contains 'hair_support-1-min'
+      assign cwc_alt = "DHT Blocker bottle on a plate with capsules, on grass"
+    elsif cwc_file contains 'hf_20260212_200808'
+      assign cwc_alt = "Woman in a kitchen holding a DHT Blocker bottle"
+    elsif cwc_file contains 'hf_20260212_201120'
+      assign cwc_alt = "Woman sitting at a table with a DHT Blocker bottle in front of her"
+    elsif cwc_file contains 'hf_20260212_201940'
+      assign cwc_alt = "Woman brushing her hair in a mirror, with DHT Blocker bottles on the counter"
+    elsif cwc_file contains 'hf_20260212_202752'
+      assign cwc_alt = "Woman holding a DHT Blocker bottle in front of a mirror"
+    elsif cwc_file contains 'hf_20260212_203601'
+      assign cwc_alt = "Woman in a home office holding a DHT Blocker bottle"
+    elsif cwc_file contains 'hf_20260212_204121'
+      assign cwc_alt = "Woman in a green jacket holding a DHT Blocker bottle"
+    elsif cwc_file contains 'hf_20260212_204832'
+      assign cwc_alt = "Woman in a blue sweater holding a DHT Blocker bottle"
+    elsif cwc_file contains 'hf_20260323_221200'
+      assign cwc_alt = "Two photos of the top of a man's head. Left: thin hair with scalp showing from hairline to crown. Right: darker, fuller-looking hair with less scalp showing."
+    elsif cwc_file contains 'hf_20260323_221907'
+      assign cwc_alt = "Two photos of the top of a man's head. Left: thin hair with scalp showing along the middle. Right: fuller short brown hair."
+    elsif cwc_file contains 'hf_20260409_135556'
+      assign cwc_alt = "Two photos of a man facing the camera. Left: receding hairline with thin hair at the front. Right: full, even hairline with short dark hair."
+    elsif cwc_file contains 'hf_20260409_142435'
+      assign cwc_alt = "Two photos of a man with a gray beard. Left: thin, very short hair and a high hairline. Right: fuller short gray hair."
+    elsif cwc_file contains 'hf_20260412_012327'
+      assign cwc_alt = "Two mirror selfies of a man. Left: receding hairline with thin hair at the front. Right: full hairline with short dark hair."
+    elsif cwc_file contains 'hf_20260429_032537'
+      assign cwc_alt = "Two photos of the back of a man's head. Left: a thinning patch at the crown. Right: full, even hair at the crown."
+    elsif cwc_file contains 'hf_20260429_032730'
+      assign cwc_alt = "Two photos of an older man. Left: bald across the front and top, with hair at the sides. Right: a full head of short dark hair."
+    elsif cwc_file contains 'hf_20260429_033146'
+      assign cwc_alt = "Two photos of the back of a man's head. Left: a bald spot at the crown. Right: hair covering the crown."
+    elsif cwc_file contains 'hf_20260429_033456'
+      assign cwc_alt = "Two photos of a man in a bathroom. Left: thin hair at the front and temples. Right: fuller hair and a fuller hairline."
+    elsif cwc_file contains 'hf_20260501_150652'
+      assign cwc_alt = "Two photos of a woman. Left: a wide part with scalp showing. Right: full hair pulled back, with no scalp showing."
+    elsif cwc_file contains 'hf_20260501_150843'
+      assign cwc_alt = "Two photos of a woman with curly hair. Left: hair pulled back, thin at the temple. Right: full, loose curls."
+    elsif cwc_file contains 'hf_20260501_150957'
+      assign cwc_alt = "Two photos of the top of a woman's head. Left: a wide part with scalp showing. Right: a narrower part and fuller hair."
+    elsif cwc_file contains 'hf_20260501_151216'
+      assign cwc_alt = "Two photos of an older woman. Left: a wide part with scalp showing. Right: fuller short gray hair."
+    elsif cwc_file contains 'hf_20260501_151443'
+      assign cwc_alt = "Two mirror selfies of a woman with twisted hair. Left: thinner hair. Right: fuller hair."
+    elsif cwc_file contains 'hf_20260501_151556'
+      assign cwc_alt = "Two photos of a woman with wavy hair. Left: a wide part with scalp showing. Right: fuller hair with little scalp showing."
+    elsif cwc_file contains 'hf_20260501_151821'
+      assign cwc_alt = "Two photos of a woman with shoulder-length hair. Left: thin hair along the part. Right: fuller, darker hair."
+    elsif cwc_file contains 'hf_20260501_152029'
+      assign cwc_alt = "Two photos of a woman with gray hair. Left: a wide part with scalp showing. Right: fuller hair with a narrow part."
+    elsif cwc_file contains 'hf_20260501_152228'
+      assign cwc_alt = "Two mirror selfies of a woman with long red hair. Left: thin hair at the front. Right: fuller hair."
+    elsif cwc_file contains 'hf_20260501_152419'
+      assign cwc_alt = "Two photos of a woman with short gray hair. Left: scalp showing at the top. Right: fuller hair covering the top."
+    elsif cwc_file contains 'hf_20260514_221508'
+      assign cwc_alt = "Two photos of a woman with wavy hair. Left: a wide part with scalp showing. Right: fuller hair."
+    elsif cwc_file contains 'hf_20260924_135444'
+      assign cwc_alt = "Three-step diagram: DHT attacks the follicle, the follicle shrinks and hair gets thinner, then the herbal formula helps defend the follicle."
+    elsif cwc_file contains 'hf_20260924_140926'
+      assign cwc_alt = "Comparison chart. Simply Revival: 8 natural herbal actives, targets DHT naturally, drug-free, no unnecessary fillers, 2 capsules a day. Typical hair supplements: often basic blends, often not DHT-focused, may contain fillers."
+    elsif cwc_file contains 'hf_20261203_145302'
+      assign cwc_alt = "Collage of customer reviews and comments, headed “Real people, real results! #1 DHT blocker on TikTok”."
+    elsif cwc_file contains 'Untitled_design_4'
+      assign cwc_alt = "Two bathroom photos. Left: a woman with thin hair at the front, looking down. Right: a woman with full curly hair taking a mirror selfie."
+    elsif cwc_file contains 'women_guarantee_1'
+      assign cwc_alt = "Smiling woman holding a capsule, next to a 365-day money-back guarantee badge"
+    elsif cwc_file contains 'Untitleddesign_2'
+      assign cwc_alt = "Collage of people holding DHT Blocker bottles, headed “Happy customers”."
+    elsif cwc_file contains 'Untitleddesign_4'
+      assign cwc_alt = "What's inside: saw palmetto, pumpkin seed, stinging nettle root, reishi, grape seed, annurca apple, green tea and bamboo extracts. Take 2 capsules daily with food."
+    elsif cwc_file contains 'keep_going-1-min'
+      assign cwc_alt = "Smiling man holding a DHT Blocker bottle toward the camera"
+    elsif cwc_file contains 'hf_20261126_144024' or cwc_file contains '03-slide2'
+      assign cwc_alt = "Herbal Hair Formula pouch in front of the older DHT Blocker bottle. New 2.0 formula now available. Non-GMO, gluten free, no harsh additives, 365-day money-back guarantee."
+    elsif cwc_file contains '2_1'
+      assign cwc_alt = "Collage of customer reviews, headed “4.9 stars on Amazon, viral on TikTok”."
+    endif
+  endif
+
+  if cwc_alt == blank
+    assign cwc_alt = fallback
+  endif
+-%}
+{{- cwc_alt | escape -}}

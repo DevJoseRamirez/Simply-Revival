@@ -182,17 +182,17 @@
       <div class="cwc-trusted-by__avatars">
         {% if block.settings.image_1 != blank %}
           <div class="cwc-trusted-by__avatar">
-            {{ block.settings.image_1 | image_url: width: 80 | image_tag: alt: 'Customer', loading: 'lazy' }}
+            {{ block.settings.image_1 | image_url: width: 80 | image_tag: alt: '', loading: 'lazy' }}
           </div>
         {% endif %}
         {% if block.settings.image_2 != blank %}
           <div class="cwc-trusted-by__avatar">
-            {{ block.settings.image_2 | image_url: width: 80 | image_tag: alt: 'Customer', loading: 'lazy' }}
+            {{ block.settings.image_2 | image_url: width: 80 | image_tag: alt: '', loading: 'lazy' }}
           </div>
         {% endif %}
         {% if block.settings.image_3 != blank %}
           <div class="cwc-trusted-by__avatar">
-            {{ block.settings.image_3 | image_url: width: 80 | image_tag: alt: 'Customer', loading: 'lazy' }}
+            {{ block.settings.image_3 | image_url: width: 80 | image_tag: alt: '', loading: 'lazy' }}
           </div>
         {% endif %}
       </div>

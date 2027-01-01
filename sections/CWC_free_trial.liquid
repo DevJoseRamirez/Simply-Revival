@@ -79,14 +79,14 @@
           <source media="(max-width: 767px)" srcset="{{ section.settings.image_mobile | image_url }}">
           <img
             src="{{ section.settings.image | image_url }}"
-            alt="{{ section.settings.alt_text | escape }}"
+            alt="{% render 'CWC_image_alt', image: section.settings.image, fallback: section.settings.alt_text %}"
             loading="lazy"
           >
         </picture>
       {% elsif section.settings.image and section.settings.image != blank %}
         <img
           src="{{ section.settings.image | image_url }}"
-          alt="{{ section.settings.alt_text | escape }}"
+          alt="{% render 'CWC_image_alt', image: section.settings.image, fallback: section.settings.alt_text %}"
           loading="lazy"
         >
       {% else %}

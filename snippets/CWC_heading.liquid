@@ -10,5 +10,5 @@
   }
 {% endstyle %}
 <div class="cwc_heading--block-{{ block.id }}">
-  {{ block.settings.heading }}
+  {{ block.settings.heading | replace: '<h2>💪</h2>', '<div class="h2" aria-hidden="true">💪</div>' | replace: '<h3>💪</h3>', '<div class="h3" aria-hidden="true">💪</div>' }}
 </div>

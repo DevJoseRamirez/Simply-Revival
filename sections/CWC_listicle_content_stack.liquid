@@ -38,7 +38,7 @@
       <div class="cwc-content-stack__image">
         <img
           src="{{ section.settings.image | image_url: width: 800 }}"
-          alt="Content image"
+          alt="{% render 'CWC_image_alt', image: section.settings.image %}"
           loading="lazy"
           height="{{ section.settings.image.height }}"
           width="{{ section.settings.image.width }}"

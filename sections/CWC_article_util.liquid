@@ -44,7 +44,7 @@
                 <div class="cwc-article-template__image">
                   <img
                     src="{{ block.settings.image | image_url: width: 800 }}"
-                    alt="Article image"
+                    alt="{% render 'CWC_image_alt', image: block.settings.image %}"
                     loading="lazy"
                   >
                 </div>
@@ -216,7 +216,7 @@
             <div class="cwc-article-template__sidebar-logo">
               <img
                 src="{{ section.settings.sidebar_logo | image_url: width: 130 }}"
-                alt="Logo"
+                alt="Simply Revival"
                 loading="lazy"
               >
             </div>
@@ -232,7 +232,7 @@
             <div class="cwc-article-template__sidebar-product-image">
               <img
                 src="{{ section.settings.sidebar_product_image | image_url: width: 320 }}"
-                alt="Product"
+                alt="{% render 'CWC_image_alt', image: section.settings.sidebar_product_image %}"
                 loading="eager"
                 priority="high"
               >

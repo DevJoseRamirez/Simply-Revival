@@ -139,7 +139,7 @@
                   {% endstyle %}
                   <div id="block-{{ block.id }}" class="cwc-featured-product__title" {{ block.shopify_attributes }}>
                     {% if block.settings.title != blank %}
-                      {{ block.settings.title }}
+                      {% render 'CWC_page_heading', html: block.settings.title %}
                     {% else %}
                       {{ current_product.title }}
                     {% endif %}

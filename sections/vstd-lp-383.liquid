@@ -30,7 +30,7 @@ html,body{margin:0 !important;padding:0 !important;}
   --teal-soft:#E7F0EF;
   --ink:#1D2827;
   --body:#3A4644;
-  --muted:#6B7A78;
+  --muted:#5D6B69;
   --paper:#FFFFFF;
   --card:#F4F0E8;
   --line:#E4E0D5;
@@ -101,8 +101,8 @@ html,body{margin:0 !important;padding:0 !important;}
 #vstd-lp-383-simply-revival .vy-cause-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #vstd-lp-383-simply-revival .vy-cause-body{flex:1;padding:24px 26px}
 #vstd-lp-383-simply-revival .vy-cause h3{font-family:var(--sans);font-size:18px;font-weight:700;color:var(--ink);line-height:1.3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
-#vstd-lp-383-simply-revival .vy-chip{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--gold);color:#fff;border-radius:99px;padding:3px 10px}
-#vstd-lp-383-simply-revival .vy-chip.vy-gray{background:#8C9997}
+#vstd-lp-383-simply-revival .vy-chip{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--gold);color:#231A05;border-radius:99px;padding:3px 10px}
+#vstd-lp-383-simply-revival .vy-chip.vy-gray{background:#63706E;color:#fff}
 #vstd-lp-383-simply-revival .vy-cause p{font-size:15.5px;line-height:1.65;margin:0 0 10px}
 #vstd-lp-383-simply-revival .vy-cause .vy-sign{font-size:14px;line-height:1.55;color:var(--teal-dark);background:var(--teal-soft);border-radius:9px;padding:10px 14px;margin:0}
 #vstd-lp-383-simply-revival .vy-cause .vy-sign b{font-weight:700}
@@ -110,7 +110,7 @@ html,body{margin:0 !important;padding:0 !important;}
 /* ── DHT explainer ── */
 #vstd-lp-383-simply-revival .vy-dht-steps{display:flex;gap:12px;margin:26px 0 30px}
 #vstd-lp-383-simply-revival .vy-dht-step{flex:1;background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 14px;text-align:center}
-#vstd-lp-383-simply-revival .vy-dht-step .vy-stage{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+#vstd-lp-383-simply-revival .vy-dht-step .vy-stage{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8A5E0E;margin-bottom:10px}
 #vstd-lp-383-simply-revival .vy-dht-step svg{margin:0 auto 10px}
 #vstd-lp-383-simply-revival .vy-dht-step p{font-size:13.5px;line-height:1.5;color:var(--body);margin:0}
 #vstd-lp-383-simply-revival .vy-dht-step p b{color:var(--ink)}
@@ -384,7 +384,7 @@ html,body{margin:0 !important;padding:0 !important;}
   </div>
 </footer>
 
-<div class="vy-sticky-atc" id="stickyAtc" aria-hidden="true">
+<div class="vy-sticky-atc" id="stickyAtc" aria-hidden="true" inert>
   <div class="vy-sticky-atc-inner">
     <img class="vy-sticky-atc-img" src="https://storage.googleapis.com/vysta/lp-383-simply-revival/images/dht-blocker-bottle.png" alt="Simply Revival Natural DHT Blocker">
     <div class="vy-sticky-atc-txt">
@@ -418,6 +418,7 @@ html,body{margin:0 !important;padding:0 !important;}
     var show = pct >= 0.30 && !footerVisible;
     bar.classList.toggle('vy-show', show);
     bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    bar.toggleAttribute('inert', !show); // no keyboard focus while hidden
   }
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update);

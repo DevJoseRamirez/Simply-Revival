@@ -36,7 +36,7 @@
           {% if section.settings.image != blank %}
             <img
               src="{{ section.settings.image | image_url: width: 500 }}"
-              alt="Content image"
+              alt="{% render 'CWC_image_alt', image: section.settings.image %}"
               loading="lazy"
             >
           {% else %}

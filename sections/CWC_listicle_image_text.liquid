@@ -28,7 +28,7 @@
           <div class="cwc-image-text__image">
             <img
               src="{{ section.settings.image | image_url: width: 450 }}"
-              alt="Content image"
+              alt="{% render 'CWC_image_alt', image: section.settings.image %}"
               loading="eager"
               priority="mediums"
             >

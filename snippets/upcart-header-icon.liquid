@@ -1,11 +1,10 @@
 {% comment %}
   Header cart icon → Upcart drawer.
-  The header icon (.js-toggle-cart in block-cart.liquid) is bound by theme.js
-  to the theme's legacy mini-cart. Upcart only auto-opens on AJAX cart adds,
-  so without this the icon shows the old cart. We intercept the click in the
-  window CAPTURE phase (before theme.js's delegated jQuery handler) and open
-  Upcart instead. If Upcart's API isn't available, we do nothing and the
-  theme's mini-cart opens as a fallback.
+  Upcart only auto-opens on AJAX cart adds, so the header icon (.js-toggle-cart
+  in block-cart.liquid, a real button) needs this to open it. We intercept the
+  click in the window CAPTURE phase (before theme.js's delegated jQuery handler).
+  Enter and Space on the button arrive here as clicks too. If Upcart's API isn't
+  available, we go to the cart page: the theme's own drawer is no longer rendered.
 {% endcomment %}
 <script>
   (function () {
@@ -22,7 +21,7 @@
       function (e) {
         var toggle = e.target.closest && e.target.closest('.js-toggle-cart');
         if (!toggle) return;
-        if (!openUpcart()) return; // Upcart not loaded → let theme mini-cart handle it
+        if (!openUpcart()) window.location.href = '{{ routes.cart_url }}';
         e.preventDefault();
         e.stopImmediatePropagation();
         e.stopPropagation();

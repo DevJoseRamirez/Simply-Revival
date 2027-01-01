@@ -1,0 +1,20 @@
+{%- comment -%}
+  Outputs a rich text title and marks its first heading as the page's main heading
+  (aria-level="1"), so the tag and styling stay the same.
+
+  Skipped on the homepage (the logo is the h1) and on listicles (their title is an h1).
+
+  Params: html (required)
+{%- endcomment -%}
+{%- liquid
+  assign cwc_html = html | strip
+  assign cwc_tag = cwc_html | slice: 0, 3
+  assign cwc_tags = '<h2,<h3,<h4,<h5,<h6' | split: ','
+  if template.name != 'index' and cwc_tags contains cwc_tag
+    unless template.suffix contains 'listicle'
+      assign cwc_tag_new = cwc_tag | append: ' aria-level="1"'
+      assign cwc_html = cwc_html | replace_first: cwc_tag, cwc_tag_new
+    endunless
+  endif
+-%}
+{{- cwc_html -}}
