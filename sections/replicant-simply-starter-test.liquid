@@ -2541,7 +2541,7 @@
         {% if section.settings.supplement_facts_image %}
           <img
             src="{{ section.settings.supplement_facts_image | image_url: width: 660 }}"
-            alt="Supplement Facts"
+            alt="{% render 'CWC_image_alt', image: section.settings.supplement_facts_image, fallback: 'Supplement Facts' %}"
             width="900"
             height="1200"
             loading="lazy"
