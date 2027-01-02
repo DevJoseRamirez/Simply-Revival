@@ -6,16 +6,18 @@
       type="checkbox"
       id="auto-refill-{{ section.id }}"
       class="cwc-auto-refill-checkbox"
+      aria-labelledby="auto-refill-title-{{ section.id }}"
+      aria-describedby="auto-refill-subtitle-{{ section.id }}"
       checked
     >
     <label for="auto-refill-{{ section.id }}" class="cwc-checkbox-label"> </label>
   </div>
   <div class="">
     <div class="cwc-checkbox-content">
-      <div class="cwc-checkbox-title">
+      <div class="cwc-checkbox-title" id="auto-refill-title-{{ section.id }}">
         {{ block.settings.title | default: 'Save 25% With Automatic Refills!' }}
       </div>
-      <div class="cwc-checkbox-subtitle">
+      <div class="cwc-checkbox-subtitle" id="auto-refill-subtitle-{{ section.id }}">
         {{ block.settings.subtitle | default: 'Zero Commitment | Exclusive Discounts | Cancel Anytime' }}
       </div>
     </div>
