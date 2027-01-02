@@ -1,0 +1,148 @@
+{% comment %}
+  Keyboard and screen reader support for widgets on GemPages pages.
+  Rendered from layout/theme.liquid on selected pages only.
+
+  GemPages regenerates its own section files on publish, so the fixes live here
+  and are added on top of its markup. Don't rename GemPages' own aria-labels
+  ("dot", "Show image 1"): its scripts look elements up by them.
+{% endcomment %}
+<style>
+  /* These widgets clip their contents, so the ring is drawn inside the element. */
+  .gp-navs-tab:focus-visible,
+  .gp-accordion-item_header:focus-visible,
+  button[aria-label^="Show image"]:focus-visible,
+  gp-lite-html5-embed video:focus-visible {
+    outline: 3px solid currentColor !important;
+    outline-offset: -5px !important;
+    box-shadow: none !important;
+  }
+  gp-lite-html5-embed video:focus-visible {
+    outline-color: #fff !important;
+  }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function onActivate(el) {
+    el.addEventListener('keydown', function (event) {
+      if (event.target !== el) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) el.click();
+    });
+  }
+
+  // FAQ questions and dropdowns
+  document.querySelectorAll('.gp-accordion-item_header').forEach(function (header) {
+    var body = header.parentElement.querySelector('.gp-accordion-item_body');
+    if (!body) return;
+    header.removeAttribute('aria-hidden');
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    function sync() {
+      var open = body.offsetHeight > 0;
+      header.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // Closed answers are only collapsed to 0 height, so hide them from screen readers
+      body.inert = !open;
+    }
+    sync();
+    new ResizeObserver(sync).observe(body);
+    onActivate(header);
+  });
+
+  // Tabs: one Tab stop, arrow keys move between tabs
+  document.querySelectorAll('.gp-tab-header-list').forEach(function (list, listIndex) {
+    var root = list.closest('gp-tab');
+    var tabs = Array.from(list.querySelectorAll('.gp-navs-tab'));
+    if (!root || !tabs.length) return;
+    var panels = Array.from(root.querySelectorAll('.gp-tab-item-container > .gp-tab-item')).filter(function (panel) {
+      return panel.closest('gp-tab') === root;
+    });
+    function sync() {
+      var active = panels.findIndex(function (panel) { return panel.style.visibility === 'visible'; });
+      if (active < 0) active = 0;
+      tabs.forEach(function (tab, index) {
+        tab.setAttribute('aria-selected', index === active ? 'true' : 'false');
+        tab.setAttribute('tabindex', index === active ? '0' : '-1');
+      });
+    }
+    list.setAttribute('role', 'tablist');
+    tabs.forEach(function (tab, index) {
+      var panel = panels[index];
+      tab.removeAttribute('aria-hidden');
+      tab.setAttribute('role', 'tab');
+      if (panel) {
+        tab.id = tab.id || 'gp-a11y-tab-' + listIndex + '-' + index;
+        panel.id = panel.id || 'gp-a11y-panel-' + listIndex + '-' + index;
+        tab.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        // GemPages shows and hides panels with inline styles
+        new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style'] });
+      }
+      onActivate(tab);
+      tab.addEventListener('keydown', function (event) {
+        var target = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        tabs[target].click();
+        tabs[target].focus();
+      });
+    });
+    sync();
+  });
+
+  // Offer cards (buy1get2). The page's own script puts .sr-sel on the selected card.
+  // With a single card (bogo) there is nothing to choose, so it stays plain content.
+  var cards = Array.from(document.querySelectorAll('.gHCard1Row, .gHCard2Row'));
+  if (cards.length > 1) {
+    cards.forEach(function (card) {
+      function sync() {
+        card.setAttribute('aria-pressed', card.classList.contains('sr-sel') ? 'true' : 'false');
+      }
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      sync();
+      new MutationObserver(sync).observe(card, { attributes: true, attributeFilter: ['class'] });
+      onActivate(card);
+    });
+  }
+
+  // Testimonial videos: descriptions are matched by cover image file name.
+  // If a cover is replaced in GemPages, update its entry here.
+  var covers = {
+    '8.56.56': 'Man in a white coat and surgical cap. Text reads: Stop blaming your parents. Your balding because you\'re ignoring this.',
+    '8.57.59': 'Gray-haired man holding a pouch of Simply Revival Natural DHT Blocker',
+    '8.59.18': 'Man in a car pointing up. Text reads: How to grow back your hair in 60 seconds. I\'m a hair loss researcher.',
+    '8.58.40': 'Man in glasses holding two capsules and a pouch of Simply Revival Natural DHT Blocker'
+  };
+  var coverKeys = Object.keys(covers);
+  document.querySelectorAll('gp-lite-html5-embed').forEach(function (embed) {
+    var video = embed.querySelector('video');
+    var cover = embed.querySelector('.gp-thumbnail-video');
+    var play = cover && cover.querySelector('button');
+    if (!video || !play) return;
+    var image = cover.querySelector('img');
+    var found = coverKeys.findIndex(function (key) { return image && image.src.indexOf(key) !== -1; });
+    if (found !== -1) {
+      image.alt = covers[coverKeys[found]];
+      play.setAttribute('aria-label', 'Play testimonial video ' + (found + 1));
+      video.setAttribute('aria-label', 'Testimonial video ' + (found + 1));
+    }
+    // The video sits behind its cover until it is played
+    video.setAttribute('tabindex', '-1');
+    cover.addEventListener('click', function () {
+      // Wait for GemPages' own click handler, which hides the cover and plays
+      setTimeout(function () {
+        if (cover.style.display !== 'none') return;
+        video.setAttribute('tabindex', '0');
+        video.focus({ preventScroll: true });
+      }, 0);
+    });
+  });
+});
+</script>
