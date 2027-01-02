@@ -31,7 +31,9 @@
           {% for i in (1..4) %}
             {% assign vid_key = 'video_' | append: i %}
             {% assign vid = block.settings[vid_key] %}
-            {% if vid != blank %}
+            {% assign vid_url_key = vid_key | append: '_url' %}
+            {% assign vid_url = block.settings[vid_url_key] | strip %}
+            {% if vid_url != blank or vid != blank %}
               {% assign mp4_source = vid.sources | where: 'format', 'mp4' | first %}
               <div class="swiper-slide cwc-video-testimonials-block__slide">
                 <div class="cwc-video-testimonials-block__card">
@@ -42,11 +44,18 @@
                       class="cwc-video-testimonials-block__video"
                       playsinline
                       preload="metadata"
-                      poster="{{ vid.preview_image | image_url: width: 300 }}"
-                      width="{{ vid.preview_image.width }}"
-                      height="{{ vid.preview_image.height }}"
+                      {% if vid_url != blank %}
+                        style="aspect-ratio: 9 / 16;"
+                      {% else %}
+                        poster="{{ vid.preview_image | image_url: width: 300 }}"
+                        width="{{ vid.preview_image.width }}"
+                        height="{{ vid.preview_image.height }}"
+                      {% endif %}
                     >
-                      {% if mp4_source %}
+                      {% if vid_url != blank %}
+                        {%- comment -%} CDN links have no poster: #t=0.1 shows an early frame instead {%- endcomment -%}
+                        <source src="{{ vid_url | escape }}#t=0.1" type="video/mp4">
+                      {% elsif mp4_source %}
                         <source src="{{ mp4_source.url }}" type="video/mp4">
                       {% endif %}
                     </video>

@@ -1489,19 +1489,30 @@
       #replicant-simply-starter-test-ugc {
       background: var(--bg);
       }
-      #replicant-simply-starter-test-ugc .ugc-card {
+      #replicant-simply-starter-test-ugc .ugc-media {
       position: relative;
-      border-radius: 12px;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
       overflow: hidden;
-      border: 1px solid #e0e0e0;
+      background: #000;
       }
-      #replicant-simply-starter-test-ugc .ugc-card img,
-      #replicant-simply-starter-test-ugc .ugc-card video {
+      #replicant-simply-starter-test-ugc .ugc-media video {
       width: 100%;
-      {% comment %} aspect-ratio: 9/14; {% endcomment %}
+      height: 100%;
       object-fit: cover;
       display: block;
-      background: #000;
+      cursor: pointer;
+      user-select: none;
+      }
+      #replicant-simply-starter-test-ugc .ugc-media:has(video:focus-visible)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border: 3px solid #005a8c;
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 3px #fff;
+      pointer-events: none;
       }
       #replicant-simply-starter-test-ugc .ugc-ph {
       width: 100%;
@@ -1528,21 +1539,55 @@
       }
       #replicant-simply-starter-test-ugc .ugc-play {
       position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      }
-      #replicant-simply-starter-test-ugc .ugc-play span {
-      width: 54px;
-      height: 54px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 56px;
+      height: 56px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--darkteal);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      color: #fff;
+      background: rgba(40, 40, 40, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease;
+      }
+      #replicant-simply-starter-test-ugc .ugc-play:hover {
+      background: rgba(18, 86, 87, 0.75);
+      }
+      #replicant-simply-starter-test-ugc .ugc-play:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 8px #005a8c;
+      }
+      #replicant-simply-starter-test-ugc .ugc-play[hidden] {
+      display: none;
+      }
+      #replicant-simply-starter-test-ugc .ugc-play svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 3px;
+      display: block;
+      }
+      #replicant-simply-starter-test-ugc .ugc-author {
+      margin-top: 8px;
+      padding: 10px 10px 13px;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      background: #fff;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
       }
       #replicant-simply-starter-test-ugc .ugc-tags {
       display: flex;
@@ -2890,17 +2935,49 @@
               <div class="ugc-card">
                 {% assign _kv = i | prepend: 'video_' %}
                 {% assign _vid = section.settings[_kv] %}
-                {% if _vid != blank %}
-                  {%- comment -%} The fallback image inside the video needs an alt attribute {%- endcomment -%}
-                  {{
-                    _vid
-                    | video_tag: image_size: '480x', controls: true, playsinline: true, muted: true, preload: 'none'
-                    | replace: '<img ', '<img alt="" '
-                  }}
+                {% assign _ku = _kv | append: '_url' %}
+                {% assign _kn = _kv | append: '_name' %}
+                {% assign _vid_url = section.settings[_ku] | strip %}
+                {% assign _vid_name = section.settings[_kn] | strip %}
+                {% assign _vid_src = '' %}
+                {% assign _vid_poster = '' %}
+                {% if _vid_url != blank %}
+                  {%- comment -%} CDN links carry no poster: #t=0.1 paints an early frame as the thumbnail {%- endcomment -%}
+                  {% assign _vid_src = _vid_url | append: '#t=0.1' %}
+                {% elsif _vid != blank %}
+                  {% assign _mp4 = _vid.sources | where: 'format', 'mp4' | first %}
+                  {% assign _vid_src = _mp4.url %}
+                  {% assign _vid_poster = _vid.preview_image | image_url: width: 480 %}
+                {% endif %}
+                {% if _vid_src != blank %}
+                  <div class="ugc-media">
+                    <video
+                      src="{{ _vid_src | escape }}"
+                      {% if _vid_poster != blank %}
+                        poster="{{ _vid_poster }}"
+                      {% endif %}
+                      aria-label="{% if _vid_name != blank %}Testimonial from {{ _vid_name | escape }}{% else %}Customer video testimonial {{ i }}{% endif %}"
+                      playsinline
+                      preload="metadata"
+                      tabindex="-1"
+                    ></video>
+                    <button
+                      type="button"
+                      class="ugc-play"
+                      aria-label="Play video testimonial {% if _vid_name != blank %}from {{ _vid_name | escape }}{% else %}{{ i }}{% endif %}"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                        <path d="M6 4.2c0-1.2 1.3-1.9 2.3-1.3l12 7.8c.9.6.9 2 0 2.6l-12 7.8C7.3 21.7 6 21 6 19.8z"/>
+                      </svg>
+                    </button>
+                  </div>
                 {% else %}
                   <div class="ugc-ph">
                     <span>▶</span><small>Video {{ i }}</small>
                   </div>
+                {% endif %}
+                {% if _vid_name != blank %}
+                  <div class="ugc-author">{{ _vid_name | escape }}</div>
                 {% endif %}
               </div>
             </div>
@@ -3577,6 +3654,49 @@
     // ---- Ingredients: static grid always (no carousel) ----
   }
 
+  // ---- UGC videos: floating play button, tap to pause, one at a time ----
+  (function () {
+    var cards = document.querySelectorAll('#replicant-simply-starter-test-ugc .ugc-media');
+    cards.forEach(function (card) {
+      var video = card.querySelector('video');
+      var btn = card.querySelector('.ugc-play');
+      if (!video || !btn) return;
+
+      function sync() {
+        var videoHadFocus = document.activeElement === video;
+        btn.hidden = !video.paused;
+        // One tab stop per card: the button while paused, the video while playing
+        video.tabIndex = video.paused ? -1 : 0;
+        if (video.paused && videoHadFocus) btn.focus({ preventScroll: true });
+      }
+
+      btn.addEventListener('click', function (e) {
+        var fromKeyboard = e.detail === 0;
+        cards.forEach(function (other) {
+          var v = other.querySelector('video');
+          if (v && v !== video) v.pause();
+        });
+        var p = video.play();
+        if (p && p.catch) p.catch(sync);
+        sync();
+        if (fromKeyboard) video.focus({ preventScroll: true });
+      });
+
+      video.addEventListener('click', function () {
+        if (video.paused) btn.click();
+        else video.pause();
+      });
+      video.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        video.pause();
+      });
+      ['play', 'pause', 'ended'].forEach(function (ev) {
+        video.addEventListener(ev, sync);
+      });
+    });
+  })();
+
   // ---- Tabs (day + week) ----
   (function () {
     document.querySelectorAll('#replicant-simply-starter-test [data-tabs]').forEach(function (root) {
@@ -3787,14 +3907,28 @@
     { "type": "image_picker", "id": "expert_4_image", "label": "Reason 4 — Real Results Fast" },
     { "type": "image_picker", "id": "expert_5_image", "label": "Reason 5 — Radical Transparency" },
 
-    { "type": "header", "content": "Video Testimonials (7 — Shopify-hosted videos)" },
+    { "type": "header", "content": "Video Testimonials (7)" },
     { "type": "video", "id": "video_1", "label": "Video 1" },
+    { "type": "text", "id": "video_1_url", "label": "Video 1 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_1_name", "label": "Video 1 — Customer name (optional)" },
     { "type": "video", "id": "video_2", "label": "Video 2" },
+    { "type": "text", "id": "video_2_url", "label": "Video 2 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_2_name", "label": "Video 2 — Customer name (optional)" },
     { "type": "video", "id": "video_3", "label": "Video 3" },
+    { "type": "text", "id": "video_3_url", "label": "Video 3 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_3_name", "label": "Video 3 — Customer name (optional)" },
     { "type": "video", "id": "video_4", "label": "Video 4" },
+    { "type": "text", "id": "video_4_url", "label": "Video 4 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_4_name", "label": "Video 4 — Customer name (optional)" },
     { "type": "video", "id": "video_5", "label": "Video 5" },
+    { "type": "text", "id": "video_5_url", "label": "Video 5 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_5_name", "label": "Video 5 — Customer name (optional)" },
     { "type": "video", "id": "video_6", "label": "Video 6" },
+    { "type": "text", "id": "video_6_url", "label": "Video 6 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_6_name", "label": "Video 6 — Customer name (optional)" },
     { "type": "video", "id": "video_7", "label": "Video 7" },
+    { "type": "text", "id": "video_7_url", "label": "Video 7 — CDN URL (.mp4)", "info": "Overrides the picker above when filled." },
+    { "type": "text", "id": "video_7_name", "label": "Video 7 — Customer name (optional)" },
 
     { "type": "header", "content": "Comparison Table Images" },
     {
