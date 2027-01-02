@@ -11,7 +11,7 @@
   "sections": {
     "gp_section_652586049922400873": {
       "settings": {
-        "checksum": "66ab41c78b61b4b2bd3d3036ead66878690ce76ecba1cc2b36303d3c7d917a55_1_1_1_0__1",
+        "checksum": "66ab41c78b61b4b2bd3d3036ead66878690ce76ecba1cc2b36303d3c7d917a55_1_1_0_0__1",
         "ggT1Text001_text": "<p>\"SHOWER DRAIN STAYS CLEAN NOW\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">CONNOR L.</span></p>",
         "ggT1Text002_text": "<p>\"TEMPLES ARE GROWING BACK\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">DEREK J.</span></p>",
         "ggT1Text003_text": "<p>\"CROWN AREA FILLING IN NICELY\" <span style=\"color:#f2a51f\">★</span> <span style=\"color:#9fc4c6\">RYAN M.</span></p>",
@@ -23,7 +23,7 @@
     },
     "gp_section_652586051147137641": {
       "settings": {
-        "checksum": "3ddc02c16a824ba3eed329d26e5cf3b689cdf8584a6646d2c8c0dd8cbab66971_1_1_1_0__1",
+        "checksum": "3ddc02c16a824ba3eed329d26e5cf3b689cdf8584a6646d2c8c0dd8cbab66971_1_1_0_0__1",
         "ggT2Bull001_text": "<p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Helps support less shedding*</p><p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Targets DHT naturally, drug-free</p><p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Supports thicker, fuller-looking hair*</p><p style=\"padding-left:28px;text-indent:-28px;margin-bottom:9px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Supports a healthy scalp + stronger hair*</p><p style=\"padding-left:28px;text-indent:-28px\"><span style=\"display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:#1c8a90;color:#ffffff;font-size:11px;text-align:center;text-indent:0;margin-right:10px\">✓</span>Just 2 capsules a day. No harsh chemicals.</p>",
         "ggT2Buy0001_label": "<p>BUY 1 GET 1 FREE</p>",
         "ggT2CashHd1_text": "<p>$100 Cashback Challenge</p>",
@@ -81,14 +81,13 @@
         "ggT2RevTx02_text": "<p>\"After 3 months on Simply Revival, <strong>the area is definitely filling back in.</strong> My barber even commented.\"</p>",
         "ggT2RevTx03_text": "<p>\"Since starting 5 months ago, <strong>barely any hair comes out when I wash.</strong> The shedding reduction is incredible.\"</p>",
         "ggT2RevTx04_text": "<p>\"Six months in and <strong>my hairline looks better than it has in years.</strong>\"</p><p>&nbsp;</p>",
-        "ggT2RevTx05_text": "<p>\"<strong>My hair is thicker, stronger,</strong> and I'm not shedding nearly as much. Wish I found this sooner!\"</p>",
-        "section_preload": "true"
+        "ggT2RevTx05_text": "<p>\"<strong>My hair is thicker, stronger,</strong> and I'm not shedding nearly as much. Wish I found this sooner!\"</p>"
       },
       "type": "gp-section-652586051147137641"
     },
     "gp_section_652586452273595277": {
       "settings": {
-        "checksum": "a54d3802decc917c54f8d0000d6a4945263e6f70b011aeec07263a819301c328_1_1_1_0__1",
+        "checksum": "a54d3802decc917c54f8d0000d6a4945263e6f70b011aeec07263a819301c328_1_1_0_0__1",
         "ggT3DayHd01_text": "<p>DAY 14: LESS SHEDDING</p>",
         "ggT3DayHd02_text": "<p>DAY 60: FULLER HAIR</p>",
         "ggT3DayHd03_text": "<p>DAY 90: REVIVAL</p>",
@@ -131,7 +130,7 @@
     },
     "gp_section_652586453229896589": {
       "settings": {
-        "checksum": "b7a95fec800d05f009e2af3f4584b886f56a48b9de81f1fecd9280bb24400513_1_1_1_0__1",
+        "checksum": "b7a95fec800d05f009e2af3f4584b886f56a48b9de81f1fecd9280bb24400513_1_1_0_0__1",
         "ggT5BtnD001_label": "<p>BUY 1 GET 1 FREE</p>",
         "ggT5BtnM001_label": "<p>BUY 1 GET 1 FREE</p>",
         "ggT5Head001_text": "<p>The Simply Revival Difference</p>",
@@ -144,7 +143,7 @@
     },
     "gp_section_652586581793702740": {
       "settings": {
-        "checksum": "85cef4f036715c373620a839203a86ee3bfa7754d8e6ebbc9568a37c8624d3f5_1_1_1_0__1",
+        "checksum": "85cef4f036715c373620a839203a86ee3bfa7754d8e6ebbc9568a37c8624d3f5_1_1_0_0__1",
         "ggT4Band001_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233401_91f700b6-7ca6-4886-a955-013c9930eeba.png",
         "ggT4Ds00001_text": "<p>Helps support reduced shedding.*</p>",
         "ggT4Ds00002_text": "<p>Supports thicker, fuller-looking hair.*</p>",
@@ -208,7 +207,7 @@
     },
     "gp_section_652586958962295312": {
       "settings": {
-        "checksum": "cda443fa242c18aba08ca7e40d6182385c78f22bc877a91fe20e9715119d24e0_1_1_1_0__1",
+        "checksum": "cda443fa242c18aba08ca7e40d6182385c78f22bc877a91fe20e9715119d24e0_1_1_0_0__1",
         "ggT6CiteD01_text": "<p>1. <strong>Rhodes T, et al.</strong> Prevalence of male pattern hair loss in 18-49 year old men. <em>Dermatol Surg.</em> 1998;24(12):1330-2.<br>https://pubmed.ncbi.nlm.nih.gov/9865198/<br>Moderate to extensive hair loss: 16% of men aged 18-29, 53% of men aged 40-49.</p>",
         "ggT6CiteM01_text": "<p>1. <strong>Rhodes T, et al.</strong> Prevalence of male pattern hair loss in 18-49 year old men. <em>Dermatol Surg.</em> 1998;24(12):1330-2.<br>https://pubmed.ncbi.nlm.nih.gov/9865198/<br>Moderate to extensive hair loss: 16% of men aged 18-29, 53% of men aged 40-49.</p>",
         "ggT6Head001_text": "<p>Hair Loss Grows</p><p>More Common</p><p>With Age</p>",
@@ -219,7 +218,7 @@
     },
     "gp_section_652586960002482704": {
       "settings": {
-        "checksum": "74e296eee64d2549af706d7ccec82a5d41d72818ee736183bfa2dbf3ec88136b_1_1_1_0__1",
+        "checksum": "74e296eee64d2549af706d7ccec82a5d41d72818ee736183bfa2dbf3ec88136b_1_1_0_0__1",
         "ggT7CdTx001_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">RYAN M.</p><p style=\"font-size:14px;margin:4px 0 14px\">Crown Regrowth</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Crown area filling in nicely</p><p>My crown was getting pretty thin and obvious. After 3 months on Simply Revival, the area is definitely filling back in. My barber even commented on how much better my hair looks now.</p>",
         "ggT7CdTx002_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">BRANDON W.</p><p style=\"font-size:14px;margin:4px 0 14px\">Hair Quality</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Hair feels stronger and healthier</p><p>Not just about stopping loss - my hair actually feels different now. Thicker, stronger, more volume.</p>",
         "ggT7CdTx003_text": "<p style=\"font-family:'Martian Mono',monospace;font-size:18px;color:#4fc3c3;letter-spacing:-.7px\">TRAVIS S.</p><p style=\"font-size:14px;margin:4px 0 14px\">Natural Alternative</p><p style=\"color:#f2a51f;letter-spacing:2px;font-size:20px;margin-bottom:10px\">★★★★★</p><p style=\"font-size:20px;font-weight:600;margin-bottom:10px\">Perfect alternative</p><p>Didn't want to deal with standard solutions and potential side effects. Simply Revival gives me natural DHT blocking with ingredients I can actually pronounce. Results speak for themselves.</p>",
@@ -230,7 +229,7 @@
     },
     "gp_section_652586961327883149": {
       "settings": {
-        "checksum": "b55c46d3468c42574f18b7d7ba4fbd2b403849a766bffea20d797fe9e3bebd78_1_1_1_0__1",
+        "checksum": "b55c46d3468c42574f18b7d7ba4fbd2b403849a766bffea20d797fe9e3bebd78_1_1_0_0__1",
         "ggT8Badge01_text": "<p><span style=\"display:inline-block;width:86px;height:86px;border:3px solid #f2a51f;border-radius:50%;color:#f2a51f;padding-top:19px;line-height:1.1\"><span style=\"font-size:24px;font-weight:700\">365</span><br><span style=\"font-size:11px\">DAYS</span></span></p>",
         "ggT8Btn0001_label": "<p>BUY 1 GET 1 FREE</p>",
         "ggT8Head001_text": "<p>365-Day Money-Back Guarantee</p>",
@@ -240,7 +239,7 @@
     },
     "gp_section_652586962451956240": {
       "settings": {
-        "checksum": "bc4ccfc719d56852bd6324d7f41e97baebcd4aa2399f342938ad080c9d7da30f_1_1_1_0__1",
+        "checksum": "bc4ccfc719d56852bd6324d7f41e97baebcd4aa2399f342938ad080c9d7da30f_1_1_0_0__1",
         "ggT9Btn0001_label": "<p>BUY 1 GET 1 FREE</p>",
         "ggT9Eyebrw1_text": "<p>OVER $200 IN FREE GIFTS</p>",
         "ggT9Head002_text": "<p>Your Launch Kit Includes:</p>",
@@ -255,7 +254,7 @@
     },
     "gp_section_652586963760579469": {
       "settings": {
-        "checksum": "0c668b6b6d56338020d1390dd4ed80b6805ccdf73958c11de6faab74f99eedd5_1_1_1_0__1",
+        "checksum": "0c668b6b6d56338020d1390dd4ed80b6805ccdf73958c11de6faab74f99eedd5_1_1_0_0__1",
         "ggT9Head001_text": "<p>Questions?</p><p>We're Here to Help.</p>",
         "ggTAAcc0001_childItem_0": "<p>What is Simply Revival?</p>",
         "ggTAAcc0001_childItem_1": "<p>Is it safe to use?</p>",
@@ -277,7 +276,7 @@
     },
     "gp_section_652586965505409933": {
       "settings": {
-        "checksum": "afaeb6598d99537d248c2bc145386084ddaf7387279d3ea88c48e401b8e01465_1_1_1_0__1",
+        "checksum": "afaeb6598d99537d248c2bc145386084ddaf7387279d3ea88c48e401b8e01465_1_1_0_0__1",
         "ggTBBtn0001_label": "<p>BUY 1 GET 1 FREE</p>",
         "ggTBImg0001_alt": "Simply Revival pouch",
         "ggTBImg0001_srcSet_desktop_src": "https://cdn.shopify.com/s/files/1/0880/6173/9289/files/hf_20261228_233405_9caff4bc-54dd-47ac-aa6a-c070f79858a8.png?width=256#",
@@ -287,7 +286,7 @@
     },
     "gp_section_652589479067910761": {
       "settings": {
-        "checksum": "eac0f4083f68f2b5415dcf00e6cacd9d28c8c702fe6cd3e3c1f7e076e2ddf360_1_1_1_0__1"
+        "checksum": "eac0f4083f68f2b5415dcf00e6cacd9d28c8c702fe6cd3e3c1f7e076e2ddf360_1_1_0_0__1"
       },
       "type": "gp-section-652589479067910761"
     }
